@@ -1,0 +1,25 @@
+$kind: http-request
+name: "Estudar por disciplina: vestibulares e as minhas"
+url: "{{baseUrl}}/study/exam-subject"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "subjectId": "matematica",
+      "quantity": 5
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 201', () => pm.response.to.have.status(201));
+      pm.environment.set("subjectAttemptId", pm.response.json().attemptId);
+      pm.test('Prova temporária, sem examId', () => pm.expect(pm.response.json().examId).to.eql(null));
+    language: text/javascript
+order: 12000

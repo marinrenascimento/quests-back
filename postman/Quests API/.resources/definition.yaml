@@ -1,0 +1,2 @@
+$kind: collection
+description: 'Rode antes: npm run db:reset e npm run dev. Use o environment "Quests Local". O login salva o token sozinho, e as outras requisições o enviam como Bearer {{token}}.'

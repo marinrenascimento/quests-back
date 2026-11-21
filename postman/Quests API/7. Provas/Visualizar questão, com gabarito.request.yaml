@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/exams/{{examId}}/questions/{{questionId}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      pm.test('Mostra o gabarito', () => pm.expect(pm.response.text()).to.include('isCorrect'));
+    language: text/javascript
+order: 6000

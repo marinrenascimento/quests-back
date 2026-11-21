@@ -1,0 +1,44 @@
+$kind: http-request
+url: "{{baseUrl}}/exams"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Prova do Postman",
+      "questions": [
+        {
+          "topicId": "matematica-geometria",
+          "title": "Triângulo",
+          "statement": "Quanto mede a soma dos ângulos internos de um triângulo?",
+          "difficulty": "MEDIO",
+          "alternatives": [
+            {
+              "text": "90 graus",
+              "isCorrect": false
+            },
+            {
+              "text": "180 graus",
+              "isCorrect": true
+            },
+            {
+              "text": "360 graus",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 201', () => pm.response.to.have.status(201));
+      pm.environment.set("examId", pm.response.json().id);
+    language: text/javascript
+order: 4000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/decks/{{deckId}}/review"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      pm.test('O card difícil aparece 3 vezes', () => pm.expect(pm.response.json().queue.length).to.eql(5));
+    language: text/javascript
+order: 8000

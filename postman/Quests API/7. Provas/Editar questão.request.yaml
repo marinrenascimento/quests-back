@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/exams/{{examId}}/questions/{{questionId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Questão editada"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Responde 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 7000

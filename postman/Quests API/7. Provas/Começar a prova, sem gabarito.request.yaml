@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/exams/{{examId}}/attempts"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 201', () => pm.response.to.have.status(201));
+      pm.test('Não envia o gabarito', () => pm.expect(pm.response.text()).to.not.include('isCorrect'));
+      const body = pm.response.json();
+      pm.environment.set("attemptId", body.attemptId);
+      pm.environment.set("answers", JSON.stringify(body.questions.map((q) => ({ questionId: q.id, alternativeId: q.alternatives[1].id }))));
+    language: text/javascript
+order: 8000

@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/me"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Sr. Cavaleiro"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Responde 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 2000

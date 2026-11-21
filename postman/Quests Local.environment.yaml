@@ -1,0 +1,10 @@
+name: Quests Local
+values:
+  - key: baseUrl
+    value: 'http://localhost:3000'
+  - key: token
+    value: ''
+  - key: adminToken
+    value: ''
+  - key: invalidToken
+    value: token-invalido

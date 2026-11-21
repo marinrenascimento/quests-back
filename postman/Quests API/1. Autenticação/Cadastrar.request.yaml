@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Novo Aluno",
+      "username": "aluno{{$timestamp}}",
+      "email": "aluno{{$timestamp}}@teste.com",
+      "password": "Senha1234"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 201', () => pm.response.to.have.status(201));
+      pm.test('Nunca devolve o hash', () => pm.expect(pm.response.text()).to.not.include('passwordHash'));
+      pm.test('Toda conta nova é visitante', () => pm.expect(pm.response.json().user.role).to.eql('visitante'));
+    language: text/javascript
+order: 2000

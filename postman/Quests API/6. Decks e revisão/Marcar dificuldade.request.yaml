@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/decks/{{deckId}}/cards/{{cardId}}/difficulty"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "difficulty": "DIFICIL",
+      "sessionId": "{{sessionId}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Responde 200', () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 7000

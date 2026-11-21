@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/review-sessions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "deckId": "{{deckId}}"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 201', () => pm.response.to.have.status(201));
+      pm.environment.set("sessionId", pm.response.json().id);
+    language: text/javascript
+order: 6000

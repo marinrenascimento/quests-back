@@ -1,0 +1,13 @@
+$kind: http-request
+name: "404: deck que não existe"
+url: "{{baseUrl}}/decks/nao-existe"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Responde 404', () => pm.response.to.have.status(404));
+    language: text/javascript
+order: 8000

@@ -1,6 +1,23 @@
 # Rascunho do back — Quests
 
-> **Status: rascunho para discussão (pré-início).** Nada daqui foi implementado ainda. Este documento descreve **como o back deve funcionar** para atender às telas que já existem no front. Ele não substitui o `README.md` deste repositório: quando o grupo aprovar uma decisão daqui, ela vai para a seção "A definir pelo grupo" do README (e para o `CLAUDE.md`, se mudar alguma regra).
+> **Status: proposta original, já implementada com mudanças.** O `README.md` é a referência do que existe hoje. Este documento fica como histórico e como explicação das regras. O que mudou em relação ao texto abaixo:
+>
+> | Assunto | Aqui no rascunho | O que foi implementado |
+> |---------|------------------|------------------------|
+> | Stack (seções 1 a 4) | TypeScript, ES modules, Prisma, PostgreSQL no Docker | CommonJS, Sequelize e SQLite, conforme o material da disciplina. Porta `3000`. |
+> | Fases (seção 5) | `Avatar`, `Background`, `ReviewSession`, `CardReview` e `CoinTransaction` na fase 2 | Tudo junto, porque moedas e horas não registradas não podem ser recuperadas depois |
+> | Provas (seção 5.1) | `ExamQuestion` (N-N) e `Question.createdById` | `Question.examId` e `position`: a questão é de uma prova só, e o dono vem pela prova |
+> | Exclusão de questão | A questão usada continua no banco | Igual, mas com `deletedAt`, para sair também dos sorteios |
+> | Respostas (seção 5.1) | `isCorrect` lido da `Alternative`; `ExamAttempt.score` | `AttemptAnswer.isCorrect` gravado na entrega; sem `score` |
+> | Disciplinas (seção 5.1) | `name` único | `normalizedName` único, para valer sem acentos e maiúsculas |
+> | Usuário (seção 6) | Sem perfis | `role` (`admin` ou `visitante`) e permissões por rota |
+> | Realização (seção 7.6) | Respostas uma a uma e `GET /attempts/:id` | Todas na entrega: não dá para retomar a prova (RN-159) |
+> | Sorteio de provas (seção 7.5) | Todas as questões do sistema | Só as de vestibular e as do próprio usuário (RN-250) |
+> | Jogos (seção 7.8) | `POST /game-matches` e `GAME_MATCH_COMPLETED` | Não existem: os jogos não dão pontos por enquanto |
+>
+> Texto original:
+>
+> Este documento descreve **como o back deve funcionar** para atender às telas que já existem no front. Ele não substitui o `README.md` deste repositório.
 >
 > Fontes: proposta de stack do grupo, telas e mocks do front (`quests-front`) e as regras de negócio em `quests-front/docs/REGRAS_DE_NEGOCIO.md` (citadas aqui como RN-xxx).
 
@@ -112,7 +129,7 @@ Ids em `uuid` (texto), que combinam com os ids em string que o front já usa nas
 
 | Model | Campos | Observações |
 |-------|--------|-------------|
-| `User` | id, name, **username** (único), email (único), passwordHash, avatarId?, backgroundId?, coins, streakDays, lastStreakDate? | O login é por `username` (RN-003). `coins` são as moedas, que também são os pontos do Rank; **não existe XP** (RN-092). `coins` é um cache do histórico de moedas (fase 2). `streakDays` e `lastStreakDate` controlam a sequência de dias (RN-096 a RN-098). O nível não é guardado: é calculado pelas moedas (seção 5.4). `backgroundId` é o fundo escolhido pelo usuário (RN-100); fica vazio até o nível 14, quando o avatar ainda aparece sem fundo. |
+| `User` | id, name, **username** (único), email (único), passwordHash, avatarId?, backgroundId?, twoFactorEnabled, coins, streakDays, lastStreakDate? | O login é por `username` (RN-003). `name` e `email` podem ser alterados no Perfil, e trocar o e-mail pede a senha (RN-332). `twoFactorEnabled` guarda a escolha do Perfil (RN-337); o método da segunda etapa está em aberto (RN-341). `coins` são as moedas, que também são os pontos do Rank; **não existe XP** (RN-092). `coins` é um cache do histórico de moedas (fase 2). `streakDays` e `lastStreakDate` controlam a sequência de dias (RN-096 a RN-098). O nível não é guardado: é calculado pelas moedas (seção 5.4). `backgroundId` é o fundo escolhido pelo usuário no Perfil (RN-100, RN-336); vazio, o avatar aparece sem fundo. `avatarId` vazio equivale ao avatar do nível 0 (RN-334). |
 
 **Catálogo de disciplinas** (usado por cards e questões)
 
@@ -163,14 +180,14 @@ Ids em `uuid` (texto), que combinam com os ids em string que o front já usa nas
 |-------|--------|----------------|
 | `ReviewSession` | id, userId, deckId?, subjectId?, topicId?, startedAt, endedAt? | Revisão de um deck (`deckId`) ou estudo por disciplina (sem deck, RN-077: `subjectId` e, se escolhido, `topicId`). As duas contam para os Relatórios e para as moedas (RN-089). Início e fim alimentam as "horas de estudo". |
 | `CardReview` | sessionId, flashcardId, difficulty?, reviewedAt | Histórico de cada marcação, para os Relatórios. A dificuldade **atual** do card fica em `Flashcard.difficulty` (fase 1). Sem chave única por card: com as repetições (RN-171), o mesmo card pode ser marcado mais de uma vez na sessão. |
-| `CoinTransaction` | id, userId, amount, reason, reviewSessionId?, attemptId?, createdAt | Histórico de moedas ganhas (RN-096). É a fonte da verdade de `User.coins`: os dois são atualizados na mesma transação. `reason`: `CoinReason`. |
-| `Avatar` | id, imageKey, name, upgraded, requiredLevel (único) | Os 14 avatares de `assets/images/avatares`, cada um com o nível que o libera (RN-094). Sem tabela de desbloqueio: o usuário tem todos os avatares com `requiredLevel` menor ou igual ao nível dele. Escolher um avatar (`User.avatarId`) só é aceito se ele estiver liberado. |
-| `Background` | id, imageKey, name, character (único), requiredLevel (único) | Os 7 fundos de `assets/images/cenarios` dos níveis 14 a 20, um para cada personagem (RN-100). Mesma lógica do `Avatar`: sem tabela de desbloqueio, o usuário tem todos os fundos com `requiredLevel` até o nível dele, e escolher um fundo (`User.backgroundId`) só é aceito se ele estiver liberado. Se o fundo só vale com o avatar do mesmo personagem (RN-099), a escolha também confere `character`. |
+| `CoinTransaction` | id, userId, amount, reason, reviewSessionId?, attemptId?, createdAt | Histórico de moedas ganhas (RN-096), inclusive as das partidas dos jogos (RN-313). É a fonte da verdade de `User.coins`: os dois são atualizados na mesma transação. `reason`: `CoinReason`. |
+| `Avatar` | id, imageKey, name, upgraded, requiredLevel (único) | Os 14 avatares de `assets/images/avatares`, cada um com o nível que o libera (RN-094). Sem tabela de desbloqueio: o usuário tem todos os avatares com `requiredLevel` menor ou igual ao nível dele. Escolher um avatar (`User.avatarId`) só é aceito se ele estiver liberado. **Para testes, o Perfil do front hoje deixa escolher todos (RN-335):** ao ligar o back, combinar se a validação entra junto. |
+| `Background` | id, imageKey, name, character (único), requiredLevel (único) | Os 7 fundos de `assets/images/cenarios` dos níveis 14 a 20, um para cada personagem (RN-100). Mesma lógica do `Avatar`: sem tabela de desbloqueio, o usuário tem todos os fundos com `requiredLevel` até o nível dele, e escolher um fundo (`User.backgroundId`) só é aceito se ele estiver liberado (a mesma observação de teste do `Avatar`, RN-335). Se o fundo só vale com o avatar do mesmo personagem (RN-099), a escolha também confere `character`. Por enquanto, vale com qualquer avatar. |
 
 **Fora do plano por decisão do grupo:**
-- **Recuperação de senha:** é feita pelo suporte, por e-mail (RN-008). Não há tabela de token nem rota.
+- **Recuperação de senha:** quem esqueceu a senha fala com o suporte, por e-mail (RN-008). Não há tabela de token nem rota. Quem está logado troca a senha no Perfil (`PUT /me/password`, RN-333).
 - **Feedback e suporte:** a tela de Feedback orienta o usuário a escrever para o e-mail de suporte, e o "Falar com o Suporte" abre um modal com esse e-mail (RN-210); não há formulário no app. Uma tabela de feedback só entra se isso mudar.
-- **Jogos:** por enquanto são só do front, sem tabela nem rota (seção 7.8).
+- **Jogos:** as equações, as palavras e as perguntas continuam só no front. O back só precisa registrar os pontos das partidas (seção 7.8).
 
 ### 5.3 Enums
 
@@ -180,7 +197,7 @@ Ids em `uuid` (texto), que combinam com os ids em string que o front já usa nas
 | `ReviewDifficulty` | FACIL, MEDIO, DIFICIL, IMPOSSIVEL |
 | `AttemptStatus` | IN_PROGRESS, SUBMITTED, ABANDONED |
 | `MarkerColor` | BLUE, YELLOW, RED |
-| `CoinReason` | REVIEW_COMPLETED, STUDY_COMPLETED, EXAM_CORRECT_ANSWERS, STREAK_DAY |
+| `CoinReason` | REVIEW_COMPLETED, STUDY_COMPLETED, EXAM_CORRECT_ANSWERS, STREAK_DAY, GAME_MATCH_COMPLETED |
 
 ### 5.4 O que não vira tabela (é calculado)
 
@@ -213,6 +230,8 @@ Question N─1 Topic
 - **Token:** JWT no cabeçalho `Authorization: Bearer <token>`. Com "Lembrar de Mim" marcado (o padrão, RN-005), o token dura mais (`JWT_REMEMBER_EXPIRES_IN`) e o app o guarda no aparelho para abrir direto na Home (RN-002). Sem a opção, o token dura menos e não é guardado.
   - No front, guardar o token exige uma lib nova (ex.: `expo-secure-store`, que funciona no Expo Go). Instalar com `npx expo install`.
 - **Senha:** só o hash (`bcrypt`) vai para o banco. Nunca devolver `passwordHash` em nenhuma resposta.
+- **Sair da conta (RN-342):** não tem rota. O JWT não fica guardado no servidor: o app só apaga o token do aparelho, e ele continua válido até expirar. Se o grupo quiser invalidar o token na hora, é preciso uma lista de tokens revogados.
+- **Troca de senha** (`PUT /me/password`): `{ currentPassword, newPassword }`. Confere a senha atual com o hash (errada: `400` no campo `currentPassword`) e aplica à nova a regra da RN-009, que também precisa ser diferente da atual (RN-333). O "repetir senha" é conferido só no front.
 - **Recuperação de senha:** não existe no back (RN-008). O app mostra um modal com o e-mail do suporte.
 
 ---
@@ -227,12 +246,17 @@ Todas as rotas, exceto as de `/auth`, exigem token. "Dono" = o recurso pertence 
 |--------|------|----------|----------------|
 | POST | `/auth/register` | Criar conta | Cadastro (RN-006, RN-007, RN-009) |
 | POST | `/auth/login` | Entrar | Login (RN-003, RN-004, RN-005) |
-| GET | `/me` | Nome, moedas, nível, faixa, avatar, fundo e sequência de dias | TopBar em todas as telas (RN-090), início do app (RN-002) |
+| GET | `/me` | Nome, usuário, e-mail, moedas, nível, faixa, avatar, fundo, sequência de dias e `twoFactorEnabled` | TopBar em todas as telas (RN-090), Perfil (RN-331), início do app (RN-002) |
+| PATCH | `/me` | Alterar `{ name?, email?, password? }`. Nome não vazio; e-mail com formato válido e único (`409` no campo `email`). Com `email`, `password` é obrigatória e conferida com o hash (errada: `400` no campo `password`) | Perfil (RN-332) |
+| PUT | `/me/password` | Trocar a senha (seção 6) | Perfil (RN-333) |
+| PATCH | `/me/two-factor` | Ligar ou desligar `{ enabled }`. O método da segunda etapa e a mudança no login dependem da RN-341 | Perfil (RN-337) |
+| POST | `/me/data-export` | Pedir a exportação dos dados, enviada ao e-mail da conta. Formato em aberto (RN-341) | Perfil (RN-338) |
+| DELETE | `/me` | Excluir a conta e os dados dela, com `{ password }` no corpo, conferida com o hash (errada: `400` no campo `password`). Ter prazo para desistir depende da RN-341 | Perfil (RN-339) |
 | GET | `/me/recent` | Os 2 últimos decks ou provas estudados (tipo, id, nome). Usuário novo: lista vazia. | Home (RN-112, RN-117) |
-| GET | `/me/avatars` | Avatares, com quais estão liberados | Conta, Rank (RN-094) — fase 2 |
-| PATCH | `/me/avatar` | Escolher o avatar `{ avatarId }` (só um liberado) | Conta (RN-094) — fase 2 |
-| GET | `/me/backgrounds` | Fundos, com quais estão liberados e qual está em uso | Tela de escolha do fundo, a definir (RN-100) — fase 2 |
-| PATCH | `/me/background` | Escolher o fundo `{ backgroundId }` (só um liberado) | Tela de escolha do fundo, a definir (RN-100) — fase 2 |
+| GET | `/me/avatars` | Avatares, com quais estão liberados | Perfil, Rank (RN-094, RN-334) — fase 2 |
+| PATCH | `/me/avatar` | Escolher o avatar `{ avatarId }` (só um liberado) | Perfil (RN-094, RN-334, RN-335) — fase 2 |
+| GET | `/me/backgrounds` | Fundos, com quais estão liberados e qual está em uso | Perfil (RN-100, RN-336) — fase 2 |
+| PATCH | `/me/background` | Escolher o fundo `{ backgroundId }` (só um liberado) ou tirar o fundo (`null`) | Perfil (RN-100, RN-335, RN-336) — fase 2 |
 
 ### 7.2 Disciplinas e conteúdos
 
@@ -256,9 +280,11 @@ O catálogo de disciplinas e conteúdos é **um só** para cards e questões, co
 | GET | `/decks/:deckId` | Dados do deck | Cards do Deck (RN-032: `404` = "Deck Não Encontrado") |
 | GET | `/decks/:deckId/cards?cursor=&limit=` | Cards do deck, na ordem, cada um com a própria disciplina e o próprio conteúdo | Cards do Deck (RN-040, RN-055) |
 | POST | `/decks/:deckId/cards` | Adicionar card no fim do deck | "Adicionar Card" (RN-053) |
-| GET | `/decks/:deckId/cards/:cardId` | Um card | Visualizar Card (RN-063 a RN-067), Editar Flashcard |
+| GET | `/decks/:deckId/cards/:cardId` | Um card | Visualizar Card (RN-063 a RN-067, RN-360), Editar Flashcard |
 | PATCH | `/decks/:deckId/cards/:cardId` | Editar card, mantendo a posição | Editar Flashcard (RN-059 a RN-061) |
-| DELETE | `/decks/:deckId/cards/:cardId` | Excluir card. Se era o último, exclui o deck na mesma transação e responde `{ "deckDeleted": true }`, e o app volta para Meus Decks. O aviso antes de excluir é o mesmo de qualquer card. | Cards do Deck (RN-041, RN-034, RN-035) |
+| DELETE | `/decks/:deckId/cards/:cardId` | Excluir card. Se era o último, exclui o deck na mesma transação e responde `{ "deckDeleted": true }`, e o app volta para Meus Decks. O aviso antes de excluir é o mesmo de qualquer card. | Cards do Deck, Visualizar Card (RN-041, RN-034, RN-035, RN-360) |
+
+**Validação do card** (no `POST /decks`, no `POST` e no `PATCH` dos cards): disciplina e conteúdo são obrigatórios, por decisão do grupo (RN-043, RN-060, RN-255), assim como frente e verso. Como `Flashcard.topicId` não aceita vazio, o conteúdo sempre existe.
 
 ### 7.4 Revisão e estudo por disciplina
 
@@ -304,9 +330,9 @@ Pendentes na RN-172, com o que o front faz por enquanto: a marcação feita dura
 
 `/exams/entrance` é uma rota fixa: no Express, ela precisa ser registrada antes de `/exams/:examId`.
 
-**Validação da questão** (no `POST /exams`, no `POST` e no `PATCH` das questões): disciplina (conteúdo), título, enunciado e dificuldade obrigatórios (RN-255); cada alternativa com texto (RN-256); exatamente uma correta (RN-141, RN-238). Nas provas de vestibular, o `POST`, o `PATCH` e o `DELETE` respondem `403` (RN-247, RN-258).
+**Validação da questão** (no `POST /exams`, no `POST` e no `PATCH` das questões): disciplina e conteúdo obrigatórios, por decisão do grupo (RN-255), além de título, enunciado e dificuldade; cada alternativa com texto (RN-256); exatamente uma correta (RN-141, RN-238). Nas provas de vestibular, o `POST`, o `PATCH` e o `DELETE` respondem `403` (RN-247, RN-258).
 
-**Estudar por Disciplina (RN-250 a RN-252, RN-262, RN-263):** `POST /study/exam-subject` com `{ subjectId, topicId?, difficulty?, quantity }` sorteia as questões, sem repetir, entre todas as do sistema, inclusive as de vestibular. Com menos questões do que a quantidade, entram todas. Cria um `ExamAttempt` sem `examId` e devolve o mesmo formato do `POST /exams/:examId/attempts`, com o nome "Disciplina - Conteúdo" (sem conteúdo, só a disciplina, RN-173). Combinação sem nenhuma questão: `400` com erro no campo `difficulty` ("Nenhuma Questão com Esse Nível de Dificuldade."). Se essa prova dá moedas e entra nos Relatórios depende da RN-265.
+**Estudar por Disciplina (RN-250 a RN-252, RN-262, RN-263):** `POST /study/exam-subject` com `{ subjectId, topicId?, difficulty?, quantity }` (o conteúdo é opcional por decisão do grupo, RN-263) sorteia as questões, sem repetir, entre todas as do sistema, inclusive as de vestibular. Com menos questões do que a quantidade, entram todas. Cria um `ExamAttempt` sem `examId` e devolve o mesmo formato do `POST /exams/:examId/attempts`, com o nome "Disciplina - Conteúdo" (sem conteúdo, só a disciplina, RN-173). Combinação sem nenhuma questão: `400` com erro no campo `difficulty` ("Nenhuma Questão com Esse Nível de Dificuldade."). Se essa prova dá moedas e entra nos Relatórios depende da RN-265.
 
 ### 7.6 Realização da prova
 
@@ -341,21 +367,29 @@ Pendentes na RN-172, com o que o front faz por enquanto: a marcação feita dura
 
 Pendentes na RN-193: se só as provas entregues contam; se revisão encerrada antes do fim e prova abandonada contam tempo; o início da semana e do mês; e se o mensal mostra a sequência de dias e as horas por dia (como o semanal) ou continua com a "Sequência de Meses" e o gráfico "Este Mês × Mês Passado". Os dias e meses são calculados no fuso do Brasil, não em UTC.
 
-### 7.8 Jogos (nada a fazer por enquanto)
+### 7.8 Jogos
 
-**O back não precisa de nada para os jogos hoje.** A tela Jogos, o Elfo Matemático, o Goblin Ortográfico e o Caça-Palavras (RN-270 a RN-310) funcionam só no front: as equações são sorteadas no app, as palavras e as perguntas ficam em listas no app, uma por nível, as grades são geradas no app, a partida fica na memória da tela e nada é salvo. Os jogos não dão moedas e não entram no Rank nem nos Relatórios (RN-288, RN-299, RN-310). O código está explicado em `quests-front/docs/JOGOS.md`.
+A tela Jogos, o Elfo Matemático, o Goblin Ortográfico e o Mago da Ciência (RN-270 a RN-313) funcionam no front: as equações são sorteadas no app, as palavras e as perguntas ficam em listas no app, uma por nível, as grades são geradas no app e o andamento fica na memória da tela. O código está explicado em `quests-front/docs/JOGOS.md`.
+
+**O que o back precisa:** no Elfo Matemático e no Goblin Ortográfico, cada 6 acertos formam 1 partida, que dá 1 ponto, e os pontos somam às moedas do usuário e ao Rank (RN-313). Proposta:
+
+| Método | Rota | Para quê | Telas e regras |
+|--------|------|----------|----------------|
+| POST | `/game-matches` | Registrar uma partida completa `{ gameId, difficulty }`: soma 1 moeda numa `CoinTransaction` com o motivo `GAME_MATCH_COMPLETED` e devolve o total de moedas | Elfo Matemático, Goblin Ortográfico (RN-313) |
+
+O número da partida não é guardado: ele recomeça a cada jogo, e os pontos ganhos ficam nas moedas. Por enquanto os jogos não contam para a sequência de dias nem para os Relatórios (RN-288), e o Mago da Ciência não dá pontos (RN-310).
 
 As respostas a estas perguntas mudam isso:
 
 | Se o grupo decidir que... | Pergunta | O back precisaria de |
 |---------------------------|----------|----------------------|
-| O jogo dá moedas, conta para a sequência de dias ou entra nos Relatórios | RN-288, RN-299, RN-310 | Tabela `GameSession` (id, userId, gameId, difficulty, score, startedAt, endedAt), `POST /game-sessions` ao terminar a partida e um valor novo em `CoinReason`. Nos Relatórios, a duração entraria nas horas de estudo. |
+| O jogo conta para a sequência de dias ou entra nos Relatórios | RN-288 | Tabela `GameSession` (id, userId, gameId, difficulty, score, startedAt, endedAt) e `POST /game-sessions` ao terminar o jogo. Nos Relatórios, a duração entraria nas horas de estudo. Na sequência de dias, `GAME_MATCH_COMPLETED` passaria a validar o dia. |
 | Existe recorde por nível | RN-288, RN-299, RN-310 | A mesma `GameSession` e `GET /game-sessions/best?gameId=&difficulty=`, com o maior `score`. |
-| As equações vêm do banco ou das questões de Matemática | RN-289 | `GET /games/:gameId/rounds?difficulty=`, devolvendo as equações com as opções. O `Question` atual tem título e enunciado longos, então precisaria de uma forma curta para caber em cima do monstro. |
+| As equações vêm do banco ou das questões de Matemática | RN-289 | `GET /games/:gameId/rounds?difficulty=`, devolvendo as equações com as opções. O `Question` atual tem título e enunciado longos, então precisaria de uma forma curta para caber em cima do monstro. No Difícil, as equações incluem potências e raízes (`5²`, `√49`, `³√27`), e a fonte pixel do jogo não tem o sinal `∛` (RN-278, RN-279). |
 | As palavras do Goblin Ortográfico vêm do banco | RN-298 | Tabela `SpellingWord` (id, difficulty, correct, shown, wrongOptions; `correct` único), com as listas de `constants/mockSpellingWords.ts` no seed, e `GET /games/spelling/words?difficulty=`, que devolve a lista inteira do nível: as respostas certas chegam ao app, como já acontece hoje. Se o jogo der moedas, a conferência precisaria passar para o back, como no aviso abaixo. |
-| As perguntas do Caça-Palavras vêm do banco | RN-309 | Tabela `WordSearchQuestion` (id, difficulty, topicId, question, answer), com as listas de `constants/mockWordSearchQuestions.ts` no seed, e `GET /games/word-search/questions?difficulty=`. `topicId` liga ao catálogo de disciplinas e conteúdos, se o grupo quiser (hoje o app só guarda "biologia" ou "química"). A grade continua sendo gerada no app: o back só entrega as perguntas. A resposta precisa ser uma palavra só e caber na grade do nível (até 8, 10 ou 12 letras), o que os validadores teriam que conferir. |
+| As perguntas do Mago da Ciência vêm do banco | RN-309 | Tabela `WordSearchQuestion` (id, difficulty, topicId, question, answer), com as listas de `constants/mockWordSearchQuestions.ts` no seed, e `GET /games/word-search/questions?difficulty=`. `topicId` liga ao catálogo de disciplinas e conteúdos, se o grupo quiser (as perguntas são de ciências da natureza, e hoje o app só guarda "biologia" ou "química"). A grade continua sendo gerada no app: o back só entrega as perguntas. A resposta precisa ser uma palavra só e caber na grade do nível (até 8, 10 ou 12 letras), o que os validadores teriam que conferir. |
 
-**Atenção se o jogo der moedas:** hoje quem sabe o resultado é só o app, então o back teria que confiar no `score` enviado, e isso pode ser forjado. Antes de ligar moedas aos jogos, o grupo precisa decidir entre aceitar esse risco, com um limite de moedas por partida ou por dia, ou mover as equações, as palavras, as perguntas e a conferência das respostas para o back.
+**Atenção, porque os jogos agora dão pontos:** quem sabe o resultado é só o app, então o back teria que confiar em cada `POST /game-matches`, e isso pode ser forjado para subir no Rank. Antes de ligar essa rota, o grupo precisa decidir entre aceitar esse risco, com um limite de pontos por dia, ou mover as equações, as palavras e a conferência das respostas para o back.
 
 ---
 
@@ -392,11 +426,12 @@ Os mocks estão no repositório do **front**, que é separado; o seed precisa de
 
 - **URL da API:** proposta de usar a variável `EXPO_PUBLIC_API_URL` (lida pelo Expo) num arquivo `.env.local` do front, com o IP do PC (ex.: `http://192.168.0.15:3333`).
   - **Atenção:** o `.gitignore` do front ignora `.env*.local`, mas **não** ignora `.env`. Usar `.env.local`.
-- **Onde trocar os mocks:** os pontos estão marcados no front com `// TODO: substituir pelos dados do back`. Os principais são o `DecksProvider` (`hooks/useDecks.tsx`), o `ExamsProvider` (`hooks/useExams.tsx`), o `SubjectsProvider` (`hooks/useSubjects.tsx`), `constants/mockUser.ts`, `mockRanking.ts` e `mockReports.ts`.
+- **Onde trocar os mocks:** os pontos estão marcados no front com `// TODO: substituir pelos dados do back`. Os principais são o `UserProvider` (`hooks/useUser.tsx`, com `constants/mockUser.ts`), o `DecksProvider` (`hooks/useDecks.tsx`), o `ExamsProvider` (`hooks/useExams.tsx`), o `SubjectsProvider` (`hooks/useSubjects.tsx`), `mockRanking.ts` e `mockReports.ts`. O TopBar, o Rank e o Perfil já leem o usuário de um lugar só, o `useUser`.
 - **O que o front calcula hoje e passa a vir do back:** a fila da revisão (`utils/reviewQueue.ts`, RN-171), o sorteio dos estudos por disciplina (RN-085, RN-251) e a montagem das opções de disciplina e conteúdo desses estudos (RN-079, RN-250).
 - **Gabarito:** hoje o front tem as questões com a alternativa correta em memória, inclusive na realização da prova, onde ela não aparece. Com o back, a realização recebe as questões sem `isCorrect` (seção 7.6).
+- **Perfil (RN-330 a RN-341):** a tela já existe no front, em memória. Os formulários chamam `saveAccount` e `savePassword` em `hooks/useProfileForm.ts`; a exportação e a exclusão, `app/perfil.tsx`. Hoje qualquer senha atual é aceita e nada é exportado nem apagado.
 - **Acessos recentes (RN-112, RN-117):** os 2 quadrados da Home continuam vazios até o `GET /me/recent` existir.
-- **Jogos (RN-270 a RN-310):** não passam pelo back. As equações são geradas em `utils/mathEquation.ts`; as palavras ficam em `constants/mockSpellingWords.ts` e as perguntas, em `constants/mockWordSearchQuestions.ts`. Esses dois arquivos só seriam trocados se as RN-298 e RN-309 decidirem pelo banco (seção 7.8).
+- **Jogos (RN-270 a RN-313):** só os pontos passam pelo back (`hooks/useGameMatches.ts` chama `addCoins`; com o back, chama `POST /game-matches`). As equações são geradas em `utils/mathEquation.ts`; as palavras ficam em `constants/mockSpellingWords.ts` e as perguntas, em `constants/mockWordSearchQuestions.ts`. Esses dois arquivos só seriam trocados se as RN-298 e RN-309 decidirem pelo banco (seção 7.8).
 - **Contrato:** front e back estão em repositórios separados e não compartilham tipos automaticamente. O formato de cada rota (corpo e resposta) é combinado e registrado antes de implementar.
 
 ---
@@ -406,7 +441,7 @@ Os mocks estão no repositório do **front**, que é separado; o seed precisa de
 1. Decisões D1 a D4 (seção 1) e atualização do README e do `CLAUDE.md`.
 2. Esqueleto: `docker-compose.yml`, `prisma.config.ts`, `server.ts`, `app.ts` e uma rota de verificação (`GET /health`).
 3. `schema.prisma` da fase 1, a primeira migration e o seed.
-4. Autenticação (`/auth/register`, `/auth/login`, `/me`) e a ligação com o login e o cadastro do front.
+4. Autenticação (`/auth/register`, `/auth/login`, `/me`, `PATCH /me` e `PUT /me/password`) e a ligação com o login, o cadastro e o Perfil do front.
 5. Disciplinas, decks e cards (as telas de decks já estão prontas no front), incluindo a dificuldade salva no card e a fila da revisão com repetições (RN-170, RN-171).
 6. Provas e questões (criar, adicionar, editar e excluir), Vestibulares, estudo por disciplina das provas e realização da prova (as telas já estão prontas no front).
 7. Fase 2: sessões de revisão para os Relatórios, pontos, Rank, avatares e fundos.
@@ -423,19 +458,20 @@ Respostas pendentes no `REGRAS_DE_NEGOCIO.md` do front que alteram tabelas ou ro
 | RN-172 | Efeito da marcação na revisão em andamento, card sem dificuldade, ordem base, estudo por disciplina | `GET /decks/:deckId/review` e `POST /study/subject` |
 | RN-173 | Nome do estudo por disciplina sem conteúdo escolhido | `POST /study/subject`, `POST /study/exam-subject`, `ExamAttempt.title` |
 | RN-011 | Regras do "Usuário": tamanho, caracteres, maiúsculas, se pode trocar | Validação do cadastro e do login, índice único de `username` |
-| RN-012, RN-211 | Telas e funções citadas na ajuda que não existem (perfil, alterar senha, exportar ou excluir conta, 2FA, filtros de questões, explicação na correção, jogos) | Rotas novas em `/me` e, se a explicação entrar, um campo em `Question` |
+| RN-211 | Funções citadas na ajuda que não existem (filtros de questões, explicação na correção) | Se a explicação entrar, um campo em `Question` |
+| RN-341 | Trocar o usuário; trocar o e-mail pede confirmação no e-mail novo; método do 2FA; formato da exportação; prazo para desistir de excluir a conta | `PATCH /me`, `PATCH /me/two-factor`, `POST /auth/login`, `POST /me/data-export`, `DELETE /me` |
 | RN-036 | Tamanho máximo dos textos; nomes de deck repetidos | Validadores Zod, regras de unicidade |
 | RN-037 | Editar ou excluir o deck inteiro | `PATCH` e `DELETE /decks/:deckId` |
-| RN-099 | Desempate e tamanho do Rank; escolha do avatar; fundo preso ao avatar do mesmo personagem; fundo novo passa a ser usado ao ser liberado | `GET /ranking`, `PATCH /me/avatar`, `PATCH /me/background` (conferir `Background.character`), atualizar `User.backgroundId` ao subir de nível |
+| RN-099 | Desempate e tamanho do Rank; fundo preso ao avatar do mesmo personagem; fundo novo passa a ser usado ao ser liberado | `GET /ranking`, `PATCH /me/avatar`, `PATCH /me/background` (conferir `Background.character`), atualizar `User.backgroundId` ao subir de nível |
 | RN-118 | Acesso recente ao começar ou ao concluir; estudo por disciplina nos recentes | Onde o `RecentAccess` é gravado |
 | RN-193 | O que entra nas horas e nas questões dos Relatórios; início da semana e do mês; formato do mensal | `GET /reports` |
 | RN-156, RN-264 | Escala das estrelas; relação da dificuldade da questão com a da revisão | `Question.difficulty` |
 | RN-146, RN-258 | Quem pode editar ou excluir questões; se as provas de vestibular podem ser alteradas | `createdById`, as regras dos services e o `403` |
 | RN-147 | Ordem das questões de uma prova | `ExamQuestion.position` |
-| RN-254, RN-255, RN-256, RN-257 | Campos obrigatórios da prova e da questão; alternativa vazia; mínimo e máximo de alternativas | Validadores Zod |
+| RN-254, RN-255, RN-256, RN-257 | Campos obrigatórios da prova e da questão (disciplina e conteúdo já decididos: obrigatórios); alternativa vazia; mínimo e máximo de alternativas | Validadores Zod |
 | RN-259 | Pode excluir a última questão de uma prova? | `DELETE` da questão (`409`) |
-| RN-261, RN-262, RN-263, RN-265 | Estudo por disciplina das provas: fica salvo? Quantidade, sorteio e campos opcionais; dá moedas e entra nos Relatórios? | `POST /study/exam-subject`, `ExamAttempt` sem `examId`, `POST /attempts/:attemptId/submit`, `GET /reports` |
+| RN-261, RN-262, RN-263, RN-265 | Estudo por disciplina das provas: fica salvo? Quantidade, sorteio e dificuldade opcional (o conteúdo já é opcional); dá moedas e entra nos Relatórios? | `POST /study/exam-subject`, `ExamAttempt` sem `examId`, `POST /attempts/:attemptId/submit`, `GET /reports` |
 | RN-158 | A prova tem tempo limite? | `ExamAttempt` (prazo) |
 | RN-159 | Dá para sair e retomar a prova? | `ExamAttempt` em andamento, `AttemptHighlight`, `GET /attempts/:id` |
 | RN-160 | Pode entregar em branco? Pode refazer? | Validação do `submit`, várias realizações |
-| RN-288, RN-289, RN-298, RN-299, RN-309, RN-310 | Os jogos dão moedas, contam para a sequência ou para os Relatórios? Têm recorde? As equações, as palavras e as perguntas vêm do banco? | Seção 7.8: `GameSession`, `POST /game-sessions`, `CoinReason`, `SpellingWord`, `WordSearchQuestion` e rotas de equações, palavras e perguntas |
+| RN-288, RN-289, RN-298, RN-299, RN-309, RN-310 | Os jogos contam para a sequência ou para os Relatórios? Têm recorde? O Mago da Ciência dá pontos? As equações, as palavras e as perguntas vêm do banco? | Seção 7.8: `GameSession`, `POST /game-sessions`, `SpellingWord`, `WordSearchQuestion` e rotas de equações, palavras e perguntas |

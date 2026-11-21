@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/me/data-export"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Responde 501', () => pm.response.to.have.status(501));
+    language: text/javascript
+order: 9000

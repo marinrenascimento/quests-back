@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: a08968a0-9a7b-4878-8259-99134bf072ba
+
+localResources:
+  collections:
+    - ../Quests API
+  environments:
+    - ../quests.postman_environment.json
+    - ../Quests Local.environment.yaml

@@ -1,0 +1,38 @@
+$kind: http-request
+name: "403: alterar prova de vestibular"
+url: "{{baseUrl}}/exams/enem-2023-dia-1/questions"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "topicId": "matematica-geometria",
+      "title": "Proibida",
+      "statement": "Quanto mede a soma dos ângulos internos de um triângulo?",
+      "difficulty": "MEDIO",
+      "alternatives": [
+        {
+          "text": "90 graus",
+          "isCorrect": false
+        },
+        {
+          "text": "180 graus",
+          "isCorrect": true
+        },
+        {
+          "text": "360 graus",
+          "isCorrect": false
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Responde 403', () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 7000

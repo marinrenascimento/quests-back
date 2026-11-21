@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "sr.cavaleiro",
+      "password": "Quests123"
+    }
+auth:
+
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      pm.environment.set("token", pm.response.json().accessToken);
+      pm.test('Formato da aula', () => { const body = pm.response.json(); pm.expect(body.tokenType).to.eql('Bearer'); pm.expect(body.user.role).to.eql('visitante'); });
+    language: text/javascript
+order: 4000

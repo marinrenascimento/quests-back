@@ -1,0 +1,394 @@
+const { closeDb, createTopic, createUser, migrate, questionData } = require('../helpers/db');
+const { Alternative, AttemptAnswer, Exam, ExamAttempt, Question } = require('../../src/models');
+
+const correctAnswer = (attemptQuestion, saved) => {
+  const correct = saved.find((alternative) => alternative.isCorrect);
+  return { questionId: attemptQuestion.id, alternativeId: correct.id };
+};
+
+describe('provas, questões e realização', () => {
+  let owner;
+  let other;
+  let topicId;
+  let subjectId;
+  let entrance;
+  let entranceQuestion;
+
+  beforeAll(async () => {
+    await migrate();
+    owner = await createUser('dono');
+    other = await createUser('outro');
+    const created = await createTopic('Matemática', 'Geometria');
+    topicId = created.topic.id;
+    subjectId = created.subject.id;
+
+    entrance = await Exam.create({ title: 'ENEM 2023', institution: 'ENEM', year: 2023 });
+    entranceQuestion = await Question.create({
+      examId: entrance.id,
+      position: 1,
+      topicId,
+      title: 'Vestibular 1',
+      statement: 'Enunciado',
+      difficulty: 'DIFICIL',
+    });
+    await Alternative.bulkCreate([
+      { questionId: entranceQuestion.id, position: 0, text: 'Certa', isCorrect: true },
+      { questionId: entranceQuestion.id, position: 1, text: 'Errada', isCorrect: false },
+    ]);
+  });
+  afterAll(closeDb);
+
+  const createExam = (client = owner.client, questions = [questionData(topicId)], title = 'Prova') =>
+    client.post('/exams').send({ title, questions }).expect(201);
+
+  it('cria a prova com as questões, e ela só aparece em Minhas Provas do dono', async () => {
+    const { body } = await createExam(owner.client, [questionData(topicId), questionData(topicId)]);
+    expect(body).toMatchObject({ origin: 'usuario', questionsCount: 2 });
+    const mine = await owner.client.get('/exams').expect(200);
+    expect(mine.body.items.map((item) => item.id)).toContain(body.id);
+    const others = await other.client.get('/exams').expect(200);
+    expect(others.body.items.map((item) => item.id)).not.toContain(body.id);
+    await other.client.get(`/exams/${body.id}`).expect(404);
+    await other.client.post(`/exams/${body.id}/attempts`).expect(404);
+  });
+
+  it('valida a prova e a questão, sem salvar pela metade', async () => {
+    const before = await Exam.count();
+    await owner.client.post('/exams').send({ title: 'P', questions: [] }).expect(400);
+    await owner.client.post('/exams').send({ questions: [questionData(topicId)] }).expect(400);
+    const noCorrect = questionData(topicId, {
+      alternatives: [{ text: 'A', isCorrect: false }],
+    });
+    const twoCorrect = questionData(topicId, {
+      alternatives: [{ text: 'A', isCorrect: true }, { text: 'B', isCorrect: true }],
+    });
+    const emptyText = questionData(topicId, { alternatives: [{ text: ' ', isCorrect: true }] });
+    for (const question of [noCorrect, twoCorrect, emptyText, questionData(topicId, { title: '' })]) {
+      await owner.client.post('/exams').send({ title: 'P', questions: [question] }).expect(400);
+    }
+    await owner.client
+      .post('/exams')
+      .send({ title: 'P', questions: [questionData(topicId), questionData('nao-existe')] })
+      .expect(400);
+    expect(await Exam.count()).toBe(before);
+  });
+
+  it('o banco garante no máximo uma alternativa correta', async () => {
+    await expect(
+      Alternative.create({ questionId: entranceQuestion.id, position: 9, text: 'Outra', isCorrect: true }),
+    ).rejects.toThrow();
+  });
+
+  it('as provas de vestibular são lidas por todos e ninguém altera (403)', async () => {
+    const list = await other.client.get('/exams/entrance').expect(200);
+    expect(list.body.items[0]).toMatchObject({
+      origin: 'vestibular',
+      entranceExam: { name: 'ENEM', year: 2023 },
+      questionsCount: 1,
+    });
+    const exam = await other.client.get(`/exams/${entrance.id}`).expect(200);
+    expect(exam.body.origin).toBe('vestibular');
+
+    const url = `/exams/${entrance.id}/questions`;
+    await other.client.post(url).send(questionData(topicId)).expect(403);
+    await other.client.patch(`${url}/${entranceQuestion.id}`).send({ title: 'X' }).expect(403);
+    await other.client.delete(`${url}/${entranceQuestion.id}`).expect(403);
+  });
+
+  it('adiciona no fim, edita mantendo os ids das alternativas e a posição', async () => {
+    const { body: exam } = await createExam();
+    const url = `/exams/${exam.id}/questions`;
+    const added = await owner.client.post(url).send(questionData(topicId, { title: 'Segunda' })).expect(201);
+
+    const list = await owner.client.get(url).expect(200);
+    expect(list.body.items.map((item) => item.title)).toEqual(['Questão de teste', 'Segunda']);
+    expect(list.body.items[0].statement).toBeUndefined();
+
+    const { alternatives } = added.body;
+    const edited = await owner.client
+      .patch(`${url}/${added.body.id}`)
+      .send({
+        title: 'Editada',
+        // B passa a ser a primeira e a correta, C sai e entra uma nova
+        alternatives: [
+          { id: alternatives[1].id, text: 'B2', isCorrect: true },
+          { id: alternatives[0].id, text: 'A2', isCorrect: false },
+          { text: 'Nova', isCorrect: false },
+        ],
+      })
+      .expect(200);
+    expect(edited.body.title).toBe('Editada');
+    expect(edited.body.alternatives.map((item) => item.text)).toEqual(['B2', 'A2', 'Nova']);
+    expect(edited.body.alternatives[0]).toMatchObject({ id: alternatives[1].id, isCorrect: true });
+    expect(await Alternative.findByPk(alternatives[2].id)).toBeNull();
+
+    const again = await owner.client.get(url).expect(200);
+    expect(again.body.items[1].title).toBe('Editada');
+
+    await owner.client
+      .patch(`${url}/${added.body.id}`)
+      .send({ alternatives: [{ id: 'de-outra-questao', text: 'X', isCorrect: true }] })
+      .expect(400);
+    await other.client.patch(`${url}/${added.body.id}`).send({ title: 'Y' }).expect(404);
+  });
+
+  it('não exclui a única questão da prova (409)', async () => {
+    const { body: exam } = await createExam();
+    const { body: list } = await owner.client.get(`/exams/${exam.id}/questions`).expect(200);
+    await owner.client.delete(`/exams/${exam.id}/questions/${list.items[0].id}`).expect(409);
+  });
+
+  it('a realização nunca envia o gabarito', async () => {
+    const { body: exam } = await createExam();
+    const { body: attempt } = await owner.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    expect(JSON.stringify(attempt)).not.toContain('isCorrect');
+    expect(attempt.questions[0]).toMatchObject({ position: 1 });
+    expect(attempt.questions[0].statement).toBeDefined();
+
+    const { body: study } = await owner.client
+      .post('/study/exam-subject')
+      .send({ subjectId, quantity: 5 })
+      .expect(201);
+    expect(JSON.stringify(study)).not.toContain('isCorrect');
+
+    // Em Visualizar Questão o gabarito aparece
+    const { body: view } = await owner.client
+      .get(`/exams/${exam.id}/questions/${attempt.questions[0].id}`)
+      .expect(200);
+    expect(view.alternatives.some((item) => item.isCorrect)).toBe(true);
+  });
+
+  it('a entrega corrige, dá 1 moeda por acerto e a sequência, e aceita questões em branco', async () => {
+    const student = await createUser('aluno');
+    const { body: exam } = await createExam(student.client, [
+      questionData(topicId),
+      questionData(topicId),
+      questionData(topicId),
+    ]);
+    const { body: attempt } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    const [q1, q2] = attempt.questions;
+    const right = await Alternative.findAll({ where: { questionId: q1.id } });
+    const wrong = (await Alternative.findAll({ where: { questionId: q2.id } })).find((item) => !item.isCorrect);
+
+    const { body } = await student.client
+      .post(`/attempts/${attempt.attemptId}/submit`)
+      .send({ answers: [correctAnswer(q1, right), { questionId: q2.id, alternativeId: wrong.id }] })
+      .expect(200);
+    // 1 acerto + 1 do primeiro dia da sequência; a 3ª questão ficou em branco
+    expect(body).toMatchObject({ status: 'SUBMITTED', total: 3, answered: 2, correctCount: 1, coinsEarned: 2, coins: 2 });
+    expect(await AttemptAnswer.count({ where: { attemptId: attempt.attemptId } })).toBe(2);
+
+    await student.client.post(`/attempts/${attempt.attemptId}/submit`).send({ answers: [] }).expect(409);
+    await student.client.post(`/attempts/${attempt.attemptId}/abandon`).expect(409);
+
+    // Refazer dá moedas de novo, mas a sequência só sobe uma vez por dia
+    const { body: redo } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    const { body: second } = await student.client
+      .post(`/attempts/${redo.attemptId}/submit`)
+      .send({ answers: [correctAnswer(redo.questions[0], await Alternative.findAll({ where: { questionId: redo.questions[0].id } }))] })
+      .expect(200);
+    expect(second).toMatchObject({ coinsEarned: 1, coins: 3 });
+  });
+
+  it('entregar sem acertos não dá moeda nem conta para a sequência', async () => {
+    const student = await createUser('zerado');
+    const { body: exam } = await createExam(student.client);
+    const { body: attempt } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    const { body } = await student.client
+      .post(`/attempts/${attempt.attemptId}/submit`)
+      .send({ answers: [] })
+      .expect(200);
+    expect(body).toMatchObject({ answered: 0, correctCount: 0, coinsEarned: 0, coins: 0 });
+    const me = await student.client.get('/me').expect(200);
+    expect(me.body.streakDays).toBe(0);
+  });
+
+  it('recusa resposta de outra questão, de questão fora da prova e repetida', async () => {
+    const { body: exam } = await createExam(owner.client, [questionData(topicId), questionData(topicId)]);
+    const { body: attempt } = await owner.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    const [q1, q2] = attempt.questions;
+    const submit = (answers) => owner.client.post(`/attempts/${attempt.attemptId}/submit`).send({ answers });
+
+    await submit([{ questionId: q1.id, alternativeId: q2.alternatives[0].id }]).expect(400);
+    await submit([{ questionId: entranceQuestion.id, alternativeId: q1.alternatives[0].id }]).expect(400);
+    await submit([
+      { questionId: q1.id, alternativeId: q1.alternatives[0].id },
+      { questionId: q1.id, alternativeId: q1.alternatives[1].id },
+    ]).expect(400);
+    await other.client.post(`/attempts/${attempt.attemptId}/submit`).send({ answers: [] }).expect(404);
+  });
+
+  it('não dá para retomar: começar outra prova abandona a que ficou em andamento', async () => {
+    const student = await createUser('fechou');
+    const { body: exam } = await createExam(student.client);
+    const { body: first } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    await student.client.get(`/attempts/${first.attemptId}`).expect(404);
+
+    const { body: second } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    const old = await ExamAttempt.findByPk(first.attemptId);
+    expect(old.status).toBe('ABANDONED');
+    expect(old.endedAt).toBeNull();
+    await student.client.post(`/attempts/${first.attemptId}/submit`).send({ answers: [] }).expect(409);
+
+    await student.client.post(`/attempts/${second.attemptId}/abandon`).expect(204);
+    const closed = await ExamAttempt.findByPk(second.attemptId);
+    expect(closed.status).toBe('ABANDONED');
+    expect(closed.endedAt).not.toBeNull();
+  });
+
+  it('o sorteio por disciplina usa só as questões de vestibular e as do próprio usuário', async () => {
+    const { topic, subject } = await createTopic('Química', 'Soluções');
+    const alice = await createUser('alice');
+    const bob = await createUser('bob');
+    const entranceChem = await Exam.create({ title: 'Vestibular Química', institution: 'UEL', year: 2023 });
+    const question = await Question.create({
+      examId: entranceChem.id,
+      position: 1,
+      topicId: topic.id,
+      title: 'Do vestibular',
+      statement: 'E',
+      difficulty: 'MEDIO',
+    });
+    await Alternative.create({ questionId: question.id, position: 0, text: 'A', isCorrect: true });
+    await createExam(alice.client, [questionData(topic.id, { title: 'Da Alice', difficulty: 'FACIL' })]);
+    await createExam(bob.client, [questionData(topic.id, { title: 'Do Bob', difficulty: 'DIFICIL' })]);
+
+    const draw = async (client, extra = {}) => {
+      const { body } = await client
+        .post('/study/exam-subject')
+        .send({ subjectId: subject.id, quantity: 30, ...extra })
+        .expect(201);
+      return body;
+    };
+
+    const forAlice = await draw(alice.client);
+    expect(forAlice.title).toBe('Química');
+    expect(forAlice.examId).toBeNull();
+    expect(forAlice.questions.map((item) => item.title).sort()).toEqual(['Da Alice', 'Do vestibular']);
+    expect(forAlice.questions.map((item) => item.position).sort()).toEqual([1, 2]);
+
+    const forBob = await draw(bob.client);
+    expect(forBob.questions.map((item) => item.title).sort()).toEqual(['Do Bob', 'Do vestibular']);
+
+    const withTopic = await draw(alice.client, { topicId: topic.id, difficulty: 'FACIL' });
+    expect(withTopic.title).toBe('Química - Soluções');
+    expect(withTopic.questions.map((item) => item.title)).toEqual(['Da Alice']);
+
+    // A questão do Bob não abre para a Alice: nível só com questão dele é "sem questão"
+    const { body: empty } = await alice.client
+      .post('/study/exam-subject')
+      .send({ subjectId: subject.id, difficulty: 'DIFICIL', quantity: 5 })
+      .expect(400);
+    expect(empty.error.fields.difficulty).toBeDefined();
+
+    const options = await alice.client.get('/study/exam-subjects').expect(200);
+    const chemistry = options.body.items.find((item) => item.id === subject.id);
+    expect(chemistry.topics[0].difficulties.sort()).toEqual(['FACIL', 'MEDIO']);
+
+    // Sorteio não aparece em Minhas Provas nem nos recentes
+    const mine = await alice.client.get('/exams').expect(200);
+    expect(mine.body.items).toHaveLength(1);
+    const recent = await alice.client.get('/me/recent').expect(200);
+    expect(recent.body.items).toHaveLength(0);
+  });
+
+  it('excluída depois de usada, a questão sai da prova e dos sorteios, e o Relatório não muda', async () => {
+    const { topic, subject } = await createTopic('Biologia', 'Genética');
+    const student = await createUser('relatorio');
+    const { body: exam } = await createExam(student.client, [
+      questionData(topic.id, { title: 'Usada' }),
+      questionData(topic.id, { title: 'Fica' }),
+    ]);
+    const { body: attempt } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    const used = attempt.questions[0];
+    const saved = await Alternative.findAll({ where: { questionId: used.id } });
+    await student.client
+      .post(`/attempts/${attempt.attemptId}/submit`)
+      .send({ answers: [correctAnswer(used, saved)] })
+      .expect(200);
+
+    const reportBefore = await student.client.get('/reports?period=semanal').expect(200);
+    expect(reportBefore.body).toMatchObject({ correctQuestions: 1, answeredQuestions: 1, accuracyPercent: 100 });
+
+    // Trocar o gabarito depois da entrega não muda o resultado
+    const wrong = saved.find((item) => !item.isCorrect);
+    await student.client
+      .patch(`/exams/${exam.id}/questions/${used.id}`)
+      .send({ alternatives: [{ id: wrong.id, text: 'Agora certa', isCorrect: true }] })
+      .expect(200);
+    const reportEdited = await student.client.get('/reports?period=semanal').expect(200);
+    expect(reportEdited.body.correctQuestions).toBe(1);
+
+    await student.client.delete(`/exams/${exam.id}/questions/${used.id}`).expect(204);
+    expect(await Question.findByPk(used.id)).toBeNull();
+    expect(await Question.findByPk(used.id, { paranoid: false })).not.toBeNull();
+
+    const list = await student.client.get(`/exams/${exam.id}/questions`).expect(200);
+    expect(list.body.items.map((item) => item.title)).toEqual(['Fica']);
+    const { body: examNow } = await student.client.get(`/exams/${exam.id}`).expect(200);
+    expect(examNow.questionsCount).toBe(1);
+    await student.client.get(`/exams/${exam.id}/questions/${used.id}`).expect(404);
+
+    const { body: draw } = await student.client
+      .post('/study/exam-subject')
+      .send({ subjectId: subject.id, quantity: 30 })
+      .expect(201);
+    expect(draw.questions.map((item) => item.title)).toEqual(['Fica']);
+
+    const report = await student.client.get('/reports?period=mensal').expect(200);
+    expect(report.body).toMatchObject({ correctQuestions: 1, accuracyPercent: 100 });
+    expect(report.body.subjects).toEqual([{ id: subject.id, subject: 'Biologia', percent: 100 }]);
+    expect(report.body.hoursComparison).toHaveLength(2);
+
+    // A posição nova não colide com a da questão excluída, que continua no banco
+    const added = await student.client
+      .post(`/exams/${exam.id}/questions`)
+      .send(questionData(topic.id, { title: 'Nova' }))
+      .expect(201);
+    expect(added.body.title).toBe('Nova');
+  });
+
+  it('o relatório semanal traz os 7 dias, e a questão sem uso sai de vez ao excluir', async () => {
+    const student = await createUser('semana');
+    const { body: report } = await student.client.get('/reports').expect(200);
+    expect(report.period).toBe('semanal');
+    expect(report.dailyHours.map((day) => day.label)).toEqual(['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']);
+    await student.client.get('/reports?period=anual').expect(400);
+
+    const { body: exam } = await createExam(student.client, [questionData(topicId), questionData(topicId)]);
+    const { body: list } = await student.client.get(`/exams/${exam.id}/questions`).expect(200);
+    const unused = list.items[0].id;
+    await student.client.delete(`/exams/${exam.id}/questions/${unused}`).expect(204);
+    expect(await Question.findByPk(unused, { paranoid: false })).toBeNull();
+  });
+
+  it('o Rank ordena pelas moedas e mostra o cartão do usuário', async () => {
+    const { body } = await owner.client.get('/ranking').expect(200);
+    const points = body.items.map((item) => item.points);
+    expect(points).toEqual([...points].sort((a, b) => b - a));
+    expect(body.items[0].position).toBe(1);
+    expect(body.me.id).toBe(owner.user.id);
+    expect(body.items[body.me.position - 1].id).toBe(owner.user.id);
+    expect(body.me).toMatchObject({ tier: 'bronze', avatarId: 'cavaleiro' });
+    expect(JSON.stringify(body)).not.toContain('email');
+  });
+
+  it('fazer a prova entra nos acessos recentes, no máximo 2, e os de vestibular também', async () => {
+    const student = await createUser('recentes');
+    const { body: a } = await createExam(student.client, [questionData(topicId)], 'A');
+    const { body: b } = await createExam(student.client, [questionData(topicId)], 'B');
+    await student.client.post(`/exams/${a.id}/attempts`).expect(201);
+    await student.client.post(`/exams/${b.id}/attempts`).expect(201);
+    await student.client.post(`/exams/${entrance.id}/attempts`).expect(201);
+    const { body } = await student.client.get('/me/recent').expect(200);
+    expect(body.items.map((item) => item.name)).toEqual(['ENEM 2023', 'B']);
+  });
+
+  it('prova de vestibular sem questões responde 409 ao começar', async () => {
+    const empty = await Exam.create({ title: 'UEL 2023', institution: 'UEL', year: 2023 });
+    const { body } = await owner.client.post(`/exams/${empty.id}/attempts`).expect(409);
+    expect(body.error.code).toBe('EXAM_EMPTY');
+    const { body: exam } = await owner.client.get(`/exams/${empty.id}`).expect(200);
+    expect(exam.questionsCount).toBe(0);
+  });
+});

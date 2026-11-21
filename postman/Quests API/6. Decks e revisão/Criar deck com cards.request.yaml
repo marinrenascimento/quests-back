@@ -1,0 +1,35 @@
+$kind: http-request
+url: "{{baseUrl}}/decks"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Deck do Postman",
+      "description": "Criado pela collection",
+      "cards": [
+        {
+          "topicId": "matematica-geometria",
+          "front": "Quantos lados tem um hexágono?",
+          "back": "Seis"
+        },
+        {
+          "topicId": "matematica-geometria",
+          "front": "Quantos lados tem um pentágono?",
+          "back": "Cinco"
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 201', () => pm.response.to.have.status(201));
+      pm.environment.set("deckId", pm.response.json().id);
+    language: text/javascript
+order: 2000

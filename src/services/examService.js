@@ -1,0 +1,259 @@
+const { Sequelize } = require('sequelize');
+const { Alternative, AttemptQuestion, Exam, Question, Subject, Topic } = require('../models');
+const { conflict, forbidden, invalidField, notFound } = require('../utils/httpError');
+const { runInTransaction } = require('../utils/transaction');
+const { paginate } = require('../utils/pagination');
+const { visibleExamWhere } = require('./subjectService');
+
+const EXAM_NOT_FOUND = 'Prova Não Encontrada';
+const QUESTION_NOT_FOUND = 'Questão Não Encontrada';
+const LOCKED_EXAM = 'Provas de Vestibular Não Podem Ser Alteradas';
+const LAST_QUESTION = 'A Prova Precisa de Pelo Menos 1 Questão.';
+
+const questionInclude = [
+  { model: Topic, include: [Subject] },
+  { model: Alternative },
+];
+const questionOrder = [
+  ['position', 'ASC'],
+  [Alternative, 'position', 'ASC'],
+];
+const questionsCount = [
+  Sequelize.literal(
+    '(SELECT COUNT(*) FROM questions AS q WHERE q.examId = `Exam`.`id` AND q.deletedAt IS NULL)',
+  ),
+  'questionsCount',
+];
+
+const serializeExam = (exam) => ({
+  id: exam.id,
+  title: exam.title,
+  origin: exam.ownerId ? 'usuario' : 'vestibular',
+  ...(exam.ownerId ? {} : { entranceExam: { name: exam.institution, year: exam.year } }),
+  questionsCount: exam.get('questionsCount'),
+});
+
+const serializeLabels = (question) => ({
+  subject: { id: question.Topic.Subject.id, name: question.Topic.Subject.name },
+  topic: { id: question.Topic.id, name: question.Topic.name },
+});
+
+/** Item da grade de Questões da Prova: o enunciado fica no Visualizar (RN-138) */
+const serializeQuestionSummary = (question) => ({
+  id: question.id,
+  title: question.title,
+  difficulty: question.difficulty,
+  ...serializeLabels(question),
+});
+
+/** Questão completa, COM o gabarito: só para Visualizar e Editar, nunca para a realização (RN-244) */
+const serializeQuestion = (question) => ({
+  ...serializeQuestionSummary(question),
+  statement: question.statement,
+  alternatives: question.Alternatives.map((alternative) => ({
+    id: alternative.id,
+    text: alternative.text,
+    isCorrect: alternative.isCorrect,
+  })),
+});
+
+/** A prova do usuário ou de vestibular. A de outro usuário responde 404, para não revelar que existe. */
+async function findVisibleExam(examId, userId, options = {}) {
+  const exam = await Exam.findOne({
+    where: { id: examId, ...visibleExamWhere(userId) },
+    attributes: { include: [questionsCount] },
+    ...options,
+  });
+  if (!exam) {
+    throw notFound(EXAM_NOT_FOUND);
+  }
+  return exam;
+}
+
+/** Só a prova do próprio usuário pode ser alterada (RN-247, RN-258) */
+async function findEditableExam(examId, userId, options = {}) {
+  const exam = await findVisibleExam(examId, userId, options);
+  if (!exam.ownerId) {
+    throw forbidden(LOCKED_EXAM, 'EXAM_LOCKED');
+  }
+  return exam;
+}
+
+async function findQuestion(examId, questionId, options = {}) {
+  const question = await Question.findOne({
+    where: { id: questionId, examId },
+    include: questionInclude,
+    order: [[Alternative, 'position', 'ASC']],
+    ...options,
+  });
+  if (!question) {
+    throw notFound(QUESTION_NOT_FOUND);
+  }
+  return question;
+}
+
+async function createQuestionRow(examId, position, { alternatives, ...values }, transaction) {
+  if (!(await Topic.count({ where: { id: values.topicId }, transaction }))) {
+    throw invalidField('topicId', 'Conteúdo Não Encontrado.');
+  }
+  const question = await Question.create({ ...values, examId, position }, { transaction });
+  await Alternative.bulkCreate(
+    alternatives.map(({ text, isCorrect }, index) => ({
+      questionId: question.id,
+      position: index,
+      text,
+      isCorrect,
+    })),
+    { transaction },
+  );
+  return question;
+}
+
+async function listMyExams(userId, { cursor, limit }) {
+  const { items, nextCursor } = await paginate(Exam, {
+    where: { ownerId: userId },
+    attributes: { include: [questionsCount] },
+    orderBy: 'createdAt',
+    direction: 'DESC',
+    cursor,
+    limit,
+  });
+  return { items: items.map(serializeExam), nextCursor };
+}
+
+async function listEntranceExams({ cursor, limit }) {
+  const { items, nextCursor } = await paginate(Exam, {
+    where: { ownerId: null },
+    attributes: { include: [questionsCount] },
+    orderBy: 'createdAt',
+    direction: 'DESC',
+    cursor,
+    limit,
+  });
+  return { items: items.map(serializeExam), nextCursor };
+}
+
+/** Cria a prova com as questões adicionadas, numa transação só (RN-231) */
+async function createExam(userId, { title, questions }) {
+  const examId = await runInTransaction(async (transaction) => {
+    const exam = await Exam.create({ title, ownerId: userId }, { transaction });
+    for (const [index, question] of questions.entries()) {
+      await createQuestionRow(exam.id, index + 1, question, transaction);
+    }
+    return exam.id;
+  });
+  return serializeExam(await findVisibleExam(examId, userId));
+}
+
+async function getExam(examId, userId) {
+  return serializeExam(await findVisibleExam(examId, userId));
+}
+
+async function listQuestions(examId, userId, { cursor, limit }) {
+  await findVisibleExam(examId, userId);
+  const { items, nextCursor } = await paginate(Question, {
+    where: { examId },
+    include: [{ model: Topic, include: [Subject] }],
+    orderBy: 'position',
+    cursor,
+    limit,
+  });
+  return { items: items.map(serializeQuestionSummary), nextCursor };
+}
+
+async function getQuestion(examId, questionId, userId) {
+  await findVisibleExam(examId, userId);
+  return serializeQuestion(await findQuestion(examId, questionId));
+}
+
+/** Adiciona no fim da prova. A posição conta as excluídas, que continuam no banco (RN-235 a RN-242). */
+async function addQuestion(examId, userId, values) {
+  const questionId = await runInTransaction(async (transaction) => {
+    await findEditableExam(examId, userId, { transaction });
+    const lastPosition =
+      (await Question.max('position', { where: { examId }, paranoid: false, transaction })) ?? 0;
+    const question = await createQuestionRow(examId, lastPosition + 1, values, transaction);
+    return question.id;
+  });
+  return serializeQuestion(await findQuestion(examId, questionId));
+}
+
+/**
+ * Atualiza as alternativas mantendo os ids das que continuam, para as respostas antigas não perderem
+ * a referência. As posições e a correta são liberadas antes, por causa dos índices únicos.
+ */
+async function replaceAlternatives(questionId, alternatives, transaction) {
+  const existing = await Alternative.findAll({ where: { questionId }, transaction });
+  const existingIds = new Set(existing.map((alternative) => alternative.id));
+  const keptIds = new Set(alternatives.map((alternative) => alternative.id).filter(Boolean));
+
+  if ([...keptIds].some((id) => !existingIds.has(id))) {
+    throw invalidField('alternatives', 'Alternativa Não Encontrada.');
+  }
+
+  for (const [index, alternative] of existing.entries()) {
+    if (keptIds.has(alternative.id)) {
+      await alternative.update({ position: -(index + 1), isCorrect: false }, { transaction });
+    } else {
+      await alternative.destroy({ transaction });
+    }
+  }
+  for (const [index, { id, text, isCorrect }] of alternatives.entries()) {
+    if (id) {
+      await Alternative.update(
+        { text, isCorrect, position: index },
+        { where: { id }, transaction },
+      );
+    } else {
+      await Alternative.create({ questionId, text, isCorrect, position: index }, { transaction });
+    }
+  }
+}
+
+/** Mantém a posição da questão (RN-245) */
+async function updateQuestion(examId, questionId, userId, { alternatives, ...values }) {
+  await runInTransaction(async (transaction) => {
+    await findEditableExam(examId, userId, { transaction });
+    const question = await findQuestion(examId, questionId, { transaction });
+    if (values.topicId && !(await Topic.count({ where: { id: values.topicId }, transaction }))) {
+      throw invalidField('topicId', 'Conteúdo Não Encontrado.');
+    }
+    await question.update(values, { transaction });
+    if (alternatives) {
+      await replaceAlternatives(questionId, alternatives, transaction);
+    }
+  });
+  return serializeQuestion(await findQuestion(examId, questionId));
+}
+
+/**
+ * A prova não fica sem questões (RN-259). A questão já usada numa realização fica no banco (deletedAt),
+ * para os Relatórios não mudarem. A que nunca foi usada sai de vez.
+ */
+async function deleteQuestion(examId, questionId, userId) {
+  await runInTransaction(async (transaction) => {
+    await findEditableExam(examId, userId, { transaction });
+    const question = await findQuestion(examId, questionId, { transaction });
+    if ((await Question.count({ where: { examId }, transaction })) <= 1) {
+      throw conflict(LAST_QUESTION, undefined, 'LAST_QUESTION');
+    }
+    const used = await AttemptQuestion.count({ where: { questionId }, transaction });
+    await question.destroy({ force: used === 0, transaction });
+  });
+}
+
+module.exports = {
+  listMyExams,
+  listEntranceExams,
+  createExam,
+  getExam,
+  findVisibleExam,
+  listQuestions,
+  getQuestion,
+  addQuestion,
+  updateQuestion,
+  deleteQuestion,
+  questionInclude,
+  questionOrder,
+  serializeLabels,
+};
