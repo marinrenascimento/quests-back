@@ -65,7 +65,7 @@ async function createAttempt({ userId, examId = null, title, questions, transact
   };
 }
 
-/** Fazer a prova conta como acesso recente (RN-117) */
+/** Só começar não conta como acesso recente: conta entregar (RN-117) */
 async function startExamAttempt(examId, userId) {
   return runInTransaction(async (transaction) => {
     const exam = await findVisibleExam(examId, userId, { transaction });
@@ -79,7 +79,6 @@ async function startExamAttempt(examId, userId) {
       throw conflict('Nenhuma Questão Nesta Prova', undefined, 'EXAM_EMPTY');
     }
     const attempt = await createAttempt({ userId, examId, title: exam.title, questions, transaction });
-    await recordAccess(userId, { examId }, transaction);
     return attempt;
   });
 }
@@ -162,6 +161,10 @@ async function submitAttempt(attemptId, userId, { answers }) {
     await AttemptAnswer.bulkCreate(rows, { transaction });
 
     const correctCount = rows.filter((row) => row.isCorrect).length;
+    // Entregar uma prova salva (não um sorteio por disciplina) a leva ao topo dos recentes (RN-117)
+    if (attempt.examId) {
+      await recordAccess(userId, { examId: attempt.examId }, transaction);
+    }
     await attempt.update(
       { status: ATTEMPT_STATUS.SUBMITTED, endedAt: new Date(), correctCount },
       { transaction },

@@ -105,7 +105,39 @@ describe('disciplinas, decks e revisão', () => {
     expect(await RecentAccess.count({ where: { deckId: body.id } })).toBe(0);
   });
 
-  it('a fila da revisão repete os cards difíceis e registra o acesso recente', async () => {
+  it('responder um card leva o deck ao topo dos recentes, com descrição e quantidade, sem duplicar', async () => {
+    const student = await createUser('recentes-deck');
+    const { body: first } = await createDeck(['A'], student.client);
+    const { body: second } = await createDeck(['A', 'B'], student.client);
+    const answer = async (deckId) => {
+      const cards = await student.client.get(`/decks/${deckId}/cards`).expect(200);
+      await student.client
+        .put(`/decks/${deckId}/cards/${cards.body.items[0].id}/difficulty`)
+        .send({ difficulty: 'FACIL' })
+        .expect(200);
+    };
+
+    // Só abrir a revisão não conta
+    await student.client.get(`/decks/${first.id}/review`).expect(200);
+    expect((await student.client.get('/me/recent').expect(200)).body.items).toHaveLength(0);
+
+    await answer(first.id);
+    await answer(second.id);
+    await answer(first.id);
+    const { body } = await student.client.get('/me/recent').expect(200);
+    expect(body.items).toEqual([
+      expect.objectContaining({ type: 'deck', id: first.id, name: 'Deck', description: 'Desc', count: 1 }),
+      expect.objectContaining({ type: 'deck', id: second.id, count: 2 }),
+    ]);
+
+    // Excluído (último card removido), sai dos recentes
+    const cards = await student.client.get(`/decks/${first.id}/cards`).expect(200);
+    await student.client.delete(`/decks/${first.id}/cards/${cards.body.items[0].id}`).expect(200);
+    const after = await student.client.get('/me/recent').expect(200);
+    expect(after.body.items.map((item) => item.id)).toEqual([second.id]);
+  });
+
+  it('a fila da revisão repete os cards difíceis e responder registra o acesso recente', async () => {
     const { body } = await createDeck(['A', 'B', 'C']);
     const cards = await owner.client.get(`/decks/${body.id}/cards`).expect(200);
     const b = cards.body.items[1];
