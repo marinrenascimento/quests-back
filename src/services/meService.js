@@ -5,6 +5,8 @@ const { conflict, forbidden, invalidField, notFound, HttpError } = require('../u
 const { levelForCoins } = require('../utils/level');
 const { sanitizeUser } = require('../utils/sanitizeUser');
 const { EMAIL_TAKEN, hashPassword } = require('./authService');
+const { cardsCount } = require('./deckService');
+const { questionsCount } = require('./examService');
 
 const WRONG_PASSWORD = 'Senha Incorreta.';
 const RECENT_LIMIT = 2;
@@ -75,21 +77,38 @@ function requestDataExport() {
   throw new HttpError(501, 'NOT_IMPLEMENTED', 'A Exportação de Dados Ainda Não Está Disponível.');
 }
 
-/** Os 2 últimos decks ou provas estudados (RN-112, RN-117) */
+/**
+ * Os 2 últimos decks ou provas respondidos, do mais recente ao mais antigo, com o que o cartão da
+ * Home mostra: nome, descrição (só deck) e quantidade de cards ou de questões (RN-112, RN-117).
+ * Excluído, o item sai da tabela em cascata e o seguinte ocupa o lugar.
+ */
 async function listRecent(userId) {
   const rows = await RecentAccess.findAll({
     where: { userId },
     include: [
-      { model: Deck, attributes: ['id', 'title'] },
-      { model: Exam, attributes: ['id', 'title'] },
+      { model: Deck, attributes: ['id', 'title', 'description', cardsCount] },
+      { model: Exam, attributes: ['id', 'title', questionsCount] },
     ],
     order: [['accessedAt', 'DESC']],
     limit: RECENT_LIMIT,
   });
   return rows.map((row) =>
     row.Deck
-      ? { type: 'deck', id: row.Deck.id, name: row.Deck.title, accessedAt: row.accessedAt }
-      : { type: 'exam', id: row.Exam.id, name: row.Exam.title, accessedAt: row.accessedAt },
+      ? {
+          type: 'deck',
+          id: row.Deck.id,
+          name: row.Deck.title,
+          description: row.Deck.description ?? '',
+          count: Number(row.Deck.get('cardsCount')),
+          accessedAt: row.accessedAt,
+        }
+      : {
+          type: 'exam',
+          id: row.Exam.id,
+          name: row.Exam.title,
+          count: Number(row.Exam.get('questionsCount')),
+          accessedAt: row.accessedAt,
+        },
   );
 }
 

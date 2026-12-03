@@ -151,7 +151,7 @@ async function deleteCard(deckId, cardId, userId) {
   });
 }
 
-/** Fila da revisão. Estudar o deck conta como acesso recente (RN-117). */
+/** Fila da revisão. Só abrir não conta como acesso recente: conta responder um card (RN-117). */
 async function getReviewQueue(deckId, userId) {
   const deck = await findOwnedDeck(deckId, userId);
   const cards = await Flashcard.findAll({
@@ -159,11 +159,14 @@ async function getReviewQueue(deckId, userId) {
     include: cardInclude,
     order: [['position', 'ASC']],
   });
-  await recordAccess(userId, { deckId });
   return { deck: serializeDeck(deck), queue: buildReviewQueue(cards).map(serializeCard) };
 }
 
-/** Salva a última dificuldade marcada e, dentro de uma sessão, guarda o histórico (RN-089, RN-170) */
+/**
+ * Salva a última dificuldade marcada e, dentro de uma sessão, guarda o histórico (RN-089, RN-170).
+ * Responder o card (na revisão do deck ou no estudo por disciplina) leva o deck dele ao topo dos
+ * acessos recentes (RN-117).
+ */
 async function setCardDifficulty(deckId, cardId, userId, { difficulty, sessionId }) {
   return runInTransaction(async (transaction) => {
     const card = await findOwnedCard(deckId, cardId, userId, { transaction });
@@ -176,6 +179,7 @@ async function setCardDifficulty(deckId, cardId, userId, { difficulty, sessionId
       await CardReview.create({ sessionId, flashcardId: cardId, difficulty, reviewedAt }, { transaction });
     }
     await card.update({ difficulty, lastReviewedAt: reviewedAt }, { transaction });
+    await recordAccess(userId, { deckId }, transaction);
     return serializeCard(card);
   });
 }
@@ -207,6 +211,7 @@ async function studySubject(userId, { subjectId, topicId, quantity }) {
 }
 
 module.exports = {
+  cardsCount,
   listDecks,
   createDeck,
   getDeck,

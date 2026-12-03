@@ -397,15 +397,40 @@ describe('provas, questões e realização', () => {
     expect(JSON.stringify(body)).not.toContain('email');
   });
 
-  it('fazer a prova entra nos acessos recentes, no máximo 2, e os de vestibular também', async () => {
+  /** Começa e entrega a prova (sem respostas: entregar já conta como responder) */
+  const answerExam = async (client, examId) => {
+    const { body: attempt } = await client.post(`/exams/${examId}/attempts`).expect(201);
+    await client.post(`/attempts/${attempt.attemptId}/submit`).send({ answers: [] }).expect(200);
+  };
+
+  it('entregar a prova entra nos acessos recentes, no máximo 2, e os de vestibular também', async () => {
     const student = await createUser('recentes');
     const { body: a } = await createExam(student.client, [questionData(topicId)], 'A');
     const { body: b } = await createExam(student.client, [questionData(topicId)], 'B');
-    await student.client.post(`/exams/${a.id}/attempts`).expect(201);
-    await student.client.post(`/exams/${b.id}/attempts`).expect(201);
-    await student.client.post(`/exams/${entrance.id}/attempts`).expect(201);
+    await answerExam(student.client, a.id);
+    await answerExam(student.client, b.id);
+    await answerExam(student.client, entrance.id);
     const { body } = await student.client.get('/me/recent').expect(200);
     expect(body.items.map((item) => item.name)).toEqual(['ENEM 2023', 'B']);
+    expect(body.items[1]).toMatchObject({ type: 'exam', id: b.id, count: 1 });
+    expect(body.items[1].description).toBeUndefined();
+  });
+
+  it('só começar ou sair sem entregar não conta; responder de novo só sobe a prova', async () => {
+    const student = await createUser('recentes-entrega');
+    const { body: a } = await createExam(student.client, [questionData(topicId)], 'A');
+    const { body: b } = await createExam(student.client, [questionData(topicId)], 'B');
+
+    const { body: started } = await student.client.post(`/exams/${a.id}/attempts`).expect(201);
+    expect((await student.client.get('/me/recent').expect(200)).body.items).toHaveLength(0);
+    await student.client.post(`/attempts/${started.attemptId}/abandon`).expect(204);
+    expect((await student.client.get('/me/recent').expect(200)).body.items).toHaveLength(0);
+
+    await answerExam(student.client, a.id);
+    await answerExam(student.client, b.id);
+    await answerExam(student.client, a.id);
+    const { body } = await student.client.get('/me/recent').expect(200);
+    expect(body.items.map((item) => item.name)).toEqual(['A', 'B']);
   });
 
   it('prova de vestibular sem questões responde 409 ao começar', async () => {

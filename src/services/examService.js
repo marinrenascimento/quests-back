@@ -262,6 +262,7 @@ async function deleteQuestion(examId, questionId, userId) {
 }
 
 module.exports = {
+  questionsCount,
   listMyExams,
   listEntranceExams,
   createExam,
