@@ -14,7 +14,8 @@ Node.js (`^22.12` ou `^24`) + Express 5 + Sequelize 6 + SQLite, em CommonJS. Lei
 - Banco: mudança de estrutura só por **migration nova**. Não edite uma migration que outra pessoa já rodou, nem altere tabelas pelo DataGrip.
 - Declare `onDelete` em toda relação opcional, nos models e nas migrations. Com `SET NULL`, excluir uma conta transformaria as provas dela em vestibulares (`Exam.ownerId` vazio).
 - Transações: use `runInTransaction` (`utils/transaction.js`), nunca `sequelize.transaction` direto, e passe `{ transaction }` em todas as consultas dentro dela. Não chame `runInTransaction` de dentro de outra transação.
-- Moedas: só pelo `coinService.awardCoins`, dentro de uma transação, para `User.coins` continuar igual à soma de `CoinTransaction`. Os jogos não dão moedas por enquanto (decisão do grupo).
+- Moedas: só pelo `coinService.awardCoins`, dentro de uma transação, para `User.coins` continuar igual à soma de `CoinTransaction`. Cada partida completa de um jogo dá 1 moeda (`POST /game-matches`), que não conta para a sequência de dias.
+- Seed: as contas, os donos dos decks e das provas e o histórico ficam em `src/seeders/data/seedUsers.js` e no seeder de atividade. O teste `tests/integration/seed.test.js` roda o seed inteiro: mudou o seed, rode `npm test`.
 - Toda regra nova precisa de teste. Antes de concluir: `npm test`.
 - Segredos só em `.env`, nunca no código nem no Git.
 - O app (Expo Go) acessa a API pelo IP do PC na rede local, não por `localhost`.

@@ -11,7 +11,7 @@
 
 O back é responsável pelas regras de negócio, pela persistência dos dados e por expor rotas HTTP para o app. As regras citadas como RN-xxx estão em `quests-front/docs/REGRAS_DE_NEGOCIO.md`.
 
-> **Estado atual:** a API está implementada e testada, mas o app ainda usa os dados fictícios: a integração com o front é o próximo passo.
+> **Estado atual:** a API está implementada e testada, inclusive os jogos, e o app já usa todas as rotas: ele não tem mais dados fictícios. Os únicos dados prontos são os do seed (as contas de teste, o histórico delas, os vestibulares e o conteúdo dos jogos). Ainda respondem `501`: a segunda etapa da autenticação em duas etapas e a exportação de dados.
 
 ## Stack
 
@@ -45,13 +45,20 @@ npm run dev                 # API em http://localhost:3000, com recarregamento a
 | `npm run db:seed` | Coloca os dados iniciais |
 | `npm run db:reset` | Apaga as tabelas e recria tudo com os dados iniciais (**só em desenvolvimento**) |
 
-**Contas do seed (só para desenvolvimento):**
+**Contas do seed (só para desenvolvimento):** o login é pelo usuário, e a senha de todas é `12345678`.
 
-| Usuário | Senha | Role | Moedas |
-|---------|-------|------|--------|
-| `admin` | `Admin1234` | admin | 0 |
-| `sr.cavaleiro` | `Quests123` | visitante | 10.000. É o dono dos decks e das provas do seed. |
-| `eloria`, `durg`, `edmund`, `maria` | `Quests123` | visitante | Para preencher o Rank |
+| Usuário | E-mail | Role | Pontos | Nível e joia | Decks e provas |
+|---------|--------|------|--------|--------------|----------------|
+| `eloria` | `eloria@gmail.com` | visitante | 19.000 | 19, Diamante | Biologia, Química e Artes |
+| `durg` | `durg@gmail.com` | visitante | 16.000 | 16, Esmeralda | Matemática e Física |
+| `edmund` | `edmund@gmail.com` | visitante | 14.000 | 14, Rubi | História |
+| `maria` | `maria@gmail.com` | visitante | 9.000 | 9, Ametista | Português, Literatura e Inglês |
+| `admin` | `admin@gmail.com` | admin | 0 | 0, Bronze | Nenhum: só para a gestão de usuários |
+
+- **A senha `12345678` não segue a RN-009** (letras e números). Ela vale só porque o seed grava o hash direto. Pelo app, uma senha nova continua precisando de letras e números.
+- **Cada usuário tem um histórico** dos últimos 60 dias: revisões dos próprios decks, com as dificuldades marcadas; provas entregues, das próprias e de vestibular; partidas dos jogos; a sequência de dias até hoje; e os acessos recentes. Assim, a Home, os Relatórios, o Rank e o Perfil já têm dados. As datas partem da hora em que o seed roda.
+- **Os pontos de cada um são a soma do histórico de moedas.** Um saldo inicial (`SEED`) completa o que o histórico não soma.
+- Quem dá o dono de cada deck e de cada prova é `src/seeders/data/seedUsers.js`. As 8 provas de vestibular não têm dono.
 
 ### Variáveis de ambiente (`.env`)
 
@@ -81,9 +88,9 @@ back/
 │   ├── server.js          # sobe a API em 0.0.0.0:PORT
 │   ├── app.js             # middlewares globais e registro das rotas
 │   ├── config/            # .env, banco, mapa de permissões e valores fixos
-│   ├── models/            # um arquivo por model (17 tabelas)
+│   ├── models/            # um arquivo por model (20 tabelas)
 │   ├── migrations/        # estrutura do banco
-│   ├── seeders/           # dados iniciais (data/mocks.json é a cópia dos mocks do front)
+│   ├── seeders/           # dados iniciais (em data/: as contas, a cópia dos mocks do front e o conteúdo dos jogos)
 │   ├── routes/            # liga URL → middlewares → controller
 │   ├── controllers/       # lê a requisição, chama o service e devolve a resposta
 │   ├── services/          # regras de negócio e consultas ao banco
@@ -108,6 +115,7 @@ back/
 | Realização | `ExamAttempt`, `AttemptQuestion`, `AttemptAnswer` |
 | Progresso | `ReviewSession`, `CardReview`, `CoinTransaction` |
 | Home | `RecentAccess` |
+| Jogos | `GameMatch`, `SpellingWord`, `WordSearchQuestion` |
 
 Decisões que vale conhecer antes de mexer no banco:
 
@@ -117,6 +125,8 @@ Decisões que vale conhecer antes de mexer no banco:
 - **`normalizedName`** em `Subject` e `Topic` impede "Historia" e "História" ao mesmo tempo (RN-045).
 - **`User.coins` é a soma de `CoinTransaction`**, e os dois mudam na mesma transação (`coinService`).
 - **O nível, a faixa, o Rank, os Relatórios e a fila da revisão são calculados**, não ficam em tabela.
+- **Cada partida completa de um jogo é uma linha de `GameMatch`**, e a moeda dela aponta para ela (`CoinTransaction.gameMatchId`), como as moedas da revisão e da prova.
+- **As palavras do Goblin Ortográfico e as perguntas do Mago da Ciência ficam no banco**, com o nível e a ordem da lista. As opções erradas são duas colunas (`firstWrong` e `secondWrong`), e a pergunta aponta para a disciplina do catálogo (`subjectId`: biologia ou química). As equações do Elfo Matemático continuam sendo sorteadas no app.
 - **Transações passam por `runInTransaction`** (`utils/transaction.js`), que as coloca numa fila: o SQLite só aceita uma escrita por vez e, sem a fila, requisições simultâneas falhavam com `database is locked`.
 
 ### DataGrip
@@ -156,9 +166,11 @@ Todas as rotas, exceto `/auth` e `/health`, exigem `Authorization: Bearer <token
 | `GET /study/subjects`, `POST /study/subject` | Estudar por Disciplina (cards) |
 | `GET /study/exam-subjects`, `POST /study/exam-subject` | Estudar por Disciplina (provas) |
 | `GET/POST /exams`, `GET /exams/entrance`, `GET /exams/:examId` | Minhas Provas e Vestibulares |
-| `GET/POST /exams/:examId/questions`, `GET/PATCH/DELETE /exams/:examId/questions/:questionId` | Questões |
+| `GET/POST /exams/:examId/questions`, `GET/PATCH/DELETE /exams/:examId/questions/:questionId` | Questões. A lista traz só o resumo; com `?details=true` traz cada questão inteira (enunciado e alternativas com o gabarito); o app usa nas provas do próprio usuário, para abrir o Editar Questão já preenchido |
 | `POST /exams/:examId/attempts`, `POST /attempts/:attemptId/submit`, `POST /attempts/:attemptId/abandon` | Realização da prova |
 | `GET /ranking`, `GET /reports?period=semanal\|mensal` | Rank e Relatórios |
+| `POST /game-matches` | Partida completa de um jogo: `{ gameId, difficulty }` dá 1 ponto e devolve o total (RN-313) |
+| `GET /games/spelling/words?difficulty=`, `GET /games/word-search/questions?difficulty=` | Palavras do Goblin Ortográfico e perguntas do Mago da Ciência de um nível (`facil`, `medio` ou `dificil`) |
 
 Exemplos de corpo de cada rota estão na collection do Postman.
 
@@ -184,7 +196,10 @@ Para ver o **token expirado (401)**: coloque `JWT_EXPIRES_IN=10s` no `.env`, rei
 - [x] **Entrada e porta:** `src/server.js`, porta `3000`
 - [x] **Retomar a prova (RN-159):** não é possível. As respostas são enviadas todas na entrega. Começar outra prova abandona a que ficou em andamento.
 - [x] **Sorteio de provas por disciplina (RN-250):** só questões de vestibular e as criadas pelo próprio usuário
-- [x] **Pontos dos jogos (RN-313):** não contam por enquanto, e não há rota para eles. Só revisão, estudo por disciplina, provas e sequência de dias dão moedas.
+- [x] **Pontos dos jogos (RN-313):** cada partida completa dá 1 ponto, pelo `POST /game-matches`. A API confia no app, sem limite por dia: quem tiver o token pode registrar partidas que não jogou. Os pontos dos jogos não contam para a sequência de dias (RN-288 em aberto).
+- [x] **Conteúdo dos jogos (RN-298, RN-309):** as palavras e as perguntas ficam no banco, gravadas pelo seed. O app busca a lista do nível ao abrir o jogo.
+- [x] **Contas de teste:** só os 4 primeiros do Rank e um admin, todos com a senha `12345678`.
+- [x] **Datas da revisão no seed:** o seeder de atividade grava `lastReviewedAt` como texto de data, como o Sequelize faz. Um banco criado antes disso tinha a data como número, e a lista de cards e a revisão respondiam `500`; a migration `20260101000012-fix-flashcard-review-dates` corrige esses bancos (rode `npm run db:migrate`).
 
 ### Escolhas provisórias
 
@@ -193,8 +208,8 @@ As perguntas abaixo seguem em aberto no `REGRAS_DE_NEGOCIO.md`. A API usa o comp
 | Regra | O que a API faz hoje |
 |-------|----------------------|
 | RN-009 | Senha com pelo menos 8 caracteres, com letras e números. A aula pede no mínimo 6: esta regra é mais rígida, então um teste com senha de 6 caracteres recebe `400`. |
-| RN-011 | "Joao" e "joao" são usuários diferentes. O usuário não pode ser trocado. |
-| RN-099 | Empate no Rank: quem se cadastrou primeiro fica à frente. A lista mostra os 100 primeiros (`?limit=` até 500). |
+| RN-011 | "Joao" e "joao" são o mesmo usuário: o login não diferencia maiúsculas no usuário (a senha, sim), e o cadastro responde `409` com um usuário que só muda nas maiúsculas. O usuário fica salvo como foi digitado no cadastro e não pode ser trocado. |
+| RN-099 | Empate no Rank: quem se cadastrou primeiro fica à frente. A lista mostra os 100 primeiros (`?limit=` até 500). O admin (`role` `admin`) fica fora do Rank e das posições; para ele, `me` vem `null`. |
 | RN-118 | O acesso recente conta ao começar a revisão ou a prova. O estudo por disciplina não entra. |
 | RN-160 | Pode entregar com questões em branco e pode refazer a prova. |
 | RN-172 | A marcação só muda as próximas revisões. As repetições valem só na revisão de um deck. |
@@ -203,7 +218,7 @@ As perguntas abaixo seguem em aberto no `REGRAS_DE_NEGOCIO.md`. A API usa o comp
 | RN-258 | As provas de vestibular não podem ser alteradas pela API, nem pelo admin. Só entram pelo seed. |
 | RN-265 | A prova do estudo por disciplina dá moedas e entra nos Relatórios, como no estudo de decks (RN-089). |
 | RN-266 | O catálogo de disciplinas e conteúdos é único para todos os usuários. |
-| RN-335 | O bloqueio por nível **está ligado**: avatar ou fundo acima do nível responde `403`. O front hoje deixa escolher todos, para testes. |
+| RN-335 | O bloqueio por nível **está ligado**: avatar ou fundo acima do nível responde `403`. O front mostra os bloqueados em cinza e não deixa escolhê-los. |
 | RN-337, RN-338 | A autenticação em duas etapas só guarda a escolha. A exportação de dados responde `501`: falta definir o formato e ter um serviço de e-mail. |
 
 ### Ainda a definir

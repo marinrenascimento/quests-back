@@ -95,6 +95,30 @@ describe('provas, questões e realização', () => {
     await other.client.delete(`${url}/${entranceQuestion.id}`).expect(403);
   });
 
+  it('com ?details=true, a lista traz cada questão completa, com as alternativas em ordem', async () => {
+    const { body: exam } = await createExam(owner.client, [
+      questionData(topicId, { title: 'Primeira' }, 2),
+      questionData(topicId, { title: 'Segunda' }, 0),
+    ]);
+    const url = `/exams/${exam.id}/questions`;
+
+    const { body } = await owner.client.get(`${url}?details=true&limit=1`).expect(200);
+    expect(body.items).toHaveLength(1);
+    expect(body.items[0]).toMatchObject({ title: 'Primeira', statement: 'Enunciado da questão' });
+    expect(body.items[0].alternatives.map((item) => [item.text, item.isCorrect])).toEqual([
+      ['A', false],
+      ['B', false],
+      ['C', true],
+    ]);
+
+    const next = await owner.client.get(`${url}?details=true&cursor=${body.nextCursor}`).expect(200);
+    expect(next.body.items.map((item) => item.title)).toEqual(['Segunda']);
+    expect(next.body.items[0].alternatives[0]).toMatchObject({ text: 'A', isCorrect: true });
+
+    await owner.client.get(`${url}?details=talvez`).expect(400);
+    await other.client.get(`${url}?details=true`).expect(404);
+  });
+
   it('adiciona no fim, edita mantendo os ids das alternativas e a posição', async () => {
     const { body: exam } = await createExam();
     const url = `/exams/${exam.id}/questions`;

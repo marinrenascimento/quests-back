@@ -14,6 +14,7 @@ const VISITOR_PERMISSIONS = [
   'study:use',
   'ranking:read',
   'reports:read',
+  'games:play',
 ];
 
 const ROLE_PERMISSIONS = {

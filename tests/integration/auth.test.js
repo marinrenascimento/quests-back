@@ -43,6 +43,15 @@ describe('autenticação', () => {
     expect(body.error.fields.username).toBeDefined();
   });
 
+  it('responde 409 com usuário repetido em outras maiúsculas (RN-011)', async () => {
+    const { status, body } = await api()
+      .post('/auth/register')
+      .send({ ...valid, username: 'ANA', email: 'outra@teste.com' });
+    expect(status).toBe(409);
+    expect(body.error.fields.username).toBeDefined();
+    expect(body.error.fields.email).toBeUndefined();
+  });
+
   it.each([
     ['nome faltando', { name: undefined }, 'name'],
     ['e-mail inválido', { email: 'ana' }, 'email'],
@@ -70,6 +79,12 @@ describe('autenticação', () => {
     const payload = jwt.decode(body.accessToken);
     expect(payload.sub).toBe(body.user.id);
     expect(payload.email).toBe('ana@teste.com');
+  });
+
+  it('o login não diferencia maiúsculas no usuário, só na senha (RN-011)', async () => {
+    const { body } = await api().post('/auth/login').send({ username: 'Ana', password: valid.password }).expect(200);
+    expect(body.user.username).toBe('ana');
+    await api().post('/auth/login').send({ username: 'ANA', password: valid.password.toUpperCase() }).expect(401);
   });
 
   it('o login responde 400 sem dados e 401 com credenciais erradas, com a mesma mensagem', async () => {

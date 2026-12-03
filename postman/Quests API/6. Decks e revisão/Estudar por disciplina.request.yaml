@@ -7,7 +7,7 @@ body:
   type: json
   content: |-
     {
-      "subjectId": "historia",
+      "subjectId": "portugues",
       "quantity": 5
     }
 auth:

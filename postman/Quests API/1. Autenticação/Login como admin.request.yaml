@@ -8,7 +8,7 @@ body:
   content: |-
     {
       "username": "admin",
-      "password": "Admin1234"
+      "password": "12345678"
     }
 auth:
   type: noauth

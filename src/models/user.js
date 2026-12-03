@@ -30,6 +30,7 @@ module.exports = (sequelize, DataTypes) => {
     User.hasMany(models.ReviewSession, { foreignKey: 'userId', onDelete: 'CASCADE' });
     User.hasMany(models.CoinTransaction, { foreignKey: 'userId', onDelete: 'CASCADE' });
     User.hasMany(models.RecentAccess, { foreignKey: 'userId', onDelete: 'CASCADE' });
+    User.hasMany(models.GameMatch, { foreignKey: 'userId', onDelete: 'CASCADE' });
   };
 
   return User;

@@ -229,10 +229,6 @@ describe('disciplinas, decks e revisão', () => {
     expect(fisica.topics.map((item) => item.name)).toEqual(['Ondas', 'Óptica']);
   });
 
-  it('não existe rota de pontos dos jogos', async () => {
-    await owner.client.post('/game-matches').send({ gameId: 'math', difficulty: 'FACIL' }).expect(404);
-  });
-
   it('a rota inexistente responde 404 no formato padrão', async () => {
     const { body } = await api().get('/nao-existe').expect(404);
     expect(body.error.code).toBe('NOT_FOUND');

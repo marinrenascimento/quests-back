@@ -10,6 +10,7 @@ module.exports = (sequelize, DataTypes) => {
       reason: { type: DataTypes.STRING, allowNull: false },
       reviewSessionId: DataTypes.STRING,
       attemptId: DataTypes.STRING,
+      gameMatchId: DataTypes.STRING,
     },
     { tableName: 'coin_transactions', updatedAt: false },
   );
@@ -18,6 +19,7 @@ module.exports = (sequelize, DataTypes) => {
     CoinTransaction.belongsTo(models.User, { foreignKey: 'userId' });
     CoinTransaction.belongsTo(models.ReviewSession, { foreignKey: 'reviewSessionId', onDelete: 'SET NULL' });
     CoinTransaction.belongsTo(models.ExamAttempt, { foreignKey: 'attemptId', onDelete: 'SET NULL' });
+    CoinTransaction.belongsTo(models.GameMatch, { foreignKey: 'gameMatchId', onDelete: 'SET NULL' });
   };
 
   return CoinTransaction;

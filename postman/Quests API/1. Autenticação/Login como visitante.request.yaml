@@ -7,8 +7,8 @@ body:
   type: json
   content: |-
     {
-      "username": "sr.cavaleiro",
-      "password": "Quests123"
+      "username": "maria",
+      "password": "12345678"
     }
 auth:
 

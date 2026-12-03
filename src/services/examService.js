@@ -47,10 +47,10 @@ const serializeQuestionSummary = (question) => ({
 });
 
 /** Questão completa, COM o gabarito: só para Visualizar e Editar, nunca para a realização (RN-244) */
-const serializeQuestion = (question) => ({
+const serializeQuestion = (question, alternatives = question.Alternatives) => ({
   ...serializeQuestionSummary(question),
   statement: question.statement,
-  alternatives: question.Alternatives.map((alternative) => ({
+  alternatives: alternatives.map((alternative) => ({
     id: alternative.id,
     text: alternative.text,
     isCorrect: alternative.isCorrect,
@@ -149,7 +149,12 @@ async function getExam(examId, userId) {
   return serializeExam(await findVisibleExam(examId, userId));
 }
 
-async function listQuestions(examId, userId, { cursor, limit }) {
+/**
+ * Questões da prova. Com `details`, cada uma vem completa (enunciado e alternativas com o gabarito),
+ * como no Visualizar: o app carrega as questões das provas do usuário de uma vez, sem uma
+ * requisição por questão. As alternativas da página vêm numa consulta só, fora da paginação.
+ */
+async function listQuestions(examId, userId, { cursor, limit, details = false }) {
   await findVisibleExam(examId, userId);
   const { items, nextCursor } = await paginate(Question, {
     where: { examId },
@@ -158,7 +163,21 @@ async function listQuestions(examId, userId, { cursor, limit }) {
     cursor,
     limit,
   });
-  return { items: items.map(serializeQuestionSummary), nextCursor };
+  if (!details) {
+    return { items: items.map(serializeQuestionSummary), nextCursor };
+  }
+  const alternatives = await Alternative.findAll({
+    where: { questionId: items.map((question) => question.id) },
+    order: [['position', 'ASC']],
+  });
+  const byQuestion = new Map(items.map((question) => [question.id, []]));
+  for (const alternative of alternatives) {
+    byQuestion.get(alternative.questionId).push(alternative);
+  }
+  return {
+    items: items.map((question) => serializeQuestion(question, byQuestion.get(question.id))),
+    nextCursor,
+  };
 }
 
 async function getQuestion(examId, questionId, userId) {

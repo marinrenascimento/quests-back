@@ -1,12 +1,14 @@
 const { entranceExams, userExams } = require('./data/mocks.json');
+const { EXAM_OWNERS, ownerOf } = require('./data/seedUsers');
 
-const OWNER_ID = 'user-cavaleiro';
 const MINUTE = 60000;
 
-function examRows(exams, extra, base) {
+/** `owned`: prova de um usuário do seed (seedUsers.js). Sem dono, é prova de vestibular. */
+function examRows(exams, owned, base) {
   return exams.map(({ id, title, institution = null, year = null }, index) => {
     const date = new Date(base - index * MINUTE);
-    return { id, title, institution, year, ...extra, createdAt: date, updatedAt: date };
+    const ownerId = owned ? ownerOf(EXAM_OWNERS, id) : null;
+    return { id, title, institution, year, ownerId, createdAt: date, updatedAt: date };
   });
 }
 
@@ -46,8 +48,8 @@ module.exports = {
     const base = Date.now();
     const now = new Date(base);
     await queryInterface.bulkInsert('exams', [
-      ...examRows(userExams, { ownerId: OWNER_ID }, base),
-      ...examRows(entranceExams, { ownerId: null }, base),
+      ...examRows(userExams, true, base),
+      ...examRows(entranceExams, false, base),
     ]);
     const { questions, alternatives } = questionRows([...userExams, ...entranceExams], now);
     await queryInterface.bulkInsert('questions', questions);

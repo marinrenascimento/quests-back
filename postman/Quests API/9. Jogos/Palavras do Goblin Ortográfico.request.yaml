@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/games/spelling/words?difficulty=facil"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      pm.test('Cada palavra tem o significado', () => pm.response.json().items.forEach((item) => pm.expect(item.meaning).to.be.a('string')));
+    language: text/javascript
+order: 2000

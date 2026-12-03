@@ -18,7 +18,7 @@ router.post('/', canWrite, validate({ body: schemas.createExamBody }), controlle
 router.get('/entrance', canRead, validate({ query: paginationQuery }), controller.listEntrance);
 router.get('/:examId', canRead, controller.get);
 router.post('/:examId/attempts', requirePermission('study:use'), controller.startAttempt);
-router.get('/:examId/questions', canRead, validate({ query: paginationQuery }), controller.listQuestions);
+router.get('/:examId/questions', canRead, validate({ query: schemas.questionListQuery }), controller.listQuestions);
 router.post('/:examId/questions', canWrite, validate({ body: schemas.questionBody }), controller.addQuestion);
 router.get('/:examId/questions/:questionId', canRead, controller.getQuestion);
 router.patch('/:examId/questions/:questionId', canWrite, validate({ body: schemas.questionPatchBody }), controller.updateQuestion);

@@ -13,7 +13,8 @@
 > | Usuário (seção 6) | Sem perfis | `role` (`admin` ou `visitante`) e permissões por rota |
 > | Realização (seção 7.6) | Respostas uma a uma e `GET /attempts/:id` | Todas na entrega: não dá para retomar a prova (RN-159) |
 > | Sorteio de provas (seção 7.5) | Todas as questões do sistema | Só as de vestibular e as do próprio usuário (RN-250) |
-> | Jogos (seção 7.8) | `POST /game-matches` e `GAME_MATCH_COMPLETED` | Não existem: os jogos não dão pontos por enquanto |
+> | Jogos (seção 7.8) | `POST /game-matches` e `GAME_MATCH_COMPLETED` | Como proposto, com a tabela `GameMatch` e `CoinTransaction.gameMatchId`. As tabelas `SpellingWord` (opções erradas em `firstWrong` e `secondWrong`) e `WordSearchQuestion` (com `subjectId`) e as rotas `GET /games/spelling/words` e `GET /games/word-search/questions` também existem. Sem limite de pontos por dia. |
+> | Seed (seção 9) | Um usuário de teste, dono de tudo | 4 usuários do Rank e um admin, cada um com os próprios decks, provas e histórico (README) |
 >
 > Texto original:
 >
@@ -187,7 +188,7 @@ Ids em `uuid` (texto), que combinam com os ids em string que o front já usa nas
 **Fora do plano por decisão do grupo:**
 - **Recuperação de senha:** quem esqueceu a senha fala com o suporte, por e-mail (RN-008). Não há tabela de token nem rota. Quem está logado troca a senha no Perfil (`PUT /me/password`, RN-333).
 - **Feedback e suporte:** a tela de Feedback orienta o usuário a escrever para o e-mail de suporte, e o "Falar com o Suporte" abre um modal com esse e-mail (RN-210); não há formulário no app. Uma tabela de feedback só entra se isso mudar.
-- **Jogos:** as equações, as palavras e as perguntas continuam só no front. O back só precisa registrar os pontos das partidas (seção 7.8).
+- **Jogos:** as equações continuam sendo sorteadas no front. O back registra as partidas e os pontos e guarda as palavras e as perguntas (seção 7.8).
 
 ### 5.3 Enums
 
@@ -371,13 +372,13 @@ Pendentes na RN-193: se só as provas entregues contam; se revisão encerrada an
 
 A tela Jogos, o Elfo Matemático, o Goblin Ortográfico e o Mago da Ciência (RN-270 a RN-313) funcionam no front: as equações são sorteadas no app, as palavras e as perguntas ficam em listas no app, uma por nível, as grades são geradas no app e o andamento fica na memória da tela. O código está explicado em `quests-front/docs/JOGOS.md`.
 
-**O que o back precisa:** no Elfo Matemático e no Goblin Ortográfico, cada 6 acertos formam 1 partida, que dá 1 ponto, e os pontos somam às moedas do usuário e ao Rank (RN-313). Proposta:
+**O que o back precisa:** no Elfo Matemático e no Goblin Ortográfico, cada 6 acertos formam 1 partida, e no Mago da Ciência cada caça-palavras é uma partida. Cada partida dá 1 ponto, e os pontos somam às moedas do usuário e ao Rank (RN-313). **Implementado**, com a tabela `GameMatch` e sem limite por dia (decisão do grupo):
 
 | Método | Rota | Para quê | Telas e regras |
 |--------|------|----------|----------------|
-| POST | `/game-matches` | Registrar uma partida completa `{ gameId, difficulty }`: soma 1 moeda numa `CoinTransaction` com o motivo `GAME_MATCH_COMPLETED` e devolve o total de moedas | Elfo Matemático, Goblin Ortográfico (RN-313) |
+| POST | `/game-matches` | Registrar uma partida completa `{ gameId, difficulty }`: soma 1 moeda numa `CoinTransaction` com o motivo `GAME_MATCH_COMPLETED` e devolve o total de moedas | Elfo Matemático, Goblin Ortográfico, Mago da Ciência (RN-313) |
 
-O número da partida não é guardado: ele recomeça a cada jogo, e os pontos ganhos ficam nas moedas. Por enquanto os jogos não contam para a sequência de dias nem para os Relatórios (RN-288), e o Mago da Ciência não dá pontos (RN-310).
+O número da partida não é guardado: ele recomeça a cada jogo, e os pontos ganhos ficam nas moedas. Por enquanto os jogos não contam para a sequência de dias nem para os Relatórios (RN-288). No Mago da Ciência, cada caça-palavras completo é uma partida e também dá 1 ponto.
 
 As respostas a estas perguntas mudam isso:
 
@@ -386,10 +387,12 @@ As respostas a estas perguntas mudam isso:
 | O jogo conta para a sequência de dias ou entra nos Relatórios | RN-288 | Tabela `GameSession` (id, userId, gameId, difficulty, score, startedAt, endedAt) e `POST /game-sessions` ao terminar o jogo. Nos Relatórios, a duração entraria nas horas de estudo. Na sequência de dias, `GAME_MATCH_COMPLETED` passaria a validar o dia. |
 | Existe recorde por nível | RN-288, RN-299, RN-310 | A mesma `GameSession` e `GET /game-sessions/best?gameId=&difficulty=`, com o maior `score`. |
 | As equações vêm do banco ou das questões de Matemática | RN-289 | `GET /games/:gameId/rounds?difficulty=`, devolvendo as equações com as opções. O `Question` atual tem título e enunciado longos, então precisaria de uma forma curta para caber em cima do monstro. No Difícil, as equações incluem potências e raízes (`5²`, `√49`, `³√27`), e a fonte pixel do jogo não tem o sinal `∛` (RN-278, RN-279). |
-| As palavras do Goblin Ortográfico vêm do banco | RN-298 | Tabela `SpellingWord` (id, difficulty, correct, shown, wrongOptions; `correct` único), com as listas de `constants/mockSpellingWords.ts` no seed, e `GET /games/spelling/words?difficulty=`, que devolve a lista inteira do nível: as respostas certas chegam ao app, como já acontece hoje. Se o jogo der moedas, a conferência precisaria passar para o back, como no aviso abaixo. |
+| As palavras do Goblin Ortográfico vêm do banco | RN-298 | Tabela `SpellingWord` (id, difficulty, correct, shown, wrongOptions, meaning; `correct` único; `meaning` é o significado mostrado ao lado do goblin, RN-315), com as listas de `constants/mockSpellingWords.ts` no seed, e `GET /games/spelling/words?difficulty=`, que devolve a lista inteira do nível: as respostas certas chegam ao app, como já acontece hoje. Se o jogo der moedas, a conferência precisaria passar para o back, como no aviso abaixo. |
 | As perguntas do Mago da Ciência vêm do banco | RN-309 | Tabela `WordSearchQuestion` (id, difficulty, topicId, question, answer), com as listas de `constants/mockWordSearchQuestions.ts` no seed, e `GET /games/word-search/questions?difficulty=`. `topicId` liga ao catálogo de disciplinas e conteúdos, se o grupo quiser (as perguntas são de ciências da natureza, e hoje o app só guarda "biologia" ou "química"). A grade continua sendo gerada no app: o back só entrega as perguntas. A resposta precisa ser uma palavra só e caber na grade do nível (até 8, 10 ou 12 letras), o que os validadores teriam que conferir. |
 
-**Atenção, porque os jogos agora dão pontos:** quem sabe o resultado é só o app, então o back teria que confiar em cada `POST /game-matches`, e isso pode ser forjado para subir no Rank. Antes de ligar essa rota, o grupo precisa decidir entre aceitar esse risco, com um limite de pontos por dia, ou mover as equações, as palavras e a conferência das respostas para o back.
+**Atenção:** quem sabe o resultado é só o app, então o back confia em cada `POST /game-matches`, e isso pode ser forjado para subir no Rank. O grupo decidiu aceitar o risco, sem limite por dia. Se isso mudar, as opções são um limite de pontos por dia ou mover a conferência das respostas para o back.
+
+**Também implementado:** as palavras do Goblin Ortográfico (RN-298) e as perguntas do Mago da Ciência (RN-309) estão no banco, nas tabelas `SpellingWord` e `WordSearchQuestion`, com `GET /games/spelling/words?difficulty=` e `GET /games/word-search/questions?difficulty=`. O app ainda usa as listas dele até a integração.
 
 ---
 
@@ -413,7 +416,7 @@ As respostas a estas perguntas mudam isso:
 
 Os mocks estão no repositório do **front**, que é separado; o seed precisa de uma **cópia** dos dados.
 
-- **Usuário de teste:** um usuário com senha conhecida, dono dos decks do seed.
+- **Usuários de teste:** implementado com os 4 primeiros do Rank (Eloria, Durg, Edmund e Maria) e um admin, com a senha `12345678`, cada um dono de uma parte dos decks e das provas e com um histórico de estudo (README).
 - **Avatares:** os 14 da RN-094, com o nível de cada um (0 a 6 sem upgrade, 7 a 13 com upgrade) e o nome da imagem da RN-095 (ex.: nível 8 `com-upgrade/goblinTerno.png`, nível 13 `com-upgrade/elfoMantoBranco.png`).
 - **Fundos:** os 7 da RN-100, com o nível e o personagem de cada um e o nome da imagem em `cenarios/`: 14 Cavaleiro `cenarioCavaleiro.png`, 15 Goblin `cenarioGoblin.png`, 16 Mago `cenarioMago.png`, 17 Fada `cenarioFada.png`, 18 Esqueleto `cenarioEsqueleto.png`, 19 Elfo `cenarioElfo.png` e 20 Rei `cenarioRei.png`. Cada personagem tem um único fundo.
 - **Disciplinas e conteúdos:** os do catálogo fictício do front (`constants/mockSubjects.ts`).
@@ -431,7 +434,7 @@ Os mocks estão no repositório do **front**, que é separado; o seed precisa de
 - **Gabarito:** hoje o front tem as questões com a alternativa correta em memória, inclusive na realização da prova, onde ela não aparece. Com o back, a realização recebe as questões sem `isCorrect` (seção 7.6).
 - **Perfil (RN-330 a RN-341):** a tela já existe no front, em memória. Os formulários chamam `saveAccount` e `savePassword` em `hooks/useProfileForm.ts`; a exportação e a exclusão, `app/perfil.tsx`. Hoje qualquer senha atual é aceita e nada é exportado nem apagado.
 - **Acessos recentes (RN-112, RN-117):** os 2 quadrados da Home continuam vazios até o `GET /me/recent` existir.
-- **Jogos (RN-270 a RN-313):** só os pontos passam pelo back (`hooks/useGameMatches.ts` chama `addCoins`; com o back, chama `POST /game-matches`). As equações são geradas em `utils/mathEquation.ts`; as palavras ficam em `constants/mockSpellingWords.ts` e as perguntas, em `constants/mockWordSearchQuestions.ts`. Esses dois arquivos só seriam trocados se as RN-298 e RN-309 decidirem pelo banco (seção 7.8).
+- **Jogos (RN-270 a RN-315):** `hooks/useGameMatches.ts` chama `addCoins`; com o back, chama `POST /game-matches`. As palavras (`constants/mockSpellingWords.ts`) e as perguntas (`constants/mockWordSearchQuestions.ts`) passam a vir de `GET /games/spelling/words` e `GET /games/word-search/questions`, no mesmo formato. As equações continuam em `utils/mathEquation.ts`.
 - **Contrato:** front e back estão em repositórios separados e não compartilham tipos automaticamente. O formato de cada rota (corpo e resposta) é combinado e registrado antes de implementar.
 
 ---
@@ -474,4 +477,4 @@ Respostas pendentes no `REGRAS_DE_NEGOCIO.md` do front que alteram tabelas ou ro
 | RN-158 | A prova tem tempo limite? | `ExamAttempt` (prazo) |
 | RN-159 | Dá para sair e retomar a prova? | `ExamAttempt` em andamento, `AttemptHighlight`, `GET /attempts/:id` |
 | RN-160 | Pode entregar em branco? Pode refazer? | Validação do `submit`, várias realizações |
-| RN-288, RN-289, RN-298, RN-299, RN-309, RN-310 | Os jogos contam para a sequência ou para os Relatórios? Têm recorde? O Mago da Ciência dá pontos? As equações, as palavras e as perguntas vêm do banco? | Seção 7.8: `GameSession`, `POST /game-sessions`, `SpellingWord`, `WordSearchQuestion` e rotas de equações, palavras e perguntas |
+| RN-288, RN-289, RN-298, RN-299, RN-309, RN-310 | Os jogos contam para a sequência ou para os Relatórios? Têm recorde? As equações, as palavras e as perguntas vêm do banco? | Seção 7.8: `GameSession`, `POST /game-sessions`, `SpellingWord`, `WordSearchQuestion` e rotas de equações, palavras e perguntas |

@@ -21,6 +21,8 @@ app.use('/exams', require('./routes/examRoutes'));
 app.use('/attempts', require('./routes/attemptRoutes'));
 app.use('/ranking', require('./routes/rankingRoutes'));
 app.use('/reports', require('./routes/reportRoutes'));
+app.use('/games', require('./routes/gameRoutes'));
+app.use('/game-matches', require('./routes/gameMatchRoutes'));
 
 app.use(notFoundHandler);
 app.use(errorHandler);

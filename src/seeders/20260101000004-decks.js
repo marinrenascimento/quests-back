@@ -1,6 +1,6 @@
 const { decks } = require('./data/mocks.json');
+const { DECK_OWNERS, ownerOf } = require('./data/seedUsers');
 
-const OWNER_ID = 'user-cavaleiro';
 const MINUTE = 60000;
 
 module.exports = {
@@ -13,7 +13,8 @@ module.exports = {
         const date = new Date(base - index * MINUTE);
         return {
           id: deck.id,
-          userId: OWNER_ID,
+          // Cada usuário do seed fica com os decks do mock da área dele (seedUsers.js)
+          userId: ownerOf(DECK_OWNERS, deck.id),
           title: deck.title,
           description: deck.description,
           createdAt: date,
@@ -40,6 +41,6 @@ module.exports = {
   },
 
   async down(queryInterface) {
-    await queryInterface.bulkDelete('decks', { userId: OWNER_ID }, {});
+    await queryInterface.bulkDelete('decks', { id: decks.map((deck) => deck.id) }, {});
   },
 };

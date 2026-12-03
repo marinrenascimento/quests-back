@@ -1,0 +1,906 @@
+{
+  "spellingWords": [
+    {
+      "id": "palavra-cachorro",
+      "difficulty": "facil",
+      "position": 1,
+      "correct": "cachorro",
+      "shown": "caxorro",
+      "wrong": [
+        "cachoro",
+        "caxoro"
+      ],
+      "meaning": "Animal doméstico de quatro patas que late; o cão."
+    },
+    {
+      "id": "palavra-bicicleta",
+      "difficulty": "facil",
+      "position": 2,
+      "correct": "bicicleta",
+      "shown": "bisicreta",
+      "wrong": [
+        "bicicreta",
+        "bissicleta"
+      ],
+      "meaning": "Veículo de duas rodas movido a pedais."
+    },
+    {
+      "id": "palavra-chuveiro",
+      "difficulty": "facil",
+      "position": 3,
+      "correct": "chuveiro",
+      "shown": "xuveiro",
+      "wrong": [
+        "chuvero",
+        "xuvero"
+      ],
+      "meaning": "Aparelho do banheiro que solta água para o banho."
+    },
+    {
+      "id": "palavra-mendigo",
+      "difficulty": "facil",
+      "position": 4,
+      "correct": "mendigo",
+      "shown": "mindigo",
+      "wrong": [
+        "mendingo",
+        "mendígo"
+      ],
+      "meaning": "Pessoa que vive de pedir esmola, sem ter onde morar."
+    },
+    {
+      "id": "palavra-pesquisa",
+      "difficulty": "facil",
+      "position": 5,
+      "correct": "pesquisa",
+      "shown": "pesqiza",
+      "wrong": [
+        "pesquiza",
+        "pesqisa"
+      ],
+      "meaning": "Busca de informações para estudar ou descobrir algo."
+    },
+    {
+      "id": "palavra-vassoura",
+      "difficulty": "facil",
+      "position": 6,
+      "correct": "vassoura",
+      "shown": "vasoura",
+      "wrong": [
+        "vaçoura",
+        "vasora"
+      ],
+      "meaning": "Objeto com cabo e cerdas, usado para varrer o chão."
+    },
+    {
+      "id": "palavra-atras",
+      "difficulty": "facil",
+      "position": 7,
+      "correct": "atrás",
+      "shown": "atras",
+      "wrong": [
+        "atraz",
+        "atráz"
+      ],
+      "meaning": "Na parte de trás; depois de algo ou de alguém."
+    },
+    {
+      "id": "palavra-atraves",
+      "difficulty": "facil",
+      "position": 8,
+      "correct": "através",
+      "shown": "atraves",
+      "wrong": [
+        "atravez",
+        "atravéz"
+      ],
+      "meaning": "De um lado a outro; por meio de algo."
+    },
+    {
+      "id": "palavra-xicara",
+      "difficulty": "facil",
+      "position": 9,
+      "correct": "xícara",
+      "shown": "chicara",
+      "wrong": [
+        "chícara",
+        "xicara"
+      ],
+      "meaning": "Pequena vasilha com asa, usada para tomar café ou chá."
+    },
+    {
+      "id": "palavra-losango",
+      "difficulty": "facil",
+      "position": 10,
+      "correct": "losango",
+      "shown": "losangu",
+      "wrong": [
+        "lozango",
+        "lossango"
+      ],
+      "meaning": "Figura de quatro lados iguais, em forma de diamante."
+    },
+    {
+      "id": "palavra-companhia",
+      "difficulty": "facil",
+      "position": 11,
+      "correct": "companhia",
+      "shown": "conpania",
+      "wrong": [
+        "compania",
+        "companhía"
+      ],
+      "meaning": "Presença de alguém junto de outra pessoa; também, uma empresa."
+    },
+    {
+      "id": "palavra-advogado",
+      "difficulty": "facil",
+      "position": 12,
+      "correct": "advogado",
+      "shown": "adivogadu",
+      "wrong": [
+        "adivogado",
+        "adevogado"
+      ],
+      "meaning": "Profissional do Direito que defende pessoas na Justiça."
+    },
+    {
+      "id": "palavra-berinjela",
+      "difficulty": "facil",
+      "position": 13,
+      "correct": "berinjela",
+      "shown": "beringella",
+      "wrong": [
+        "beringela",
+        "berinjéla"
+      ],
+      "meaning": "Legume roxo e alongado, usado em pratos salgados."
+    },
+    {
+      "id": "palavra-mortadela",
+      "difficulty": "facil",
+      "position": 14,
+      "correct": "mortadela",
+      "shown": "mortandella",
+      "wrong": [
+        "mortandela",
+        "mortadella"
+      ],
+      "meaning": "Embutido de carne servido em fatias, comum no sanduíche."
+    },
+    {
+      "id": "palavra-enxergar",
+      "difficulty": "facil",
+      "position": 15,
+      "correct": "enxergar",
+      "shown": "inxergar",
+      "wrong": [
+        "encherguar",
+        "enchergar"
+      ],
+      "meaning": "Ver com os olhos; perceber."
+    },
+    {
+      "id": "palavra-exibicao",
+      "difficulty": "medio",
+      "position": 1,
+      "correct": "exibição",
+      "shown": "essibissao",
+      "wrong": [
+        "exibizão",
+        "ezibissão"
+      ],
+      "meaning": "Ato de mostrar algo ao público; apresentação."
+    },
+    {
+      "id": "palavra-analise",
+      "difficulty": "medio",
+      "position": 2,
+      "correct": "análise",
+      "shown": "analize",
+      "wrong": [
+        "análize",
+        "ánalise"
+      ],
+      "meaning": "Exame detalhado de algo, parte por parte."
+    },
+    {
+      "id": "palavra-hesitar",
+      "difficulty": "medio",
+      "position": 3,
+      "correct": "hesitar",
+      "shown": "ezitar",
+      "wrong": [
+        "exitar",
+        "hezitar"
+      ],
+      "meaning": "Ficar em dúvida antes de agir; vacilar."
+    },
+    {
+      "id": "palavra-excursao",
+      "difficulty": "medio",
+      "position": 4,
+      "correct": "excursão",
+      "shown": "escursao",
+      "wrong": [
+        "escursão",
+        "excurção"
+      ],
+      "meaning": "Passeio ou viagem curta, geralmente em grupo."
+    },
+    {
+      "id": "palavra-extensao",
+      "difficulty": "medio",
+      "position": 5,
+      "correct": "extensão",
+      "shown": "estensao",
+      "wrong": [
+        "extenção",
+        "estensão"
+      ],
+      "meaning": "Tamanho de algo de uma ponta à outra; também, um prolongamento."
+    },
+    {
+      "id": "palavra-frustracao",
+      "difficulty": "medio",
+      "position": 6,
+      "correct": "frustração",
+      "shown": "frustacao",
+      "wrong": [
+        "frustação",
+        "frustrassão"
+      ],
+      "meaning": "Sentimento de quem não conseguiu o que esperava."
+    },
+    {
+      "id": "palavra-impecavel",
+      "difficulty": "medio",
+      "position": 7,
+      "correct": "impecável",
+      "shown": "inpecavel",
+      "wrong": [
+        "inpecável",
+        "impecavel"
+      ],
+      "meaning": "Sem nenhum defeito ou erro; perfeito."
+    },
+    {
+      "id": "palavra-asterisco",
+      "difficulty": "medio",
+      "position": 8,
+      "correct": "asterisco",
+      "shown": "asteristico",
+      "wrong": [
+        "asterístico",
+        "astericso"
+      ],
+      "meaning": "Sinal em forma de estrela (*), usado para chamar a atenção."
+    },
+    {
+      "id": "palavra-bicarbonato",
+      "difficulty": "medio",
+      "position": 9,
+      "correct": "bicarbonato",
+      "shown": "bicarbunato",
+      "wrong": [
+        "bicabornato",
+        "bicarbornato"
+      ],
+      "meaning": "Sal usado na cozinha e como remédio contra azia."
+    },
+    {
+      "id": "palavra-cabeleireiro",
+      "difficulty": "medio",
+      "position": 10,
+      "correct": "cabeleireiro",
+      "shown": "cabelerero",
+      "wrong": [
+        "cabelereiro",
+        "cabeleleiro"
+      ],
+      "meaning": "Profissional que corta e arruma cabelos."
+    },
+    {
+      "id": "palavra-privilegio",
+      "difficulty": "medio",
+      "position": 11,
+      "correct": "privilégio",
+      "shown": "previlejio",
+      "wrong": [
+        "previlégio",
+        "privilejio"
+      ],
+      "meaning": "Vantagem ou direito especial que poucos têm."
+    },
+    {
+      "id": "palavra-nascimento",
+      "difficulty": "medio",
+      "position": 12,
+      "correct": "nascimento",
+      "shown": "nacimento",
+      "wrong": [
+        "nasimento",
+        "nassimento"
+      ],
+      "meaning": "O momento em que um ser vem ao mundo."
+    },
+    {
+      "id": "palavra-piscina",
+      "difficulty": "medio",
+      "position": 13,
+      "correct": "piscina",
+      "shown": "pissina",
+      "wrong": [
+        "picina",
+        "pisina"
+      ],
+      "meaning": "Tanque cheio de água, feito para nadar."
+    },
+    {
+      "id": "palavra-cansaco",
+      "difficulty": "medio",
+      "position": 14,
+      "correct": "cansaço",
+      "shown": "cansasso",
+      "wrong": [
+        "canssaço",
+        "cansaso"
+      ],
+      "meaning": "Falta de energia depois de um esforço; fadiga."
+    },
+    {
+      "id": "palavra-exercicio",
+      "difficulty": "medio",
+      "position": 15,
+      "correct": "exercício",
+      "shown": "ezersicio",
+      "wrong": [
+        "exercísio",
+        "ecxercício"
+      ],
+      "meaning": "Atividade para treinar o corpo ou praticar um conteúdo."
+    },
+    {
+      "id": "palavra-excecao",
+      "difficulty": "dificil",
+      "position": 1,
+      "correct": "exceção",
+      "shown": "ecessao",
+      "wrong": [
+        "excessão",
+        "esceção"
+      ],
+      "meaning": "O que foge à regra ou ao que é comum."
+    },
+    {
+      "id": "palavra-beneficente",
+      "difficulty": "dificil",
+      "position": 2,
+      "correct": "beneficente",
+      "shown": "benefissente",
+      "wrong": [
+        "beneficiente",
+        "benefisente"
+      ],
+      "meaning": "Que faz o bem, ajudando quem precisa, como uma festa para caridade."
+    },
+    {
+      "id": "palavra-assessor",
+      "difficulty": "dificil",
+      "position": 3,
+      "correct": "assessor",
+      "shown": "asessor",
+      "wrong": [
+        "assesor",
+        "acessor"
+      ],
+      "meaning": "Pessoa que auxilia e aconselha alguém no trabalho."
+    },
+    {
+      "id": "palavra-obsessao",
+      "difficulty": "dificil",
+      "position": 4,
+      "correct": "obsessão",
+      "shown": "obsecao",
+      "wrong": [
+        "obcessão",
+        "obseção"
+      ],
+      "meaning": "Ideia fixa, que não sai da cabeça."
+    },
+    {
+      "id": "palavra-ascensao",
+      "difficulty": "dificil",
+      "position": 5,
+      "correct": "ascensão",
+      "shown": "acensao",
+      "wrong": [
+        "acensão",
+        "assensão"
+      ],
+      "meaning": "Subida; ato de crescer ou melhorar de posição."
+    },
+    {
+      "id": "palavra-prazeroso",
+      "difficulty": "dificil",
+      "position": 6,
+      "correct": "prazeroso",
+      "shown": "prasserozo",
+      "wrong": [
+        "prazeiroso",
+        "prazerozo"
+      ],
+      "meaning": "Que dá prazer; agradável."
+    },
+    {
+      "id": "palavra-rubrica",
+      "difficulty": "dificil",
+      "position": 7,
+      "correct": "rubrica",
+      "shown": "rubica",
+      "wrong": [
+        "rúbrica",
+        "rublica"
+      ],
+      "meaning": "Assinatura abreviada, feita para marcar um documento."
+    },
+    {
+      "id": "palavra-meteorologia",
+      "difficulty": "dificil",
+      "position": 8,
+      "correct": "meteorologia",
+      "shown": "meterolojia",
+      "wrong": [
+        "meteorolojia",
+        "meterologia"
+      ],
+      "meaning": "Ciência que estuda o clima e faz a previsão do tempo."
+    },
+    {
+      "id": "palavra-paralisacao",
+      "difficulty": "dificil",
+      "position": 9,
+      "correct": "paralisação",
+      "shown": "paralizassao",
+      "wrong": [
+        "paralização",
+        "paralisassão"
+      ],
+      "meaning": "Interrupção de uma atividade; parada, como numa greve."
+    },
+    {
+      "id": "palavra-excesso",
+      "difficulty": "dificil",
+      "position": 10,
+      "correct": "excesso",
+      "shown": "ecesso",
+      "wrong": [
+        "exceso",
+        "escesso"
+      ],
+      "meaning": "O que passa da medida; exagero."
+    },
+    {
+      "id": "palavra-idiossincrasia",
+      "difficulty": "dificil",
+      "position": 11,
+      "correct": "idiossincrasia",
+      "shown": "idiosincrazia",
+      "wrong": [
+        "idiossincrazia",
+        "idiosincrasia"
+      ],
+      "meaning": "Jeito de ser ou de reagir que é próprio de uma pessoa."
+    },
+    {
+      "id": "palavra-suscetivel",
+      "difficulty": "dificil",
+      "position": 12,
+      "correct": "suscetível",
+      "shown": "sucetivel",
+      "wrong": [
+        "sucetível",
+        "sussetível"
+      ],
+      "meaning": "Que pode ser afetado com facilidade; sensível."
+    },
+    {
+      "id": "palavra-discrepancia",
+      "difficulty": "dificil",
+      "position": 13,
+      "correct": "discrepância",
+      "shown": "descrepancia",
+      "wrong": [
+        "descrepância",
+        "discrepança"
+      ],
+      "meaning": "Diferença grande entre coisas que deveriam combinar."
+    },
+    {
+      "id": "palavra-ressarcir",
+      "difficulty": "dificil",
+      "position": 14,
+      "correct": "ressarcir",
+      "shown": "resarcir",
+      "wrong": [
+        "ressarsir",
+        "ressarçir"
+      ],
+      "meaning": "Pagar o prejuízo de alguém; indenizar."
+    },
+    {
+      "id": "palavra-espontaneo",
+      "difficulty": "dificil",
+      "position": 15,
+      "correct": "espontâneo",
+      "shown": "expontaneo",
+      "wrong": [
+        "expontâneo",
+        "espontáneo"
+      ],
+      "meaning": "Feito por vontade própria, sem ser forçado; natural."
+    }
+  ],
+  "wordSearchQuestions": [
+    {
+      "id": "pergunta-facil-coracao",
+      "difficulty": "facil",
+      "position": 1,
+      "subjectId": "biologia",
+      "question": "Qual órgão bombeia o sangue pelo corpo?",
+      "answer": "coração"
+    },
+    {
+      "id": "pergunta-facil-oxigenio",
+      "difficulty": "facil",
+      "position": 2,
+      "subjectId": "biologia",
+      "question": "Que gás as plantas liberam na fotossíntese?",
+      "answer": "oxigênio"
+    },
+    {
+      "id": "pergunta-facil-pulmao",
+      "difficulty": "facil",
+      "position": 3,
+      "subjectId": "biologia",
+      "question": "Em que órgão acontecem as trocas gasosas da respiração humana?",
+      "answer": "pulmão"
+    },
+    {
+      "id": "pergunta-facil-celula",
+      "difficulty": "facil",
+      "position": 4,
+      "subjectId": "biologia",
+      "question": "Qual é a unidade básica dos seres vivos?",
+      "answer": "célula"
+    },
+    {
+      "id": "pergunta-facil-raiz",
+      "difficulty": "facil",
+      "position": 5,
+      "subjectId": "biologia",
+      "question": "Que parte da planta absorve a água do solo?",
+      "answer": "raiz"
+    },
+    {
+      "id": "pergunta-facil-folha",
+      "difficulty": "facil",
+      "position": 6,
+      "subjectId": "biologia",
+      "question": "Que parte da planta costuma fazer a fotossíntese?",
+      "answer": "folha"
+    },
+    {
+      "id": "pergunta-facil-cerebro",
+      "difficulty": "facil",
+      "position": 7,
+      "subjectId": "biologia",
+      "question": "Qual órgão comanda o sistema nervoso?",
+      "answer": "cérebro"
+    },
+    {
+      "id": "pergunta-facil-agua",
+      "difficulty": "facil",
+      "position": 8,
+      "subjectId": "quimica",
+      "question": "Que substância tem a fórmula H2O?",
+      "answer": "água"
+    },
+    {
+      "id": "pergunta-facil-mercurio",
+      "difficulty": "facil",
+      "position": 9,
+      "subjectId": "quimica",
+      "question": "Qual metal é líquido na temperatura ambiente?",
+      "answer": "mercúrio"
+    },
+    {
+      "id": "pergunta-facil-ferro",
+      "difficulty": "facil",
+      "position": 10,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Fe?",
+      "answer": "ferro"
+    },
+    {
+      "id": "pergunta-facil-ouro",
+      "difficulty": "facil",
+      "position": 11,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Au?",
+      "answer": "ouro"
+    },
+    {
+      "id": "pergunta-facil-prata",
+      "difficulty": "facil",
+      "position": 12,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Ag?",
+      "answer": "prata"
+    },
+    {
+      "id": "pergunta-facil-eletron",
+      "difficulty": "facil",
+      "position": 13,
+      "subjectId": "quimica",
+      "question": "Qual partícula do átomo tem carga negativa?",
+      "answer": "elétron"
+    },
+    {
+      "id": "pergunta-medio-clorofila",
+      "difficulty": "medio",
+      "position": 1,
+      "subjectId": "biologia",
+      "question": "Que pigmento verde capta a luz nas plantas?",
+      "answer": "clorofila"
+    },
+    {
+      "id": "pergunta-medio-nucleo",
+      "difficulty": "medio",
+      "position": 2,
+      "subjectId": "biologia",
+      "question": "Que parte da célula guarda o material genético?",
+      "answer": "núcleo"
+    },
+    {
+      "id": "pergunta-medio-hemacia",
+      "difficulty": "medio",
+      "position": 3,
+      "subjectId": "biologia",
+      "question": "Qual célula do sangue transporta o oxigênio?",
+      "answer": "hemácia"
+    },
+    {
+      "id": "pergunta-medio-dna",
+      "difficulty": "medio",
+      "position": 4,
+      "subjectId": "biologia",
+      "question": "Qual é a sigla da molécula que guarda a informação genética?",
+      "answer": "DNA"
+    },
+    {
+      "id": "pergunta-medio-figado",
+      "difficulty": "medio",
+      "position": 5,
+      "subjectId": "biologia",
+      "question": "Qual órgão produz a bile?",
+      "answer": "fígado"
+    },
+    {
+      "id": "pergunta-medio-herbivoro",
+      "difficulty": "medio",
+      "position": 6,
+      "subjectId": "biologia",
+      "question": "Como se chama o animal que se alimenta só de plantas?",
+      "answer": "herbívoro"
+    },
+    {
+      "id": "pergunta-medio-insulina",
+      "difficulty": "medio",
+      "position": 7,
+      "subjectId": "biologia",
+      "question": "Qual hormônio ajuda a controlar o açúcar no sangue?",
+      "answer": "insulina"
+    },
+    {
+      "id": "pergunta-medio-neuronio",
+      "difficulty": "medio",
+      "position": 8,
+      "subjectId": "biologia",
+      "question": "Qual célula transmite os impulsos nervosos?",
+      "answer": "neurônio"
+    },
+    {
+      "id": "pergunta-medio-nitrogenio",
+      "difficulty": "medio",
+      "position": 9,
+      "subjectId": "quimica",
+      "question": "Qual gás existe em maior quantidade no ar?",
+      "answer": "nitrogênio"
+    },
+    {
+      "id": "pergunta-medio-proton",
+      "difficulty": "medio",
+      "position": 10,
+      "subjectId": "quimica",
+      "question": "Qual partícula do átomo tem carga positiva?",
+      "answer": "próton"
+    },
+    {
+      "id": "pergunta-medio-neutron",
+      "difficulty": "medio",
+      "position": 11,
+      "subjectId": "quimica",
+      "question": "Qual partícula do núcleo do átomo não tem carga?",
+      "answer": "nêutron"
+    },
+    {
+      "id": "pergunta-medio-hidrogenio",
+      "difficulty": "medio",
+      "position": 12,
+      "subjectId": "quimica",
+      "question": "Qual é o elemento mais leve da tabela periódica?",
+      "answer": "hidrogênio"
+    },
+    {
+      "id": "pergunta-medio-sodio",
+      "difficulty": "medio",
+      "position": 13,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Na?",
+      "answer": "sódio"
+    },
+    {
+      "id": "pergunta-medio-cobre",
+      "difficulty": "medio",
+      "position": 14,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Cu?",
+      "answer": "cobre"
+    },
+    {
+      "id": "pergunta-medio-carbono",
+      "difficulty": "medio",
+      "position": 15,
+      "subjectId": "quimica",
+      "question": "Que elemento forma o carvão e o diamante?",
+      "answer": "carbono"
+    },
+    {
+      "id": "pergunta-dificil-mitocondria",
+      "difficulty": "dificil",
+      "position": 1,
+      "subjectId": "biologia",
+      "question": "Qual organela produz a maior parte da energia da célula?",
+      "answer": "mitocôndria"
+    },
+    {
+      "id": "pergunta-dificil-fotossintese",
+      "difficulty": "dificil",
+      "position": 2,
+      "subjectId": "biologia",
+      "question": "Como se chama o processo em que a planta produz o próprio alimento?",
+      "answer": "fotossíntese"
+    },
+    {
+      "id": "pergunta-dificil-ribossomo",
+      "difficulty": "dificil",
+      "position": 3,
+      "subjectId": "biologia",
+      "question": "Qual estrutura da célula produz as proteínas?",
+      "answer": "ribossomo"
+    },
+    {
+      "id": "pergunta-dificil-meiose",
+      "difficulty": "dificil",
+      "position": 4,
+      "subjectId": "biologia",
+      "question": "Como se chama a divisão celular que forma os gametas?",
+      "answer": "meiose"
+    },
+    {
+      "id": "pergunta-dificil-mitose",
+      "difficulty": "dificil",
+      "position": 5,
+      "subjectId": "biologia",
+      "question": "Como se chama a divisão celular que gera duas células iguais à original?",
+      "answer": "mitose"
+    },
+    {
+      "id": "pergunta-dificil-xilema",
+      "difficulty": "dificil",
+      "position": 6,
+      "subjectId": "biologia",
+      "question": "Que tecido da planta transporta a água e os sais minerais?",
+      "answer": "xilema"
+    },
+    {
+      "id": "pergunta-dificil-floema",
+      "difficulty": "dificil",
+      "position": 7,
+      "subjectId": "biologia",
+      "question": "Que tecido da planta transporta a seiva elaborada?",
+      "answer": "floema"
+    },
+    {
+      "id": "pergunta-dificil-amilase",
+      "difficulty": "dificil",
+      "position": 8,
+      "subjectId": "biologia",
+      "question": "Qual enzima da saliva começa a digerir o amido?",
+      "answer": "amilase"
+    },
+    {
+      "id": "pergunta-dificil-ecologia",
+      "difficulty": "dificil",
+      "position": 9,
+      "subjectId": "biologia",
+      "question": "Qual ciência estuda a relação dos seres vivos com o ambiente?",
+      "answer": "ecologia"
+    },
+    {
+      "id": "pergunta-dificil-covalente",
+      "difficulty": "dificil",
+      "position": 10,
+      "subjectId": "quimica",
+      "question": "Como se chama a ligação em que os átomos compartilham elétrons?",
+      "answer": "covalente"
+    },
+    {
+      "id": "pergunta-dificil-ionica",
+      "difficulty": "dificil",
+      "position": 11,
+      "subjectId": "quimica",
+      "question": "Como se chama a ligação entre íons de cargas opostas?",
+      "answer": "iônica"
+    },
+    {
+      "id": "pergunta-dificil-helio",
+      "difficulty": "dificil",
+      "position": 12,
+      "subjectId": "quimica",
+      "question": "Qual gás nobre é usado para encher balões de festa?",
+      "answer": "hélio"
+    },
+    {
+      "id": "pergunta-dificil-cloridrico",
+      "difficulty": "dificil",
+      "position": 13,
+      "subjectId": "quimica",
+      "question": "Como se chama o ácido de fórmula HCl?",
+      "answer": "clorídrico"
+    },
+    {
+      "id": "pergunta-dificil-sublimacao",
+      "difficulty": "dificil",
+      "position": 14,
+      "subjectId": "quimica",
+      "question": "Como se chama a passagem direta do estado sólido para o gasoso?",
+      "answer": "sublimação"
+    },
+    {
+      "id": "pergunta-dificil-potassio",
+      "difficulty": "dificil",
+      "position": 15,
+      "subjectId": "quimica",
+      "question": "Que elemento tem o símbolo K?",
+      "answer": "potássio"
+    },
+    {
+      "id": "pergunta-dificil-homogenea",
+      "difficulty": "dificil",
+      "position": 16,
+      "subjectId": "quimica",
+      "question": "Como se chama a mistura que tem um aspecto uniforme?",
+      "answer": "homogênea"
+    },
+    {
+      "id": "pergunta-dificil-exotermica",
+      "difficulty": "dificil",
+      "position": 17,
+      "subjectId": "quimica",
+      "question": "Como se chama a reação que libera calor?",
+      "answer": "exotérmica"
+    }
+  ]
+}

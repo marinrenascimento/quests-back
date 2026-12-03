@@ -1,6 +1,6 @@
 const { z } = require('zod');
 const { QUESTION_DIFFICULTIES } = require('../config/enums');
-const { idField, quantityField, requiredText } = require('./common');
+const { idField, paginationQuery, quantityField, requiredText } = require('./common');
 
 const alternativeFields = z.object({
   id: z.string().min(1).optional(),
@@ -52,7 +52,16 @@ const submitAttemptBody = z.object({
     ),
 });
 
+/** Lista de questões: ?details=true traz cada questão completa, com o gabarito */
+const questionListQuery = paginationQuery.extend({
+  details: z
+    .enum(['true', 'false'], { error: 'Valor inválido.' })
+    .default('false')
+    .transform((value) => value === 'true'),
+});
+
 module.exports = {
+  questionListQuery,
   questionBody: questionFields,
   questionPatchBody: questionFields.partial(),
   createExamBody,
