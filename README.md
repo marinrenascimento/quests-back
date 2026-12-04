@@ -115,7 +115,7 @@ back/
 | Realização | `ExamAttempt`, `AttemptQuestion`, `AttemptAnswer` |
 | Progresso | `ReviewSession`, `CardReview`, `CoinTransaction` |
 | Home | `RecentAccess` |
-| Jogos | `GameMatch`, `SpellingWord`, `WordSearchQuestion` |
+| Jogos | `GameMatch`, `GameProgress`, `MathExercise`, `SpellingWord`, `WordSearchQuestion` |
 
 Decisões que vale conhecer antes de mexer no banco:
 
@@ -126,7 +126,8 @@ Decisões que vale conhecer antes de mexer no banco:
 - **`User.coins` é a soma de `CoinTransaction`**, e os dois mudam na mesma transação (`coinService`).
 - **O nível, a faixa, o Rank, os Relatórios e a fila da revisão são calculados**, não ficam em tabela.
 - **Cada partida completa de um jogo é uma linha de `GameMatch`**, e a moeda dela aponta para ela (`CoinTransaction.gameMatchId`), como as moedas da revisão e da prova.
-- **As palavras do Goblin Ortográfico e as perguntas do Mago da Ciência ficam no banco**, com o nível e a ordem da lista. As opções erradas são duas colunas (`firstWrong` e `secondWrong`), e a pergunta aponta para a disciplina do catálogo (`subjectId`: biologia ou química). As equações do Elfo Matemático continuam sendo sorteadas no app.
+- **O conteúdo dos 3 jogos fica no banco**, com o nível e a ordem da lista: os exercícios do Elfo Matemático (`MathExercise`, a conta e a resposta), as palavras do Goblin Ortográfico e as perguntas do Mago da Ciência. As opções erradas do Goblin são duas colunas (`firstWrong` e `secondWrong`), e a pergunta do Mago aponta para a disciplina do catálogo (`subjectId`: biologia ou química). Tudo vem de `src/seeders/data/games.json`, conferido pelo teste `tests/unit/gameContent.test.js`. O seeder de jogos só insere o que falta: depois de acrescentar itens, `npx sequelize-cli db:seed --seed 20260101000006-games.js` atualiza um banco que já tem o seed.
+- **A partida em que o jogador parou fica em `GameProgress`** (uma linha por usuário e jogo, criada na primeira partida completa; sem linha, é a partida 1). Ela só sobe no `POST /game-matches`, na mesma transação que registra a partida (RN-370).
 - **Transações passam por `runInTransaction`** (`utils/transaction.js`), que as coloca numa fila: o SQLite só aceita uma escrita por vez e, sem a fila, requisições simultâneas falhavam com `database is locked`.
 
 ### DataGrip
@@ -169,8 +170,9 @@ Todas as rotas, exceto `/auth` e `/health`, exigem `Authorization: Bearer <token
 | `GET/POST /exams/:examId/questions`, `GET/PATCH/DELETE /exams/:examId/questions/:questionId` | Questões. A lista traz só o resumo; com `?details=true` traz cada questão inteira (enunciado e alternativas com o gabarito); o app usa nas provas do próprio usuário, para abrir o Editar Questão já preenchido |
 | `POST /exams/:examId/attempts`, `POST /attempts/:attemptId/submit`, `POST /attempts/:attemptId/abandon` | Realização da prova |
 | `GET /ranking`, `GET /reports?period=semanal\|mensal` | Rank e Relatórios |
-| `POST /game-matches` | Partida completa de um jogo: `{ gameId, difficulty }` dá 1 ponto e devolve o total (RN-313) |
-| `GET /games/spelling/words?difficulty=`, `GET /games/word-search/questions?difficulty=` | Palavras do Goblin Ortográfico e perguntas do Mago da Ciência de um nível (`facil`, `medio` ou `dificil`) |
+| `POST /game-matches` | Partida completa de um jogo: `{ gameId, difficulty }` dá 1 ponto, leva o jogador à próxima partida daquele jogo e devolve o total de moedas e a partida atual (`currentMatch`) (RN-313, RN-370) |
+| `GET /games/progress` | A partida em que o jogador está em cada jogo (RN-370) |
+| `GET /games/math/exercises?difficulty=`, `GET /games/spelling/words?difficulty=`, `GET /games/word-search/questions?difficulty=` | Exercícios do Elfo Matemático, palavras do Goblin Ortográfico e perguntas do Mago da Ciência de um nível (`facil`, `medio` ou `dificil`) |
 
 Exemplos de corpo de cada rota estão na collection do Postman.
 
@@ -197,7 +199,8 @@ Para ver o **token expirado (401)**: coloque `JWT_EXPIRES_IN=10s` no `.env`, rei
 - [x] **Retomar a prova (RN-159):** não é possível. As respostas são enviadas todas na entrega. Começar outra prova abandona a que ficou em andamento.
 - [x] **Sorteio de provas por disciplina (RN-250):** só questões de vestibular e as criadas pelo próprio usuário
 - [x] **Pontos dos jogos (RN-313):** cada partida completa dá 1 ponto, pelo `POST /game-matches`. A API confia no app, sem limite por dia: quem tiver o token pode registrar partidas que não jogou. Os pontos dos jogos não contam para a sequência de dias (RN-288 em aberto).
-- [x] **Conteúdo dos jogos (RN-298, RN-309):** as palavras e as perguntas ficam no banco, gravadas pelo seed. O app busca a lista do nível ao abrir o jogo.
+- [x] **Conteúdo dos jogos (RN-289, RN-298, RN-309):** os exercícios, as palavras e as perguntas ficam no banco, gravados pelo seed. O app busca a lista do nível ao abrir o jogo. Os exercícios do Elfo deixaram de ser sorteados no app.
+- [x] **Partida salva (RN-370):** cada jogador continua, em cada jogo, na partida em que parou, do início dela. Quem já tinha jogado antes começa na partida 1.
 - [x] **Contas de teste:** só os 4 primeiros do Rank e um admin, todos com a senha `12345678`.
 - [x] **Datas da revisão no seed:** o seeder de atividade grava `lastReviewedAt` como texto de data, como o Sequelize faz. Um banco criado antes disso tinha a data como número, e a lista de cards e a revisão respondiam `500`; a migration `20260101000012-fix-flashcard-review-dates` corrige esses bancos (rode `npm run db:migrate`).
 

@@ -4,6 +4,9 @@ const { Sequelize } = require('sequelize');
 const { api, closeDb, migrate } = require('../helpers/db');
 const { CoinTransaction, User, sequelize } = require('../../src/models');
 const { SEED_PASSWORD, SEED_USERS } = require('../../src/seeders/data/seedUsers');
+const { mathExercises, spellingWords, wordSearchQuestions } = require('../../src/seeders/data/games.json');
+
+const byLevel = (items, difficulty) => items.filter((item) => item.difficulty === difficulty).length;
 
 const SEEDERS = path.join(__dirname, '..', '..', 'src', 'seeders');
 
@@ -116,10 +119,21 @@ describe('seed', () => {
   it('tem o conteúdo dos jogos nos 3 níveis', async () => {
     const request = await login('durg');
     for (const difficulty of ['facil', 'medio', 'dificil']) {
+      const exercises = await request('get', `/games/math/exercises?difficulty=${difficulty}`).expect(200);
       const words = await request('get', `/games/spelling/words?difficulty=${difficulty}`).expect(200);
       const questions = await request('get', `/games/word-search/questions?difficulty=${difficulty}`).expect(200);
-      expect(words.body.items.length).toBe(15);
-      expect(questions.body.items.length).toBeGreaterThanOrEqual(13);
+      expect(exercises.body.items).toHaveLength(byLevel(mathExercises, difficulty));
+      expect(words.body.items).toHaveLength(byLevel(spellingWords, difficulty));
+      expect(questions.body.items).toHaveLength(byLevel(wordSearchQuestions, difficulty));
     }
+  });
+
+  it('rodar o seed de jogos de novo só insere os itens que faltam, sem duplicar', async () => {
+    const queryInterface = sequelize.getQueryInterface();
+    const games = require(path.join(SEEDERS, '20260101000006-games.js'));
+    await queryInterface.bulkDelete('math_exercises', { id: mathExercises[0].id });
+    await games.up(queryInterface, Sequelize);
+    const [[{ total }]] = await sequelize.query('SELECT COUNT(*) AS total FROM math_exercises');
+    expect(total).toBe(mathExercises.length);
   });
 });
