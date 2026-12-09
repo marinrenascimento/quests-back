@@ -212,7 +212,7 @@ As perguntas abaixo seguem em aberto no `REGRAS_DE_NEGOCIO.md`. A API usa o comp
 |-------|----------------------|
 | RN-009 | Senha com pelo menos 8 caracteres, com letras e números. A aula pede no mínimo 6: esta regra é mais rígida, então um teste com senha de 6 caracteres recebe `400`. |
 | RN-011 | "Joao" e "joao" são o mesmo usuário: o login não diferencia maiúsculas no usuário (a senha, sim), e o cadastro responde `409` com um usuário que só muda nas maiúsculas. O usuário fica salvo como foi digitado no cadastro e não pode ser trocado. |
-| RN-099 | Empate no Rank: quem se cadastrou primeiro fica à frente. A lista mostra os 100 primeiros (`?limit=` até 500). O admin (`role` `admin`) fica fora do Rank e das posições; para ele, `me` vem `null`. |
+| RN-099 | Empate no Rank: quem se cadastrou primeiro fica à frente. A lista mostra só os 20 primeiros (`LIMIT` na consulta; `?limit=` até 20). `me` traz a posição do usuário contada entre todos os jogadores, mesmo fora dos 20, e o avatar e o fundo de cada um vão junto (`avatarId`, `backgroundId`). O admin (`role` `admin`) fica fora do Rank e das posições; para ele, `me` vem `null`. |
 | RN-118 | O acesso recente conta ao começar a revisão ou a prova. O estudo por disciplina não entra. |
 | RN-160 | Pode entregar com questões em branco e pode refazer a prova. |
 | RN-172 | A marcação só muda as próximas revisões. As repetições valem só na revisão de um deck. |

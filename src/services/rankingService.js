@@ -22,9 +22,10 @@ const serializeEntry = (user, position) => {
 const players = { role: { [Op.ne]: ROLES.ADMIN } };
 
 /**
- * Pódio e lista saem de items (os 3 primeiros são o pódio). `me` é o cartão do usuário, mesmo fora da
- * lista; para o admin, que não entra no Rank, é null. O desempate e o tamanho do Rank estão em
- * aberto (RN-099): por enquanto, quem chegou primeiro.
+ * Pódio e lista saem de items: os 20 primeiros (`limit`, RN-099), sendo os 3 primeiros o pódio. `me`
+ * é o cartão do usuário, com a posição contada entre todos os jogadores, mesmo fora dos 20; para o
+ * admin, que não entra no Rank, é null. O desempate está em aberto (RN-099): por enquanto, quem
+ * chegou primeiro.
  */
 async function getRanking(userId, { limit }) {
   const users = await User.findAll({
