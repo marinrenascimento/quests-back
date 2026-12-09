@@ -12,6 +12,7 @@ const { ATTEMPT_STATUS, COIN_REASONS } = require('../config/enums');
 const { conflict, invalidField, notFound } = require('../utils/httpError');
 const { runInTransaction } = require('../utils/transaction');
 const { shuffle } = require('../utils/shuffle');
+const { statementKey } = require('../utils/normalizeSearch');
 const { awardCoins } = require('./coinService');
 const { studyTitle } = require('./deckService');
 const { findVisibleExam, questionInclude, questionOrder, serializeLabels } = require('./examService');
@@ -65,16 +66,52 @@ async function createAttempt({ userId, examId = null, title, questions, transact
   };
 }
 
+/** Uma questão por enunciado, na ordem recebida: cópias da mesma questão nunca entram juntas */
+function uniqueStatements(questions) {
+  const seen = new Set();
+  return questions.filter((question) => {
+    const key = statementKey(question.statement);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/**
+ * Quando o usuário viu cada enunciado pela última vez, em qualquer realização (entregue ou não),
+ * pela chave do enunciado: uma cópia de questão já vista também conta como vista.
+ */
+async function lastSeenByStatement(userId) {
+  const rows = await AttemptQuestion.findAll({
+    attributes: ['createdAt'],
+    include: [
+      { model: ExamAttempt, attributes: [], required: true, where: { userId } },
+      // paranoid: false conta também as questões excluídas depois
+      { model: Question, attributes: ['statement'], required: true, paranoid: false },
+    ],
+  });
+  const lastSeen = new Map();
+  for (const row of rows) {
+    const key = statementKey(row.Question.statement);
+    const time = new Date(row.createdAt).getTime();
+    if (time > (lastSeen.get(key) ?? 0)) lastSeen.set(key, time);
+  }
+  return lastSeen;
+}
+
 /** Só começar não conta como acesso recente: conta entregar (RN-117) */
 async function startExamAttempt(examId, userId) {
   return runInTransaction(async (transaction) => {
     const exam = await findVisibleExam(examId, userId, { transaction });
-    const questions = await Question.findAll({
-      where: { examId },
-      include: questionInclude,
-      order: questionOrder,
-      transaction,
-    });
+    // Uma prova nunca mostra a mesma questão duas vezes (vale também para provas antigas)
+    const questions = uniqueStatements(
+      await Question.findAll({
+        where: { examId },
+        include: questionInclude,
+        order: questionOrder,
+        transaction,
+      }),
+    );
     if (questions.length === 0) {
       throw conflict('Nenhuma Questão Nesta Prova', undefined, 'EXAM_EMPTY');
     }
@@ -86,6 +123,10 @@ async function startExamAttempt(examId, userId) {
 /**
  * Estudar por Disciplina: sorteia só entre as questões de vestibular e as do próprio usuário (decisão
  * do grupo). Não cria prova: a realização fica sem examId (RN-251, RN-261).
+ *
+ * Sem repetir (RN-267): o mesmo enunciado entra uma vez só, mesmo que exista em várias provas, e as
+ * questões que o usuário nunca viu vêm primeiro; depois, as vistas há mais tempo. Assim, sorteios
+ * seguidos só repetem questões quando as inéditas acabam.
  */
 async function startSubjectAttempt(userId, { subjectId, topicId, difficulty, quantity }) {
   const subject = await findSubject(subjectId);
@@ -98,7 +139,7 @@ async function startSubjectAttempt(userId, { subjectId, topicId, difficulty, qua
   }
 
   const candidates = await Question.findAll({
-    attributes: ['id'],
+    attributes: ['id', 'statement'],
     where: { ...(topicId && { topicId }), ...(difficulty && { difficulty }) },
     include: [
       { model: Exam, attributes: [], required: true, where: visibleExamWhere(userId) },
@@ -109,7 +150,14 @@ async function startSubjectAttempt(userId, { subjectId, topicId, difficulty, qua
     throw invalidField('difficulty', NO_QUESTIONS);
   }
 
-  const drawnIds = shuffle(candidates.map((question) => question.id)).slice(0, quantity);
+  const lastSeen = await lastSeenByStatement(userId);
+  // Embaralha antes: a ordenação é estável, então empates (ex.: as nunca vistas) ficam aleatórios
+  const chosen = uniqueStatements(shuffle(candidates))
+    .map((question) => ({ id: question.id, seenAt: lastSeen.get(statementKey(question.statement)) ?? 0 }))
+    .sort((a, b) => a.seenAt - b.seenAt)
+    .slice(0, quantity);
+  // A ordem da prova é aleatória: as já vistas, se entrarem, não ficam sempre no fim
+  const drawnIds = shuffle(chosen.map((question) => question.id));
   const rows = await Question.findAll({
     where: { id: drawnIds },
     include: questionInclude,
@@ -178,12 +226,16 @@ async function submitAttempt(attemptId, userId, { answers }) {
     });
     const { coins } = await User.findByPk(userId, { attributes: ['coins'], transaction });
 
+    // Resultado do modal de entrega, com os mesmos números que o Relatório usa (RN-152, RN-190):
+    // errada é a respondida que não acertou; em branco é a que não tem resposta (não conta como erro)
     return {
       attemptId,
       status: attempt.status,
       total: attemptQuestions.length,
       answered: rows.length,
       correctCount,
+      wrongCount: rows.length - correctCount,
+      blankCount: attemptQuestions.length - rows.length,
       coinsEarned,
       coins,
     };

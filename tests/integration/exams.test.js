@@ -104,7 +104,7 @@ describe('provas, questões e realização', () => {
 
     const { body } = await owner.client.get(`${url}?details=true&limit=1`).expect(200);
     expect(body.items).toHaveLength(1);
-    expect(body.items[0]).toMatchObject({ title: 'Primeira', statement: 'Enunciado da questão' });
+    expect(body.items[0]).toMatchObject({ title: 'Primeira', statement: expect.stringMatching(/^Enunciado da questão \d+$/) });
     expect(body.items[0].alternatives.map((item) => [item.text, item.isCorrect])).toEqual([
       ['A', false],
       ['B', false],
@@ -212,6 +212,51 @@ describe('provas, questões e realização', () => {
       .send({ answers: [correctAnswer(redo.questions[0], await Alternative.findAll({ where: { questionId: redo.questions[0].id } }))] })
       .expect(200);
     expect(second).toMatchObject({ coinsEarned: 1, coins: 3 });
+  });
+
+  it('o resultado da entrega (modal) bate com o Relatório: em branco não é erro nem acerto', async () => {
+    const student = await createUser('resultado');
+    const { body: exam } = await createExam(
+      student.client,
+      Array.from({ length: 5 }, (_, index) => questionData(topicId, { title: `Q${index + 1}` })),
+    );
+    // Uma realização largada no meio não conta em nada
+    const { body: dropped } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    await student.client.post(`/attempts/${dropped.attemptId}/abandon`).expect(204);
+
+    const { body: attempt } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    const [q1, q2, q3, q4] = attempt.questions;
+    const alternativesOf = (question) => Alternative.findAll({ where: { questionId: question.id } });
+    const wrongAnswer = async (question) => ({
+      questionId: question.id,
+      alternativeId: (await alternativesOf(question)).find((item) => !item.isCorrect).id,
+    });
+    const answers = [
+      correctAnswer(q1, await alternativesOf(q1)),
+      correctAnswer(q2, await alternativesOf(q2)),
+      await wrongAnswer(q3),
+      await wrongAnswer(q4),
+    ];
+    const { body: result } = await student.client
+      .post(`/attempts/${attempt.attemptId}/submit`)
+      .send({ answers })
+      .expect(200);
+    expect(result).toMatchObject({
+      total: 5,
+      answered: 4,
+      correctCount: 2,
+      wrongCount: 2,
+      blankCount: 1,
+    });
+
+    for (const period of ['semanal', 'mensal']) {
+      const { body: report } = await student.client.get(`/reports?period=${period}`).expect(200);
+      expect(report).toMatchObject({
+        correctQuestions: result.correctCount,
+        answeredQuestions: result.correctCount + result.wrongCount,
+        accuracyPercent: 50,
+      });
+    }
   });
 
   it('entregar sem acertos não dá moeda nem conta para a sequência', async () => {
@@ -439,5 +484,71 @@ describe('provas, questões e realização', () => {
     expect(body.error.code).toBe('EXAM_EMPTY');
     const { body: exam } = await owner.client.get(`/exams/${empty.id}`).expect(200);
     expect(exam.questionsCount).toBe(0);
+  });
+  it('uma prova não aceita duas questões com o mesmo enunciado (RN-267)', async () => {
+    const { topic } = await createTopic('Física', 'Ondas');
+    const author = await createUser('sem-repetir');
+    const same = (statement) => questionData(topic.id, { statement });
+
+    // Na criação: maiúsculas, acentos e espaços não contam
+    const { body: refused } = await author.client
+      .post('/exams')
+      .send({ title: 'P', questions: [same('O que é uma onda?'), same('  o que É  uma ONDA? ')] })
+      .expect(409);
+    expect(refused.error.code).toBe('REPEATED_QUESTION');
+
+    const { body: exam } = await createExam(author.client, [same('Qual é a unidade de frequência?')]);
+    const url = `/exams/${exam.id}/questions`;
+    await author.client.post(url).send(same('qual e a unidade de frequencia?')).expect(409);
+    const { body: added } = await author.client.post(url).send(same('O que é amplitude?')).expect(201);
+
+    // Na edição: não pode virar outra questão da prova, mas pode manter o próprio enunciado
+    await author.client.patch(`${url}/${added.id}`).send({ statement: 'Qual é a unidade de frequência?' }).expect(409);
+    await author.client.patch(`${url}/${added.id}`).send({ statement: 'O que é amplitude?', title: 'Nova' }).expect(200);
+
+    // Em provas diferentes, o mesmo enunciado é permitido
+    await createExam(author.client, [same('Qual é a unidade de frequência?')]);
+  });
+
+  it('estudar por disciplina não repete enunciado na prova e prefere as questões ainda não vistas (RN-267)', async () => {
+    const { topic, subject } = await createTopic('Artes', 'Barroco');
+    const student = await createUser('sorteio');
+    const statements = ['Barroco 1', 'Barroco 2', 'Barroco 3', 'Barroco 4'];
+    // Cada enunciado aparece em três provas: a do aluno e duas de vestibular, como as cópias do seed antigo
+    await createExam(student.client, statements.map((statement) => questionData(topic.id, { statement })));
+    for (const year of [2022, 2023]) {
+      const entranceExam = await Exam.create({ title: `Artes ${year}`, institution: 'UEL', year });
+      for (const [index, statement] of statements.entries()) {
+        const copy = await Question.create({
+          examId: entranceExam.id,
+          position: index + 1,
+          topicId: topic.id,
+          title: 'Cópia',
+          statement: statement.toUpperCase(),
+          difficulty: 'FACIL',
+        });
+        await Alternative.create({ questionId: copy.id, position: 0, text: 'A', isCorrect: true });
+      }
+    }
+    const draw = async (quantity) => {
+      const { body } = await student.client
+        .post('/study/exam-subject')
+        .send({ subjectId: subject.id, quantity })
+        .expect(201);
+      await student.client.post(`/attempts/${body.attemptId}/abandon`).expect(204);
+      return body.questions.map((question) => question.statement.toLowerCase());
+    };
+
+    // 12 questões no banco, mas só 4 enunciados: a prova traz cada um uma vez
+    const all = await draw(30);
+    expect(all).toHaveLength(4);
+    expect(new Set(all).size).toBe(4);
+
+    // Depois de ver todas, os próximos sorteios trazem primeiro as vistas há mais tempo
+    const first = await draw(2);
+    const second = await draw(2);
+    expect(new Set([...first, ...second]).size).toBe(4);
+    const third = await draw(2);
+    expect(third.sort()).toEqual([...first].sort());
   });
 });

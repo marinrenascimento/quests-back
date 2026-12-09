@@ -15,4 +15,12 @@ function normalizeSearch(text) {
     .replace(/[áàâãäéèêëíìîïóòôõöúùûüçñ]/g, (char) => ACCENTS[char] ?? char);
 }
 
-module.exports = { normalizeSearch };
+/**
+ * Chave do enunciado de uma questão, para achar questões repetidas: a mesma regra do normalizeSearch
+ * e os espaços seguidos (inclusive quebras de linha) contados como um só.
+ */
+function statementKey(statement) {
+  return normalizeSearch(statement).replace(/\s+/g, ' ');
+}
+
+module.exports = { normalizeSearch, statementKey };

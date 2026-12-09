@@ -3,12 +3,14 @@ const { Alternative, AttemptQuestion, Exam, Question, Subject, Topic } = require
 const { conflict, forbidden, invalidField, notFound } = require('../utils/httpError');
 const { runInTransaction } = require('../utils/transaction');
 const { paginate } = require('../utils/pagination');
+const { statementKey } = require('../utils/normalizeSearch');
 const { visibleExamWhere } = require('./subjectService');
 
 const EXAM_NOT_FOUND = 'Prova Não Encontrada';
 const QUESTION_NOT_FOUND = 'Questão Não Encontrada';
 const LOCKED_EXAM = 'Provas de Vestibular Não Podem Ser Alteradas';
 const LAST_QUESTION = 'A Prova Precisa de Pelo Menos 1 Questão.';
+const REPEATED_QUESTION = 'Essa Questão Já Está na Prova.';
 
 const questionInclude = [
   { model: Topic, include: [Subject] },
@@ -109,6 +111,18 @@ async function createQuestionRow(examId, position, { alternatives, ...values }, 
   return question;
 }
 
+/**
+ * Uma prova não tem duas questões com o mesmo enunciado (sem contar maiúsculas, acentos e espaços).
+ * `exceptId`: a própria questão, na edição.
+ */
+async function assertNewStatement(examId, statement, { exceptId, transaction } = {}) {
+  const key = statementKey(statement);
+  const others = await Question.findAll({ attributes: ['id', 'statement'], where: { examId }, transaction });
+  if (others.some((question) => question.id !== exceptId && statementKey(question.statement) === key)) {
+    throw conflict(REPEATED_QUESTION, undefined, 'REPEATED_QUESTION');
+  }
+}
+
 async function listMyExams(userId, { cursor, limit }) {
   const { items, nextCursor } = await paginate(Exam, {
     where: { ownerId: userId },
@@ -135,6 +149,10 @@ async function listEntranceExams({ cursor, limit }) {
 
 /** Cria a prova com as questões adicionadas, numa transação só (RN-231) */
 async function createExam(userId, { title, questions }) {
+  const keys = questions.map((question) => statementKey(question.statement));
+  if (new Set(keys).size !== keys.length) {
+    throw conflict(REPEATED_QUESTION, undefined, 'REPEATED_QUESTION');
+  }
   const examId = await runInTransaction(async (transaction) => {
     const exam = await Exam.create({ title, ownerId: userId }, { transaction });
     for (const [index, question] of questions.entries()) {
@@ -189,6 +207,7 @@ async function getQuestion(examId, questionId, userId) {
 async function addQuestion(examId, userId, values) {
   const questionId = await runInTransaction(async (transaction) => {
     await findEditableExam(examId, userId, { transaction });
+    await assertNewStatement(examId, values.statement, { transaction });
     const lastPosition =
       (await Question.max('position', { where: { examId }, paranoid: false, transaction })) ?? 0;
     const question = await createQuestionRow(examId, lastPosition + 1, values, transaction);
@@ -234,6 +253,9 @@ async function updateQuestion(examId, questionId, userId, { alternatives, ...val
   await runInTransaction(async (transaction) => {
     await findEditableExam(examId, userId, { transaction });
     const question = await findQuestion(examId, questionId, { transaction });
+    if (values.statement !== undefined) {
+      await assertNewStatement(examId, values.statement, { exceptId: questionId, transaction });
+    }
     if (values.topicId && !(await Topic.count({ where: { id: values.topicId }, transaction }))) {
       throw invalidField('topicId', 'Conteúdo Não Encontrado.');
     }

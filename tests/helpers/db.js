@@ -50,11 +50,16 @@ async function createTopic(subjectName = 'História', topicName = 'Guerra Fria')
   return { subject, topic };
 }
 
-/** Questão válida: a alternativa `correct` é o gabarito */
+let statementSequence = 0;
+
+/**
+ * Questão válida: a alternativa `correct` é o gabarito. Cada chamada tem um enunciado diferente, porque
+ * uma prova não aceita duas questões com o mesmo enunciado.
+ */
 const questionData = (topicId, overrides = {}, correct = 0) => ({
   topicId,
   title: 'Questão de teste',
-  statement: 'Enunciado da questão',
+  statement: `Enunciado da questão ${(statementSequence += 1)}`,
   difficulty: 'FACIL',
   alternatives: ['A', 'B', 'C'].map((text, index) => ({ text, isCorrect: index === correct })),
   ...overrides,
