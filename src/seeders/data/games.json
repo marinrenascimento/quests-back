@@ -539,6 +539,402 @@
         "espontáneo"
       ],
       "meaning": "Feito por vontade própria, sem ser forçado; natural."
+    },
+    {
+      "id": "palavra-travesseiro",
+      "difficulty": "facil",
+      "position": 16,
+      "correct": "travesseiro",
+      "shown": "travesero",
+      "wrong": [
+        "traveceiro",
+        "travisseiro"
+      ],
+      "meaning": "Almofada onde se apoia a cabeça para dormir."
+    },
+    {
+      "id": "palavra-geladeira",
+      "difficulty": "facil",
+      "position": 17,
+      "correct": "geladeira",
+      "shown": "jeladera",
+      "wrong": [
+        "geladera",
+        "jeladeira"
+      ],
+      "meaning": "Eletrodoméstico que conserva os alimentos frios."
+    },
+    {
+      "id": "palavra-borboleta",
+      "difficulty": "facil",
+      "position": 18,
+      "correct": "borboleta",
+      "shown": "borboreta",
+      "wrong": [
+        "borbuleta",
+        "barboleta"
+      ],
+      "meaning": "Inseto de asas coloridas que nasce de uma lagarta."
+    },
+    {
+      "id": "palavra-tesoura",
+      "difficulty": "facil",
+      "position": 19,
+      "correct": "tesoura",
+      "shown": "tisora",
+      "wrong": [
+        "tesora",
+        "tezoura"
+      ],
+      "meaning": "Instrumento de duas lâminas usado para cortar."
+    },
+    {
+      "id": "palavra-caderno",
+      "difficulty": "facil",
+      "position": 20,
+      "correct": "caderno",
+      "shown": "cardeno",
+      "wrong": [
+        "cadernu",
+        "cadérno"
+      ],
+      "meaning": "Conjunto de folhas costuradas onde se escreve na escola."
+    },
+    {
+      "id": "palavra-abobora",
+      "difficulty": "facil",
+      "position": 21,
+      "correct": "abóbora",
+      "shown": "abobra",
+      "wrong": [
+        "abóbra",
+        "abobora"
+      ],
+      "meaning": "Fruto grande e alaranjado, usado em doces e sopas."
+    },
+    {
+      "id": "palavra-sobrancelha",
+      "difficulty": "facil",
+      "position": 22,
+      "correct": "sobrancelha",
+      "shown": "sombrancelha",
+      "wrong": [
+        "sobrancelia",
+        "sombrancelia"
+      ],
+      "meaning": "Faixa de pelos acima dos olhos."
+    },
+    {
+      "id": "palavra-prateleira",
+      "difficulty": "facil",
+      "position": 23,
+      "correct": "prateleira",
+      "shown": "pratelera",
+      "wrong": [
+        "prateléira",
+        "pratileira"
+      ],
+      "meaning": "Tábua presa na parede para apoiar objetos."
+    },
+    {
+      "id": "palavra-banheiro",
+      "difficulty": "facil",
+      "position": 24,
+      "correct": "banheiro",
+      "shown": "banhero",
+      "wrong": [
+        "baneiro",
+        "banhêro"
+      ],
+      "meaning": "Cômodo da casa com pia, chuveiro e vaso sanitário."
+    },
+    {
+      "id": "palavra-lagartixa",
+      "difficulty": "facil",
+      "position": 25,
+      "correct": "lagartixa",
+      "shown": "largatixa",
+      "wrong": [
+        "lagarticha",
+        "largaticha"
+      ],
+      "meaning": "Pequeno réptil que anda pelas paredes e come insetos."
+    },
+    {
+      "id": "palavra-estomago",
+      "difficulty": "facil",
+      "position": 26,
+      "correct": "estômago",
+      "shown": "estomago",
+      "wrong": [
+        "istômago",
+        "estômego"
+      ],
+      "meaning": "Órgão do corpo onde o alimento é digerido."
+    },
+    {
+      "id": "palavra-empresa",
+      "difficulty": "medio",
+      "position": 16,
+      "correct": "empresa",
+      "shown": "empreza",
+      "wrong": [
+        "enpresa",
+        "enpreza"
+      ],
+      "meaning": "Organização que produz bens ou presta serviços."
+    },
+    {
+      "id": "palavra-beleza",
+      "difficulty": "medio",
+      "position": 17,
+      "correct": "beleza",
+      "shown": "belesa",
+      "wrong": [
+        "beléza",
+        "belessa"
+      ],
+      "meaning": "Qualidade do que é bonito."
+    },
+    {
+      "id": "palavra-vizinho",
+      "difficulty": "medio",
+      "position": 18,
+      "correct": "vizinho",
+      "shown": "visinho",
+      "wrong": [
+        "vezinho",
+        "vizinhu"
+      ],
+      "meaning": "Pessoa que mora perto da nossa casa."
+    },
+    {
+      "id": "palavra-surpresa",
+      "difficulty": "medio",
+      "position": 19,
+      "correct": "surpresa",
+      "shown": "surpreza",
+      "wrong": [
+        "supresa",
+        "surprêsa"
+      ],
+      "meaning": "Algo que acontece sem a gente esperar."
+    },
+    {
+      "id": "palavra-cozinha",
+      "difficulty": "medio",
+      "position": 20,
+      "correct": "cozinha",
+      "shown": "cosinha",
+      "wrong": [
+        "cozínha",
+        "cozinia"
+      ],
+      "meaning": "Cômodo da casa onde se preparam as refeições."
+    },
+    {
+      "id": "palavra-danca",
+      "difficulty": "medio",
+      "position": 21,
+      "correct": "dança",
+      "shown": "dansa",
+      "wrong": [
+        "danssa",
+        "dancia"
+      ],
+      "meaning": "Movimento do corpo no ritmo da música."
+    },
+    {
+      "id": "palavra-exagero",
+      "difficulty": "medio",
+      "position": 22,
+      "correct": "exagero",
+      "shown": "esagero",
+      "wrong": [
+        "exajero",
+        "ezagero"
+      ],
+      "meaning": "O que passa do limite; aumento do que é real."
+    },
+    {
+      "id": "palavra-explicacao",
+      "difficulty": "medio",
+      "position": 23,
+      "correct": "explicação",
+      "shown": "esplicação",
+      "wrong": [
+        "explicassão",
+        "explicaçao"
+      ],
+      "meaning": "Ato de tornar algo claro e fácil de entender."
+    },
+    {
+      "id": "palavra-crescer",
+      "difficulty": "medio",
+      "position": 24,
+      "correct": "crescer",
+      "shown": "creser",
+      "wrong": [
+        "cresser",
+        "crecer"
+      ],
+      "meaning": "Ficar maior com o tempo; desenvolver-se."
+    },
+    {
+      "id": "palavra-descer",
+      "difficulty": "medio",
+      "position": 25,
+      "correct": "descer",
+      "shown": "deser",
+      "wrong": [
+        "desser",
+        "decer"
+      ],
+      "meaning": "Ir de um lugar mais alto para um mais baixo."
+    },
+    {
+      "id": "palavra-preguica",
+      "difficulty": "medio",
+      "position": 26,
+      "correct": "preguiça",
+      "shown": "preguissa",
+      "wrong": [
+        "priguiça",
+        "preguisa"
+      ],
+      "meaning": "Falta de vontade de fazer as coisas."
+    },
+    {
+      "id": "palavra-excepcional",
+      "difficulty": "dificil",
+      "position": 16,
+      "correct": "excepcional",
+      "shown": "esepcional",
+      "wrong": [
+        "exepcional",
+        "excessional"
+      ],
+      "meaning": "Fora do comum; muito acima da média."
+    },
+    {
+      "id": "palavra-prescindir",
+      "difficulty": "dificil",
+      "position": 17,
+      "correct": "prescindir",
+      "shown": "precindir",
+      "wrong": [
+        "presindir",
+        "prescendir"
+      ],
+      "meaning": "Dispensar; não precisar de algo."
+    },
+    {
+      "id": "palavra-exorbitante",
+      "difficulty": "dificil",
+      "position": 18,
+      "correct": "exorbitante",
+      "shown": "ezorbitante",
+      "wrong": [
+        "esorbitante",
+        "exhorbitante"
+      ],
+      "meaning": "Muito acima do normal, como um preço exagerado."
+    },
+    {
+      "id": "palavra-cataclismo",
+      "difficulty": "dificil",
+      "position": 19,
+      "correct": "cataclismo",
+      "shown": "cataclisma",
+      "wrong": [
+        "cataclysmo",
+        "catraclismo"
+      ],
+      "meaning": "Grande desastre natural, como um terremoto ou dilúvio."
+    },
+    {
+      "id": "palavra-impingir",
+      "difficulty": "dificil",
+      "position": 20,
+      "correct": "impingir",
+      "shown": "impinjir",
+      "wrong": [
+        "empingir",
+        "impinguir"
+      ],
+      "meaning": "Obrigar alguém a aceitar algo; empurrar."
+    },
+    {
+      "id": "palavra-hipocrisia",
+      "difficulty": "dificil",
+      "position": 21,
+      "correct": "hipocrisia",
+      "shown": "ipocrisia",
+      "wrong": [
+        "hipocrizia",
+        "hipócrisia"
+      ],
+      "meaning": "Fingir ter qualidades ou crenças que não tem."
+    },
+    {
+      "id": "palavra-consciencia",
+      "difficulty": "dificil",
+      "position": 22,
+      "correct": "consciência",
+      "shown": "conciência",
+      "wrong": [
+        "consiência",
+        "conssciência"
+      ],
+      "meaning": "Percepção do que se pensa, sente e faz."
+    },
+    {
+      "id": "palavra-reivindicar",
+      "difficulty": "dificil",
+      "position": 23,
+      "correct": "reivindicar",
+      "shown": "reinvindicar",
+      "wrong": [
+        "reividicar",
+        "reinvidicar"
+      ],
+      "meaning": "Exigir algo que se considera um direito."
+    },
+    {
+      "id": "palavra-empecilho",
+      "difficulty": "dificil",
+      "position": 24,
+      "correct": "empecilho",
+      "shown": "impecilho",
+      "wrong": [
+        "empecílio",
+        "impecílio"
+      ],
+      "meaning": "Algo que atrapalha ou impede; obstáculo."
+    },
+    {
+      "id": "palavra-estupefato",
+      "difficulty": "dificil",
+      "position": 25,
+      "correct": "estupefato",
+      "shown": "estupifato",
+      "wrong": [
+        "estupefáto",
+        "estupifacto"
+      ],
+      "meaning": "Muito espantado; sem reação de tanto susto."
+    },
+    {
+      "id": "palavra-ojeriza",
+      "difficulty": "dificil",
+      "position": 26,
+      "correct": "ojeriza",
+      "shown": "ogeriza",
+      "wrong": [
+        "ojerisa",
+        "ogerisa"
+      ],
+      "meaning": "Antipatia forte por alguém ou algo; aversão."
     }
   ],
   "wordSearchQuestions": [
@@ -901,6 +1297,1144 @@
       "subjectId": "quimica",
       "question": "Como se chama a reação que libera calor?",
       "answer": "exotérmica"
+    },
+    {
+      "id": "pergunta-facil-rim",
+      "difficulty": "facil",
+      "position": 14,
+      "subjectId": "biologia",
+      "question": "Que órgão filtra o sangue e produz a urina?",
+      "answer": "rim"
+    },
+    {
+      "id": "pergunta-facil-pele",
+      "difficulty": "facil",
+      "position": 15,
+      "subjectId": "biologia",
+      "question": "Qual é o maior órgão do corpo humano?",
+      "answer": "pele"
+    },
+    {
+      "id": "pergunta-facil-sangue",
+      "difficulty": "facil",
+      "position": 16,
+      "subjectId": "biologia",
+      "question": "Que líquido vermelho circula pelas veias?",
+      "answer": "sangue"
+    },
+    {
+      "id": "pergunta-facil-osso",
+      "difficulty": "facil",
+      "position": 17,
+      "subjectId": "biologia",
+      "question": "Que estrutura dura forma o esqueleto?",
+      "answer": "osso"
+    },
+    {
+      "id": "pergunta-facil-fruto",
+      "difficulty": "facil",
+      "position": 18,
+      "subjectId": "biologia",
+      "question": "Que parte da planta se forma da flor e guarda as sementes?",
+      "answer": "fruto"
+    },
+    {
+      "id": "pergunta-facil-abelha",
+      "difficulty": "facil",
+      "position": 19,
+      "subjectId": "biologia",
+      "question": "Que inseto produz o mel?",
+      "answer": "abelha"
+    },
+    {
+      "id": "pergunta-facil-olho",
+      "difficulty": "facil",
+      "position": 20,
+      "subjectId": "biologia",
+      "question": "Que órgão do sentido usamos para enxergar?",
+      "answer": "olho"
+    },
+    {
+      "id": "pergunta-facil-zinco",
+      "difficulty": "facil",
+      "position": 21,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Zn?",
+      "answer": "zinco"
+    },
+    {
+      "id": "pergunta-facil-chumbo",
+      "difficulty": "facil",
+      "position": 22,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Pb?",
+      "answer": "chumbo"
+    },
+    {
+      "id": "pergunta-facil-aluminio",
+      "difficulty": "facil",
+      "position": 23,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Al?",
+      "answer": "alumínio"
+    },
+    {
+      "id": "pergunta-facil-solido",
+      "difficulty": "facil",
+      "position": 24,
+      "subjectId": "quimica",
+      "question": "Em que estado físico está o gelo?",
+      "answer": "sólido"
+    },
+    {
+      "id": "pergunta-facil-atomo",
+      "difficulty": "facil",
+      "position": 25,
+      "subjectId": "quimica",
+      "question": "Como se chama a menor parte de um elemento químico?",
+      "answer": "átomo"
+    },
+    {
+      "id": "pergunta-medio-carnivoro",
+      "difficulty": "medio",
+      "position": 16,
+      "subjectId": "biologia",
+      "question": "Como se chama o animal que se alimenta só de carne?",
+      "answer": "carnívoro"
+    },
+    {
+      "id": "pergunta-medio-plaqueta",
+      "difficulty": "medio",
+      "position": 17,
+      "subjectId": "biologia",
+      "question": "Que fragmento de célula do sangue ajuda na coagulação?",
+      "answer": "plaqueta"
+    },
+    {
+      "id": "pergunta-medio-pancreas",
+      "difficulty": "medio",
+      "position": 18,
+      "subjectId": "biologia",
+      "question": "Que órgão, atrás do estômago, produz enzimas digestivas e hormônios?",
+      "answer": "pâncreas"
+    },
+    {
+      "id": "pergunta-medio-arteria",
+      "difficulty": "medio",
+      "position": 19,
+      "subjectId": "biologia",
+      "question": "Como se chama o vaso que leva o sangue do coração para o corpo?",
+      "answer": "artéria"
+    },
+    {
+      "id": "pergunta-medio-bacteria",
+      "difficulty": "medio",
+      "position": 20,
+      "subjectId": "biologia",
+      "question": "Que micro-organismo de uma célula só causa a tuberculose?",
+      "answer": "bactéria"
+    },
+    {
+      "id": "pergunta-medio-populacao",
+      "difficulty": "medio",
+      "position": 21,
+      "subjectId": "biologia",
+      "question": "Como se chama o grupo de seres da mesma espécie que vivem num lugar?",
+      "answer": "população"
+    },
+    {
+      "id": "pergunta-medio-cranio",
+      "difficulty": "medio",
+      "position": 22,
+      "subjectId": "biologia",
+      "question": "Qual osso protege o cérebro?",
+      "answer": "crânio"
+    },
+    {
+      "id": "pergunta-medio-magnesio",
+      "difficulty": "medio",
+      "position": 23,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Mg?",
+      "answer": "magnésio"
+    },
+    {
+      "id": "pergunta-medio-calcio",
+      "difficulty": "medio",
+      "position": 24,
+      "subjectId": "quimica",
+      "question": "Que metal tem o símbolo Ca?",
+      "answer": "cálcio"
+    },
+    {
+      "id": "pergunta-medio-fusao",
+      "difficulty": "medio",
+      "position": 25,
+      "subjectId": "quimica",
+      "question": "Como se chama a passagem do estado sólido para o líquido?",
+      "answer": "fusão"
+    },
+    {
+      "id": "pergunta-medio-liquefacao",
+      "difficulty": "medio",
+      "position": 26,
+      "subjectId": "quimica",
+      "question": "Como se chama a passagem do estado gasoso para o líquido?",
+      "answer": "liquefação"
+    },
+    {
+      "id": "pergunta-medio-acido",
+      "difficulty": "medio",
+      "position": 27,
+      "subjectId": "quimica",
+      "question": "Como se chama a substância que tem pH menor que 7?",
+      "answer": "ácido"
+    },
+    {
+      "id": "pergunta-dificil-cloroplasto",
+      "difficulty": "dificil",
+      "position": 18,
+      "subjectId": "biologia",
+      "question": "Qual organela das células vegetais contém a clorofila?",
+      "answer": "cloroplasto"
+    },
+    {
+      "id": "pergunta-dificil-lisossomo",
+      "difficulty": "dificil",
+      "position": 19,
+      "subjectId": "biologia",
+      "question": "Qual organela faz a digestão dentro da célula?",
+      "answer": "lisossomo"
+    },
+    {
+      "id": "pergunta-dificil-testosterona",
+      "difficulty": "dificil",
+      "position": 20,
+      "subjectId": "biologia",
+      "question": "Qual hormônio masculino é produzido pelos testículos?",
+      "answer": "testosterona"
+    },
+    {
+      "id": "pergunta-dificil-mutualismo",
+      "difficulty": "dificil",
+      "position": 21,
+      "subjectId": "biologia",
+      "question": "Como se chama a relação entre espécies em que as duas se beneficiam?",
+      "answer": "mutualismo"
+    },
+    {
+      "id": "pergunta-dificil-parasita",
+      "difficulty": "dificil",
+      "position": 22,
+      "subjectId": "biologia",
+      "question": "Como se chama o ser que vive em outro e o prejudica?",
+      "answer": "parasita"
+    },
+    {
+      "id": "pergunta-dificil-metamorfose",
+      "difficulty": "dificil",
+      "position": 23,
+      "subjectId": "biologia",
+      "question": "Como se chama a mudança de forma do girino até virar sapo?",
+      "answer": "metamorfose"
+    },
+    {
+      "id": "pergunta-dificil-hemoglobina",
+      "difficulty": "dificil",
+      "position": 24,
+      "subjectId": "biologia",
+      "question": "Qual proteína das hemácias transporta o oxigênio?",
+      "answer": "hemoglobina"
+    },
+    {
+      "id": "pergunta-dificil-endotermica",
+      "difficulty": "dificil",
+      "position": 25,
+      "subjectId": "quimica",
+      "question": "Como se chama a reação que absorve calor?",
+      "answer": "endotérmica"
+    },
+    {
+      "id": "pergunta-dificil-heterogenea",
+      "difficulty": "dificil",
+      "position": 26,
+      "subjectId": "quimica",
+      "question": "Como se chama a mistura que tem mais de uma fase visível?",
+      "answer": "heterogênea"
+    },
+    {
+      "id": "pergunta-dificil-neonio",
+      "difficulty": "dificil",
+      "position": 27,
+      "subjectId": "quimica",
+      "question": "Qual gás nobre é usado em letreiros luminosos?",
+      "answer": "neônio"
+    },
+    {
+      "id": "pergunta-dificil-anion",
+      "difficulty": "dificil",
+      "position": 28,
+      "subjectId": "quimica",
+      "question": "Como se chama o íon de carga negativa?",
+      "answer": "ânion"
+    },
+    {
+      "id": "pergunta-dificil-destilacao",
+      "difficulty": "dificil",
+      "position": 29,
+      "subjectId": "quimica",
+      "question": "Como se chama a separação da água e do sal por fervura e condensação?",
+      "answer": "destilação"
+    },
+    {
+      "id": "pergunta-dificil-catalisador",
+      "difficulty": "dificil",
+      "position": 30,
+      "subjectId": "quimica",
+      "question": "Como se chama a substância que acelera uma reação sem ser consumida?",
+      "answer": "catalisador"
+    }
+  ],
+  "mathExercises": [
+    {
+      "id": "exercicio-facil-01",
+      "difficulty": "facil",
+      "position": 1,
+      "text": "1 + 8 = ?",
+      "answer": 9
+    },
+    {
+      "id": "exercicio-facil-02",
+      "difficulty": "facil",
+      "position": 2,
+      "text": "9 - 2 = ?",
+      "answer": 7
+    },
+    {
+      "id": "exercicio-facil-03",
+      "difficulty": "facil",
+      "position": 3,
+      "text": "5 × 3 = ?",
+      "answer": 15
+    },
+    {
+      "id": "exercicio-facil-04",
+      "difficulty": "facil",
+      "position": 4,
+      "text": "9 + 10 = ?",
+      "answer": 19
+    },
+    {
+      "id": "exercicio-facil-05",
+      "difficulty": "facil",
+      "position": 5,
+      "text": "15 - 13 = ?",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-facil-06",
+      "difficulty": "facil",
+      "position": 6,
+      "text": "4 × 3 = ?",
+      "answer": 12
+    },
+    {
+      "id": "exercicio-facil-07",
+      "difficulty": "facil",
+      "position": 7,
+      "text": "4 + 9 = ?",
+      "answer": 13
+    },
+    {
+      "id": "exercicio-facil-08",
+      "difficulty": "facil",
+      "position": 8,
+      "text": "19 - 17 = ?",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-facil-09",
+      "difficulty": "facil",
+      "position": 9,
+      "text": "5 × 2 = ?",
+      "answer": 10
+    },
+    {
+      "id": "exercicio-facil-10",
+      "difficulty": "facil",
+      "position": 10,
+      "text": "9 + 6 = ?",
+      "answer": 15
+    },
+    {
+      "id": "exercicio-facil-11",
+      "difficulty": "facil",
+      "position": 11,
+      "text": "5 - 1 = ?",
+      "answer": 4
+    },
+    {
+      "id": "exercicio-facil-12",
+      "difficulty": "facil",
+      "position": 12,
+      "text": "2 × 5 = ?",
+      "answer": 10
+    },
+    {
+      "id": "exercicio-facil-13",
+      "difficulty": "facil",
+      "position": 13,
+      "text": "9 + 9 = ?",
+      "answer": 18
+    },
+    {
+      "id": "exercicio-facil-14",
+      "difficulty": "facil",
+      "position": 14,
+      "text": "12 - 10 = ?",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-facil-15",
+      "difficulty": "facil",
+      "position": 15,
+      "text": "5 × 5 = ?",
+      "answer": 25
+    },
+    {
+      "id": "exercicio-facil-16",
+      "difficulty": "facil",
+      "position": 16,
+      "text": "4 + 4 = ?",
+      "answer": 8
+    },
+    {
+      "id": "exercicio-facil-17",
+      "difficulty": "facil",
+      "position": 17,
+      "text": "17 - 13 = ?",
+      "answer": 4
+    },
+    {
+      "id": "exercicio-facil-18",
+      "difficulty": "facil",
+      "position": 18,
+      "text": "3 × 5 = ?",
+      "answer": 15
+    },
+    {
+      "id": "exercicio-facil-19",
+      "difficulty": "facil",
+      "position": 19,
+      "text": "2 + 2 = ?",
+      "answer": 4
+    },
+    {
+      "id": "exercicio-facil-20",
+      "difficulty": "facil",
+      "position": 20,
+      "text": "6 - 2 = ?",
+      "answer": 4
+    },
+    {
+      "id": "exercicio-facil-21",
+      "difficulty": "facil",
+      "position": 21,
+      "text": "3 × 2 = ?",
+      "answer": 6
+    },
+    {
+      "id": "exercicio-facil-22",
+      "difficulty": "facil",
+      "position": 22,
+      "text": "8 + 3 = ?",
+      "answer": 11
+    },
+    {
+      "id": "exercicio-facil-23",
+      "difficulty": "facil",
+      "position": 23,
+      "text": "11 - 4 = ?",
+      "answer": 7
+    },
+    {
+      "id": "exercicio-facil-24",
+      "difficulty": "facil",
+      "position": 24,
+      "text": "5 × 4 = ?",
+      "answer": 20
+    },
+    {
+      "id": "exercicio-facil-25",
+      "difficulty": "facil",
+      "position": 25,
+      "text": "3 + 8 = ?",
+      "answer": 11
+    },
+    {
+      "id": "exercicio-facil-26",
+      "difficulty": "facil",
+      "position": 26,
+      "text": "9 - 8 = ?",
+      "answer": 1
+    },
+    {
+      "id": "exercicio-facil-27",
+      "difficulty": "facil",
+      "position": 27,
+      "text": "4 × 2 = ?",
+      "answer": 8
+    },
+    {
+      "id": "exercicio-facil-28",
+      "difficulty": "facil",
+      "position": 28,
+      "text": "2 + 9 = ?",
+      "answer": 11
+    },
+    {
+      "id": "exercicio-facil-29",
+      "difficulty": "facil",
+      "position": 29,
+      "text": "16 - 3 = ?",
+      "answer": 13
+    },
+    {
+      "id": "exercicio-facil-30",
+      "difficulty": "facil",
+      "position": 30,
+      "text": "3 × 4 = ?",
+      "answer": 12
+    },
+    {
+      "id": "exercicio-facil-31",
+      "difficulty": "facil",
+      "position": 31,
+      "text": "10 + 4 = ?",
+      "answer": 14
+    },
+    {
+      "id": "exercicio-facil-32",
+      "difficulty": "facil",
+      "position": 32,
+      "text": "10 - 4 = ?",
+      "answer": 6
+    },
+    {
+      "id": "exercicio-facil-33",
+      "difficulty": "facil",
+      "position": 33,
+      "text": "2 × 3 = ?",
+      "answer": 6
+    },
+    {
+      "id": "exercicio-facil-34",
+      "difficulty": "facil",
+      "position": 34,
+      "text": "3 + 9 = ?",
+      "answer": 12
+    },
+    {
+      "id": "exercicio-facil-35",
+      "difficulty": "facil",
+      "position": 35,
+      "text": "9 - 7 = ?",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-facil-36",
+      "difficulty": "facil",
+      "position": 36,
+      "text": "3 × 3 = ?",
+      "answer": 9
+    },
+    {
+      "id": "exercicio-facil-37",
+      "difficulty": "facil",
+      "position": 37,
+      "text": "9 + 5 = ?",
+      "answer": 14
+    },
+    {
+      "id": "exercicio-facil-38",
+      "difficulty": "facil",
+      "position": 38,
+      "text": "9 - 3 = ?",
+      "answer": 6
+    },
+    {
+      "id": "exercicio-facil-39",
+      "difficulty": "facil",
+      "position": 39,
+      "text": "4 × 5 = ?",
+      "answer": 20
+    },
+    {
+      "id": "exercicio-facil-40",
+      "difficulty": "facil",
+      "position": 40,
+      "text": "6 + 6 = ?",
+      "answer": 12
+    },
+    {
+      "id": "exercicio-medio-01",
+      "difficulty": "medio",
+      "position": 1,
+      "text": "18 + 5 × 4 - 4 = ?",
+      "answer": 34
+    },
+    {
+      "id": "exercicio-medio-02",
+      "difficulty": "medio",
+      "position": 2,
+      "text": "7 + 10 = ?",
+      "answer": 17
+    },
+    {
+      "id": "exercicio-medio-03",
+      "difficulty": "medio",
+      "position": 3,
+      "text": "10 + 6 + 14 ÷ 7 = ?",
+      "answer": 18
+    },
+    {
+      "id": "exercicio-medio-04",
+      "difficulty": "medio",
+      "position": 4,
+      "text": "4 + 11 = ?",
+      "answer": 15
+    },
+    {
+      "id": "exercicio-medio-05",
+      "difficulty": "medio",
+      "position": 5,
+      "text": "12 - 72 ÷ 8 = ?",
+      "answer": 3
+    },
+    {
+      "id": "exercicio-medio-06",
+      "difficulty": "medio",
+      "position": 6,
+      "text": "4 × 6 + 9 = ?",
+      "answer": 33
+    },
+    {
+      "id": "exercicio-medio-07",
+      "difficulty": "medio",
+      "position": 7,
+      "text": "4 - 3 + 18 = ?",
+      "answer": 19
+    },
+    {
+      "id": "exercicio-medio-08",
+      "difficulty": "medio",
+      "position": 8,
+      "text": "56 ÷ 8 = ?",
+      "answer": 7
+    },
+    {
+      "id": "exercicio-medio-09",
+      "difficulty": "medio",
+      "position": 9,
+      "text": "11 + 35 ÷ 5 = ?",
+      "answer": 18
+    },
+    {
+      "id": "exercicio-medio-10",
+      "difficulty": "medio",
+      "position": 10,
+      "text": "14 ÷ 7 + 10 ÷ 2 = ?",
+      "answer": 7
+    },
+    {
+      "id": "exercicio-medio-11",
+      "difficulty": "medio",
+      "position": 11,
+      "text": "40 ÷ 5 - 6 = ?",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-medio-12",
+      "difficulty": "medio",
+      "position": 12,
+      "text": "72 ÷ 9 + 5 = ?",
+      "answer": 13
+    },
+    {
+      "id": "exercicio-medio-13",
+      "difficulty": "medio",
+      "position": 13,
+      "text": "7 + 4 × 3 + 4 = ?",
+      "answer": 23
+    },
+    {
+      "id": "exercicio-medio-14",
+      "difficulty": "medio",
+      "position": 14,
+      "text": "2 × 4 = ?",
+      "answer": 8
+    },
+    {
+      "id": "exercicio-medio-15",
+      "difficulty": "medio",
+      "position": 15,
+      "text": "9 + 5 × 2 + 12 = ?",
+      "answer": 31
+    },
+    {
+      "id": "exercicio-medio-16",
+      "difficulty": "medio",
+      "position": 16,
+      "text": "1 + 11 - 1 = ?",
+      "answer": 11
+    },
+    {
+      "id": "exercicio-medio-17",
+      "difficulty": "medio",
+      "position": 17,
+      "text": "7 × 7 = ?",
+      "answer": 49
+    },
+    {
+      "id": "exercicio-medio-18",
+      "difficulty": "medio",
+      "position": 18,
+      "text": "6 × 4 + 15 = ?",
+      "answer": 39
+    },
+    {
+      "id": "exercicio-medio-19",
+      "difficulty": "medio",
+      "position": 19,
+      "text": "5 × 4 = ?",
+      "answer": 20
+    },
+    {
+      "id": "exercicio-medio-20",
+      "difficulty": "medio",
+      "position": 20,
+      "text": "8 ÷ 4 + 11 + 11 = ?",
+      "answer": 24
+    },
+    {
+      "id": "exercicio-medio-21",
+      "difficulty": "medio",
+      "position": 21,
+      "text": "5 + 17 + 7 × 9 = ?",
+      "answer": 85
+    },
+    {
+      "id": "exercicio-medio-22",
+      "difficulty": "medio",
+      "position": 22,
+      "text": "8 × 3 = ?",
+      "answer": 24
+    },
+    {
+      "id": "exercicio-medio-23",
+      "difficulty": "medio",
+      "position": 23,
+      "text": "2 × 4 + 14 = ?",
+      "answer": 22
+    },
+    {
+      "id": "exercicio-medio-24",
+      "difficulty": "medio",
+      "position": 24,
+      "text": "10 + 11 + 15 - 9 = ?",
+      "answer": 27
+    },
+    {
+      "id": "exercicio-medio-25",
+      "difficulty": "medio",
+      "position": 25,
+      "text": "8 ÷ 4 = ?",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-medio-26",
+      "difficulty": "medio",
+      "position": 26,
+      "text": "8 ÷ 2 + 8 = ?",
+      "answer": 12
+    },
+    {
+      "id": "exercicio-medio-27",
+      "difficulty": "medio",
+      "position": 27,
+      "text": "9 × 6 - 9 × 3 = ?",
+      "answer": 27
+    },
+    {
+      "id": "exercicio-medio-28",
+      "difficulty": "medio",
+      "position": 28,
+      "text": "8 - 3 = ?",
+      "answer": 5
+    },
+    {
+      "id": "exercicio-medio-29",
+      "difficulty": "medio",
+      "position": 29,
+      "text": "12 + 8 × 6 = ?",
+      "answer": 60
+    },
+    {
+      "id": "exercicio-medio-30",
+      "difficulty": "medio",
+      "position": 30,
+      "text": "21 ÷ 3 + 4 = ?",
+      "answer": 11
+    },
+    {
+      "id": "exercicio-medio-31",
+      "difficulty": "medio",
+      "position": 31,
+      "text": "10 - 2 + 14 = ?",
+      "answer": 22
+    },
+    {
+      "id": "exercicio-medio-32",
+      "difficulty": "medio",
+      "position": 32,
+      "text": "5 × 2 + 21 ÷ 7 = ?",
+      "answer": 13
+    },
+    {
+      "id": "exercicio-medio-33",
+      "difficulty": "medio",
+      "position": 33,
+      "text": "8 × 7 + 3 × 6 = ?",
+      "answer": 74
+    },
+    {
+      "id": "exercicio-medio-34",
+      "difficulty": "medio",
+      "position": 34,
+      "text": "6 + 42 ÷ 6 = ?",
+      "answer": 13
+    },
+    {
+      "id": "exercicio-medio-35",
+      "difficulty": "medio",
+      "position": 35,
+      "text": "5 × 9 + 18 = ?",
+      "answer": 63
+    },
+    {
+      "id": "exercicio-medio-36",
+      "difficulty": "medio",
+      "position": 36,
+      "text": "10 + 4 × 6 = ?",
+      "answer": 34
+    },
+    {
+      "id": "exercicio-medio-37",
+      "difficulty": "medio",
+      "position": 37,
+      "text": "4 + 3 × 9 + 8 = ?",
+      "answer": 39
+    },
+    {
+      "id": "exercicio-medio-38",
+      "difficulty": "medio",
+      "position": 38,
+      "text": "42 ÷ 7 + 16 + 2 = ?",
+      "answer": 24
+    },
+    {
+      "id": "exercicio-medio-39",
+      "difficulty": "medio",
+      "position": 39,
+      "text": "14 ÷ 7 + 30 ÷ 5 = ?",
+      "answer": 8
+    },
+    {
+      "id": "exercicio-medio-40",
+      "difficulty": "medio",
+      "position": 40,
+      "text": "2 + 64 ÷ 8 + 19 = ?",
+      "answer": 29
+    },
+    {
+      "id": "exercicio-dificil-01",
+      "difficulty": "dificil",
+      "position": 1,
+      "text": "8x + 1 = 49",
+      "answer": 6
+    },
+    {
+      "id": "exercicio-dificil-02",
+      "difficulty": "dificil",
+      "position": 2,
+      "text": "8² = ?",
+      "answer": 64
+    },
+    {
+      "id": "exercicio-dificil-03",
+      "difficulty": "dificil",
+      "position": 3,
+      "text": "√81 = ?",
+      "answer": 9
+    },
+    {
+      "id": "exercicio-dificil-04",
+      "difficulty": "dificil",
+      "position": 4,
+      "text": "3x - 17 = 16",
+      "answer": 11
+    },
+    {
+      "id": "exercicio-dificil-05",
+      "difficulty": "dificil",
+      "position": 5,
+      "text": "13² = ?",
+      "answer": 169
+    },
+    {
+      "id": "exercicio-dificil-06",
+      "difficulty": "dificil",
+      "position": 6,
+      "text": "√49 = ?",
+      "answer": 7
+    },
+    {
+      "id": "exercicio-dificil-07",
+      "difficulty": "dificil",
+      "position": 7,
+      "text": "8x - 11 = 45",
+      "answer": 7
+    },
+    {
+      "id": "exercicio-dificil-08",
+      "difficulty": "dificil",
+      "position": 8,
+      "text": "3² = ?",
+      "answer": 9
+    },
+    {
+      "id": "exercicio-dificil-09",
+      "difficulty": "dificil",
+      "position": 9,
+      "text": "√121 = ?",
+      "answer": 11
+    },
+    {
+      "id": "exercicio-dificil-10",
+      "difficulty": "dificil",
+      "position": 10,
+      "text": "5x - 8 = 17",
+      "answer": 5
+    },
+    {
+      "id": "exercicio-dificil-11",
+      "difficulty": "dificil",
+      "position": 11,
+      "text": "9² = ?",
+      "answer": 81
+    },
+    {
+      "id": "exercicio-dificil-12",
+      "difficulty": "dificil",
+      "position": 12,
+      "text": "√9 = ?",
+      "answer": 3
+    },
+    {
+      "id": "exercicio-dificil-13",
+      "difficulty": "dificil",
+      "position": 13,
+      "text": "5x - 6 = 24",
+      "answer": 6
+    },
+    {
+      "id": "exercicio-dificil-14",
+      "difficulty": "dificil",
+      "position": 14,
+      "text": "12² = ?",
+      "answer": 144
+    },
+    {
+      "id": "exercicio-dificil-15",
+      "difficulty": "dificil",
+      "position": 15,
+      "text": "√4 = ?",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-dificil-16",
+      "difficulty": "dificil",
+      "position": 16,
+      "text": "4x - 2 = 6",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-dificil-17",
+      "difficulty": "dificil",
+      "position": 17,
+      "text": "3³ = ?",
+      "answer": 27
+    },
+    {
+      "id": "exercicio-dificil-18",
+      "difficulty": "dificil",
+      "position": 18,
+      "text": "³√27 = ?",
+      "answer": 3
+    },
+    {
+      "id": "exercicio-dificil-19",
+      "difficulty": "dificil",
+      "position": 19,
+      "text": "6x + 1 = 61",
+      "answer": 10
+    },
+    {
+      "id": "exercicio-dificil-20",
+      "difficulty": "dificil",
+      "position": 20,
+      "text": "5² = ?",
+      "answer": 25
+    },
+    {
+      "id": "exercicio-dificil-21",
+      "difficulty": "dificil",
+      "position": 21,
+      "text": "³√8 = ?",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-dificil-22",
+      "difficulty": "dificil",
+      "position": 22,
+      "text": "7x + 11 = 39",
+      "answer": 4
+    },
+    {
+      "id": "exercicio-dificil-23",
+      "difficulty": "dificil",
+      "position": 23,
+      "text": "6² = ?",
+      "answer": 36
+    },
+    {
+      "id": "exercicio-dificil-24",
+      "difficulty": "dificil",
+      "position": 24,
+      "text": "³√125 = ?",
+      "answer": 5
+    },
+    {
+      "id": "exercicio-dificil-25",
+      "difficulty": "dificil",
+      "position": 25,
+      "text": "7x + 12 = 89",
+      "answer": 11
+    },
+    {
+      "id": "exercicio-dificil-26",
+      "difficulty": "dificil",
+      "position": 26,
+      "text": "5³ = ?",
+      "answer": 125
+    },
+    {
+      "id": "exercicio-dificil-27",
+      "difficulty": "dificil",
+      "position": 27,
+      "text": "√64 = ?",
+      "answer": 8
+    },
+    {
+      "id": "exercicio-dificil-28",
+      "difficulty": "dificil",
+      "position": 28,
+      "text": "5x + 7 = 32",
+      "answer": 5
+    },
+    {
+      "id": "exercicio-dificil-29",
+      "difficulty": "dificil",
+      "position": 29,
+      "text": "10² = ?",
+      "answer": 100
+    },
+    {
+      "id": "exercicio-dificil-30",
+      "difficulty": "dificil",
+      "position": 30,
+      "text": "√25 = ?",
+      "answer": 5
+    },
+    {
+      "id": "exercicio-dificil-31",
+      "difficulty": "dificil",
+      "position": 31,
+      "text": "4x - 18 = 18",
+      "answer": 9
+    },
+    {
+      "id": "exercicio-dificil-32",
+      "difficulty": "dificil",
+      "position": 32,
+      "text": "15² = ?",
+      "answer": 225
+    },
+    {
+      "id": "exercicio-dificil-33",
+      "difficulty": "dificil",
+      "position": 33,
+      "text": "√100 = ?",
+      "answer": 10
+    },
+    {
+      "id": "exercicio-dificil-34",
+      "difficulty": "dificil",
+      "position": 34,
+      "text": "3x - 1 = 17",
+      "answer": 6
+    },
+    {
+      "id": "exercicio-dificil-35",
+      "difficulty": "dificil",
+      "position": 35,
+      "text": "6³ = ?",
+      "answer": 216
+    },
+    {
+      "id": "exercicio-dificil-36",
+      "difficulty": "dificil",
+      "position": 36,
+      "text": "√196 = ?",
+      "answer": 14
+    },
+    {
+      "id": "exercicio-dificil-37",
+      "difficulty": "dificil",
+      "position": 37,
+      "text": "6x + 19 = 31",
+      "answer": 2
+    },
+    {
+      "id": "exercicio-dificil-38",
+      "difficulty": "dificil",
+      "position": 38,
+      "text": "11² = ?",
+      "answer": 121
+    },
+    {
+      "id": "exercicio-dificil-39",
+      "difficulty": "dificil",
+      "position": 39,
+      "text": "√169 = ?",
+      "answer": 13
+    },
+    {
+      "id": "exercicio-dificil-40",
+      "difficulty": "dificil",
+      "position": 40,
+      "text": "8x + 9 = 65",
+      "answer": 7
     }
   ]
 }
