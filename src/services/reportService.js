@@ -57,6 +57,10 @@ async function loadAnswers(userId, start, end) {
   });
 }
 
+/**
+ * Desempenho por matéria: acertadas, respondidas (o total da matéria) e a taxa, que é o tamanho da
+ * barra. O app mostra "acertadas/total" ao tocar na barra (RN-194).
+ */
 function subjectScores(answers) {
   const subjects = new Map();
   for (const answer of answers) {
@@ -67,7 +71,13 @@ function subjectScores(answers) {
     subjects.set(subject.id, score);
   }
   return [...subjects.values()]
-    .map(({ id, subject, correct, total }) => ({ id, subject, percent: toPercent(correct, total) }))
+    .map(({ id, subject, correct, total }) => ({
+      id,
+      subject,
+      correct,
+      total,
+      percent: toPercent(correct, total),
+    }))
     .sort((a, b) => a.subject.localeCompare(b.subject, 'pt-BR'));
 }
 

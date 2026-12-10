@@ -259,6 +259,44 @@ describe('provas, questões e realização', () => {
     }
   });
 
+  it('o desempenho por matéria traz acertadas e total, e a taxa (a barra) sai deles (RN-194)', async () => {
+    const student = await createUser('materias');
+    const physics = await createTopic('Física', 'Ótica');
+    const { body: exam } = await createExam(student.client, [
+      ...Array.from({ length: 3 }, (_, index) => questionData(topicId, { title: `M${index + 1}` })),
+      ...Array.from({ length: 4 }, (_, index) => questionData(physics.topic.id, { title: `F${index + 1}` })),
+    ]);
+    const { body: attempt } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    const byTitle = Object.fromEntries(attempt.questions.map((question) => [question.title, question]));
+    const answer = async (title, right) => {
+      const question = byTitle[title];
+      const saved = await Alternative.findAll({ where: { questionId: question.id } });
+      return { questionId: question.id, alternativeId: saved.find((item) => item.isCorrect === right).id };
+    };
+    // Matemática: 2 de 3 certas. Física: 1 certa, 2 erradas e 1 em branco (não conta no total).
+    const answers = [
+      await answer('M1', true),
+      await answer('M2', true),
+      await answer('M3', false),
+      await answer('F1', true),
+      await answer('F2', false),
+      await answer('F3', false),
+    ];
+    await student.client.post(`/attempts/${attempt.attemptId}/submit`).send({ answers }).expect(200);
+
+    const { body: report } = await student.client.get('/reports?period=semanal').expect(200);
+    expect(report.subjects).toEqual([
+      { id: physics.subject.id, subject: 'Física', correct: 1, total: 3, percent: 33 },
+      { id: subjectId, subject: 'Matemática', correct: 2, total: 3, percent: 67 },
+    ]);
+    const correct = report.subjects.reduce((sum, item) => sum + item.correct, 0);
+    const total = report.subjects.reduce((sum, item) => sum + item.total, 0);
+    expect({ correct, total }).toEqual({
+      correct: report.correctQuestions,
+      total: report.answeredQuestions,
+    });
+  });
+
   it('entregar sem acertos não dá moeda nem conta para a sequência', async () => {
     const student = await createUser('zerado');
     const { body: exam } = await createExam(student.client);
@@ -406,7 +444,9 @@ describe('provas, questões e realização', () => {
 
     const report = await student.client.get('/reports?period=mensal').expect(200);
     expect(report.body).toMatchObject({ correctQuestions: 1, accuracyPercent: 100 });
-    expect(report.body.subjects).toEqual([{ id: subject.id, subject: 'Biologia', percent: 100 }]);
+    expect(report.body.subjects).toEqual([
+      { id: subject.id, subject: 'Biologia', correct: 1, total: 1, percent: 100 },
+    ]);
     expect(report.body.hoursComparison).toHaveLength(2);
 
     // A posição nova não colide com a da questão excluída, que continua no banco
