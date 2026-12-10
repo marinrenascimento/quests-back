@@ -23,7 +23,8 @@ function findGap(queue, cardId, from) {
 }
 
 /**
- * Fila da revisão (RN-171), o mesmo algoritmo de utils/reviewQueue.ts do front. A ordem base é a da
+ * Fila inicial da revisão (RN-171), o mesmo algoritmo de utils/reviewQueue.ts do front (que também
+ * monta a do estudo por disciplina e muda a fila quando o usuário marca uma dificuldade). A ordem base é a da
  * lista, as repetições ficam espalhadas e o primeiro card da lista abre a revisão (RN-070). Sem lugar
  * para intercalar, a cópia vai para o fim: nenhuma é descartada. Ex.: A, B (Difícil), C -> A, B, C, B, B.
  */
