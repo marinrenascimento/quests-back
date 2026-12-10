@@ -40,7 +40,7 @@ module.exports = {
         if (exists) continue;
         const old = await findOne(
           queryInterface,
-          'SELECT id, position, deletedAt FROM questions WHERE id = ? AND examId = ?',
+          'SELECT id, position, "deletedAt" FROM questions WHERE id = ? AND "examId" = ?',
           [question.replaces, examId],
           transaction,
         );
@@ -48,19 +48,19 @@ module.exports = {
 
         const used = await findOne(
           queryInterface,
-          'SELECT 1 AS used FROM attempt_questions WHERE questionId = ? LIMIT 1',
+          'SELECT 1 AS used FROM attempt_questions WHERE "questionId" = ? LIMIT 1',
           [old.id],
           transaction,
         );
         if (used) {
           const { lowest } = await findOne(
             queryInterface,
-            'SELECT MIN(position) AS lowest FROM questions WHERE examId = ?',
+            'SELECT MIN(position) AS lowest FROM questions WHERE "examId" = ?',
             [examId],
             transaction,
           );
           await queryInterface.sequelize.query(
-            'UPDATE questions SET deletedAt = ?, updatedAt = ?, position = ? WHERE id = ?',
+            'UPDATE questions SET "deletedAt" = ?, "updatedAt" = ?, position = ? WHERE id = ?',
             { replacements: [now, now, Math.min(lowest, 0) - 1, old.id], transaction },
           );
         } else {
@@ -108,13 +108,13 @@ module.exports = {
       for (const { examId, position, question } of replacements()) {
         const used = await findOne(
           queryInterface,
-          'SELECT 1 AS used FROM attempt_questions WHERE questionId = ? LIMIT 1',
+          'SELECT 1 AS used FROM attempt_questions WHERE "questionId" = ? LIMIT 1',
           [question.id],
           transaction,
         );
         const old = await findOne(
           queryInterface,
-          'SELECT id, deletedAt FROM questions WHERE id = ? AND examId = ?',
+          'SELECT id, "deletedAt" FROM questions WHERE id = ? AND "examId" = ?',
           [question.replaces, examId],
           transaction,
         );
@@ -122,7 +122,7 @@ module.exports = {
         await queryInterface.bulkDelete('alternatives', { questionId: question.id }, { transaction });
         await queryInterface.bulkDelete('questions', { id: question.id }, { transaction });
         await queryInterface.sequelize.query(
-          'UPDATE questions SET deletedAt = NULL, position = ? WHERE id = ?',
+          'UPDATE questions SET "deletedAt" = NULL, position = ? WHERE id = ?',
           { replacements: [position, old.id], transaction },
         );
       }

@@ -12,6 +12,7 @@ Node.js (`^22.12` ou `^24`) + Express 5 + Sequelize 6 + SQLite, em CommonJS. Lei
 - Valide a entrada com Zod em `validators/` e leia de `req.validated`, não de `req.body`.
 - Nunca devolva `passwordHash`: use `sanitizeUser`. Na realização da prova, nunca devolva `isCorrect`.
 - Banco: mudança de estrutura só por **migration nova**. Não edite uma migration que outra pessoa já rodou, nem altere tabelas pelo DataGrip.
+- Produção (Render) usa PostgreSQL do Neon; desenvolvimento e testes, SQLite. SQL escrito à mão precisa rodar nos dois bancos: veja "SQL que roda nos dois bancos", no README.
 - Declare `onDelete` em toda relação opcional, nos models e nas migrations. Com `SET NULL`, excluir uma conta transformaria as provas dela em vestibulares (`Exam.ownerId` vazio).
 - Transações: use `runInTransaction` (`utils/transaction.js`), nunca `sequelize.transaction` direto, e passe `{ transaction }` em todas as consultas dentro dela. Não chame `runInTransaction` de dentro de outra transação.
 - Moedas: só pelo `coinService.awardCoins`, dentro de uma transação, para `User.coins` continuar igual à soma de `CoinTransaction`. Cada partida completa de um jogo dá 1 moeda (`POST /game-matches`), que não conta para a sequência de dias.
