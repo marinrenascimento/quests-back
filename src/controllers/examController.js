@@ -17,6 +17,15 @@ async function get(req, res) {
   res.json(await examService.getExam(req.params.examId, req.authUser.id));
 }
 
+async function update(req, res) {
+  res.json(await examService.updateExam(req.params.examId, req.authUser.id, req.validated.body));
+}
+
+async function remove(req, res) {
+  await examService.deleteExam(req.params.examId, req.authUser.id);
+  res.status(204).end();
+}
+
 async function listQuestions(req, res) {
   res.json(await examService.listQuestions(req.params.examId, req.authUser.id, req.validated.query));
 }
@@ -48,6 +57,8 @@ module.exports = {
   listEntrance,
   create,
   get,
+  update,
+  remove,
   listQuestions,
   addQuestion,
   getQuestion,

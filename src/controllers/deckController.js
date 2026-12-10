@@ -12,6 +12,15 @@ async function get(req, res) {
   res.json(await deckService.getDeck(req.params.deckId, req.authUser.id));
 }
 
+async function update(req, res) {
+  res.json(await deckService.updateDeck(req.params.deckId, req.authUser.id, req.validated.body));
+}
+
+async function remove(req, res) {
+  await deckService.deleteDeck(req.params.deckId, req.authUser.id);
+  res.status(204).end();
+}
+
 async function listCards(req, res) {
   res.json(await deckService.listCards(req.params.deckId, req.authUser.id, req.validated.query));
 }
@@ -46,6 +55,8 @@ module.exports = {
   list,
   create,
   get,
+  update,
+  remove,
   listCards,
   addCard,
   getCard,

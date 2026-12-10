@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/decks/{{deckId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Deck do Postman (editado)",
+      "description": "Nome e descrição trocados; os cards não mudam"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Responde 200', () => pm.response.to.have.status(200));
+      pm.test('Nome novo', () => pm.expect(pm.response.json().title).to.eql('Deck do Postman (editado)'));
+    language: text/javascript
+order: 2500

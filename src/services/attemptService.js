@@ -210,7 +210,8 @@ async function submitAttempt(attemptId, userId, { answers }) {
 
     const correctCount = rows.filter((row) => row.isCorrect).length;
     // Entregar uma prova salva (não um sorteio por disciplina) a leva ao topo dos recentes (RN-117)
-    if (attempt.examId) {
+    // A prova excluída durante a realização não volta aos recentes (RN-385)
+    if (attempt.examId && (await Exam.count({ where: { id: attempt.examId }, transaction }))) {
       await recordAccess(userId, { examId: attempt.examId }, transaction);
     }
     await attempt.update(

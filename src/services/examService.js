@@ -1,5 +1,5 @@
 const { Sequelize } = require('sequelize');
-const { Alternative, AttemptQuestion, Exam, Question, Subject, Topic } = require('../models');
+const { Alternative, AttemptQuestion, Exam, Question, RecentAccess, Subject, Topic } = require('../models');
 const { conflict, forbidden, invalidField, notFound } = require('../utils/httpError');
 const { runInTransaction } = require('../utils/transaction');
 const { paginate } = require('../utils/pagination');
@@ -11,6 +11,7 @@ const QUESTION_NOT_FOUND = 'Questão Não Encontrada';
 const LOCKED_EXAM = 'Provas de Vestibular Não Podem Ser Alteradas';
 const LAST_QUESTION = 'A Prova Precisa de Pelo Menos 1 Questão.';
 const REPEATED_QUESTION = 'Essa Questão Já Está na Prova.';
+const NOT_EXAM_OWNER = 'Só Quem Criou a Prova Pode Alterá-la.';
 
 const questionInclude = [
   { model: Topic, include: [Subject] },
@@ -77,6 +78,24 @@ async function findEditableExam(examId, userId, options = {}) {
   const exam = await findVisibleExam(examId, userId, options);
   if (!exam.ownerId) {
     throw forbidden(LOCKED_EXAM, 'EXAM_LOCKED');
+  }
+  return exam;
+}
+
+/**
+ * Editar e excluir a prova: a que não existe (ou já foi excluída) responde 404; a de vestibular e a de
+ * outro usuário, 403 (RN-384). As outras rotas de prova continuam respondendo 404 para a de outro usuário.
+ */
+async function findExamForChange(examId, userId, transaction) {
+  const exam = await Exam.findByPk(examId, { transaction });
+  if (!exam) {
+    throw notFound(EXAM_NOT_FOUND);
+  }
+  if (!exam.ownerId) {
+    throw forbidden(LOCKED_EXAM, 'EXAM_LOCKED');
+  }
+  if (exam.ownerId !== userId) {
+    throw forbidden(NOT_EXAM_OWNER, 'NOT_OWNER');
   }
   return exam;
 }
@@ -165,6 +184,50 @@ async function createExam(userId, { title, questions }) {
 
 async function getExam(examId, userId) {
   return serializeExam(await findVisibleExam(examId, userId));
+}
+
+/** Edita o nome da prova, com a validação do cadastro; as questões não mudam (RN-382) */
+async function updateExam(examId, userId, { title }) {
+  await runInTransaction(async (transaction) => {
+    const exam = await findExamForChange(examId, userId, transaction);
+    await exam.update({ title }, { transaction });
+  });
+  return serializeExam(await findVisibleExam(examId, userId));
+}
+
+/**
+ * Exclui a prova (RN-383, RN-385). As questões são só desta prova: nenhuma outra prova perde questões.
+ * A questão nunca realizada sai de vez, com as alternativas. A já realizada (nesta prova ou num
+ * Estudar por Disciplina) fica no banco com deletedAt, como na exclusão de uma questão (RN-246), e
+ * a prova também, para o histórico e os Relatórios não mudarem: apagar a linha da prova apagaria as
+ * questões em cascata. Nos dois casos a prova some das listas, dos acessos recentes e dos sorteios.
+ */
+async function deleteExam(examId, userId) {
+  await runInTransaction(async (transaction) => {
+    const exam = await findExamForChange(examId, userId, transaction);
+    const questions = await Question.findAll({ attributes: ['id'], where: { examId }, transaction });
+    const ids = questions.map((question) => question.id);
+    const usedIds = new Set(
+      (
+        await AttemptQuestion.findAll({
+          attributes: ['questionId'],
+          where: { questionId: ids },
+          transaction,
+        })
+      ).map((row) => row.questionId),
+    );
+    const unusedIds = ids.filter((id) => !usedIds.has(id));
+    if (unusedIds.length) {
+      await Question.destroy({ where: { id: unusedIds }, force: true, transaction });
+    }
+    if (usedIds.size === 0) {
+      await exam.destroy({ force: true, transaction });
+      return;
+    }
+    await Question.destroy({ where: { id: [...usedIds] }, transaction });
+    await RecentAccess.destroy({ where: { examId }, transaction });
+    await exam.destroy({ transaction });
+  });
 }
 
 /**
@@ -289,6 +352,8 @@ module.exports = {
   listEntranceExams,
   createExam,
   getExam,
+  updateExam,
+  deleteExam,
   findVisibleExam,
   listQuestions,
   getQuestion,

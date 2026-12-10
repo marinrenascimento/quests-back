@@ -48,6 +48,10 @@ module.exports = {
   cardBody: cardFields,
   cardPatchBody: cardFields.partial(),
   createDeckBody,
+  // Editar o deck: os mesmos campos e validações do cadastro, sem os cards (RN-380)
+  deckPatchBody: deckFields
+    .partial()
+    .refine((body) => Object.keys(body).length > 0, 'Informe o Nome ou a Descrição do Deck.'),
   difficultyBody,
   studySubjectBody,
 };

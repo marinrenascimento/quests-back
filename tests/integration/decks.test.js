@@ -1,5 +1,5 @@
 const { api, closeDb, createTopic, createUser, migrate } = require('../helpers/db');
-const { CardReview, Deck, RecentAccess, ReviewSession, Subject } = require('../../src/models');
+const { CardReview, Deck, Flashcard, RecentAccess, ReviewSession, Subject } = require('../../src/models');
 
 const card = (topicId, front = 'Frente') => ({ topicId, front, back: 'Verso' });
 
@@ -290,6 +290,73 @@ describe('disciplinas, decks e revisão', () => {
     const options = await student.client.get('/study/subjects').expect(200);
     const fisica = options.body.items.find((item) => item.id === subject.id);
     expect(fisica.topics.map((item) => item.name)).toEqual(['Ondas', 'Óptica']);
+  });
+
+  it('o dono edita o nome e a descrição do deck, com as validações do cadastro (RN-380)', async () => {
+    const { body: deck } = await createDeck(['A', 'B']);
+    const { body } = await owner.client
+      .patch(`/decks/${deck.id}`)
+      .send({ title: '  Deck Novo  ', description: 'Outra descrição' })
+      .expect(200);
+    expect(body).toEqual({ id: deck.id, title: 'Deck Novo', description: 'Outra descrição', cardsCount: 2 });
+
+    const list = await owner.client.get('/decks').expect(200);
+    expect(list.body.items.find((item) => item.id === deck.id).title).toBe('Deck Novo');
+
+    // Só a descrição: o nome continua
+    const onlyDescription = await owner.client.patch(`/decks/${deck.id}`).send({ description: '' }).expect(200);
+    expect(onlyDescription.body).toMatchObject({ title: 'Deck Novo', description: '' });
+
+    const empty = await owner.client.patch(`/decks/${deck.id}`).send({ title: '   ' }).expect(400);
+    expect(empty.body.error.fields.title).toBe('Informe o Nome do Deck.');
+    const long = await owner.client.patch(`/decks/${deck.id}`).send({ description: 'x'.repeat(121) }).expect(400);
+    expect(long.body.error.fields.description).toBe('A Descrição do Deck Pode Ter Até 120 Caracteres.');
+    await owner.client.patch(`/decks/${deck.id}`).send({}).expect(400);
+    // Os cards não mudam por esta rota
+    await owner.client.patch(`/decks/${deck.id}`).send({ cards: [] }).expect(400);
+    expect(await Flashcard.count({ where: { deckId: deck.id } })).toBe(2);
+  });
+
+  it('excluir o deck apaga os cards, as revisões deles e o acesso recente, e mantém a sessão (RN-381)', async () => {
+    const { body: deck } = await createDeck(['A', 'B', 'C']);
+    const { body: keep } = await createDeck(['X']);
+    const cards = await owner.client.get(`/decks/${deck.id}/cards`).expect(200);
+    const session = await owner.client.post('/review-sessions').send({ deckId: deck.id }).expect(201);
+    await owner.client
+      .put(`/decks/${deck.id}/cards/${cards.body.items[0].id}/difficulty`)
+      .send({ difficulty: 'DIFICIL', sessionId: session.body.id })
+      .expect(200);
+    expect(await RecentAccess.count({ where: { deckId: deck.id } })).toBe(1);
+
+    await owner.client.delete(`/decks/${deck.id}`).expect(204);
+
+    await owner.client.get(`/decks/${deck.id}`).expect(404);
+    expect(await Deck.count({ where: { id: deck.id } })).toBe(0);
+    expect(await Flashcard.count({ where: { deckId: deck.id } })).toBe(0);
+    expect(await CardReview.count({ where: { sessionId: session.body.id } })).toBe(0);
+    expect(await RecentAccess.count({ where: { deckId: deck.id } })).toBe(0);
+    expect((await ReviewSession.findByPk(session.body.id)).deckId).toBeNull();
+    const list = await owner.client.get('/decks').expect(200);
+    expect(list.body.items.map((item) => item.id)).not.toContain(deck.id);
+    // O outro deck não perde nada
+    expect(await Flashcard.count({ where: { deckId: keep.id } })).toBe(1);
+
+    await owner.client.delete(`/decks/${deck.id}`).expect(404);
+  });
+
+  it('outro usuário não edita nem exclui o deck (403); o inexistente responde 404 (RN-384)', async () => {
+    const { body: deck } = await createDeck(['A']);
+    const patch = await other.client.patch(`/decks/${deck.id}`).send({ title: 'Invasor' }).expect(403);
+    expect(patch.body.error.code).toBe('NOT_OWNER');
+    const del = await other.client.delete(`/decks/${deck.id}`).expect(403);
+    expect(del.body.error.code).toBe('NOT_OWNER');
+    const saved = await Deck.findByPk(deck.id);
+    expect(saved.title).toBe('Deck');
+    expect(await Flashcard.count({ where: { deckId: deck.id } })).toBe(1);
+
+    await owner.client.patch('/decks/nao-existe').send({ title: 'X' }).expect(404);
+    await owner.client.delete('/decks/nao-existe').expect(404);
+    await api().delete(`/decks/${deck.id}`).expect(401);
   });
 
   it('a rota inexistente responde 404 no formato padrão', async () => {

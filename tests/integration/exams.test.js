@@ -1,5 +1,5 @@
 const { closeDb, createTopic, createUser, migrate, questionData } = require('../helpers/db');
-const { Alternative, AttemptAnswer, Exam, ExamAttempt, Question } = require('../../src/models');
+const { Alternative, AttemptAnswer, AttemptQuestion, Exam, ExamAttempt, Question, RecentAccess } = require('../../src/models');
 
 const correctAnswer = (attemptQuestion, saved) => {
   const correct = saved.find((alternative) => alternative.isCorrect);
@@ -590,5 +590,131 @@ describe('provas, questões e realização', () => {
     expect(new Set([...first, ...second]).size).toBe(4);
     const third = await draw(2);
     expect(third.sort()).toEqual([...first].sort());
+  });
+
+  it('o dono edita o nome da prova, com a validação do cadastro (RN-382)', async () => {
+    const { body: exam } = await createExam(owner.client, [questionData(topicId), questionData(topicId)]);
+    const { body } = await owner.client.patch(`/exams/${exam.id}`).send({ title: '  Prova Nova ' }).expect(200);
+    expect(body).toMatchObject({ id: exam.id, title: 'Prova Nova', origin: 'usuario', questionsCount: 2 });
+    const mine = await owner.client.get('/exams').expect(200);
+    expect(mine.body.items.find((item) => item.id === exam.id).title).toBe('Prova Nova');
+
+    const empty = await owner.client.patch(`/exams/${exam.id}`).send({ title: ' ' }).expect(400);
+    expect(empty.body.error.fields.title).toBe('Informe o Nome da Prova.');
+    await owner.client.patch(`/exams/${exam.id}`).send({}).expect(400);
+    // As questões não mudam por esta rota
+    await owner.client.patch(`/exams/${exam.id}`).send({ title: 'Outra', questions: [] }).expect(200);
+    expect(await Question.count({ where: { examId: exam.id } })).toBe(2);
+  });
+
+  it('excluir a prova nunca realizada apaga a prova, as questões e as alternativas (RN-383)', async () => {
+    const { body: exam } = await createExam(owner.client, [questionData(topicId), questionData(topicId)]);
+    const { body: keep } = await createExam(owner.client, [questionData(topicId)]);
+    const ids = (await Question.findAll({ where: { examId: exam.id } })).map((question) => question.id);
+    const entranceBefore = await Question.count({ where: { examId: entrance.id } });
+
+    await owner.client.delete(`/exams/${exam.id}`).expect(204);
+
+    expect(await Exam.findByPk(exam.id, { paranoid: false })).toBeNull();
+    expect(await Question.count({ where: { id: ids }, paranoid: false })).toBe(0);
+    expect(await Alternative.count({ where: { questionId: ids } })).toBe(0);
+    await owner.client.get(`/exams/${exam.id}`).expect(404);
+    const mine = await owner.client.get('/exams').expect(200);
+    expect(mine.body.items.map((item) => item.id)).not.toContain(exam.id);
+    // A outra prova e o banco de vestibulares continuam iguais
+    expect((await owner.client.get(`/exams/${keep.id}`).expect(200)).body.questionsCount).toBe(1);
+    expect(await Question.count({ where: { examId: entrance.id } })).toBe(entranceBefore);
+    await owner.client.delete(`/exams/${exam.id}`).expect(404);
+  });
+
+  it('excluir a prova já realizada mantém o histórico e o Relatório (RN-383, RN-385)', async () => {
+    const { topic, subject } = await createTopic('Química', 'Ligações');
+    const student = await createUser('excluiprova');
+    const { body: exam } = await createExam(student.client, [
+      questionData(topic.id, { title: 'Usada' }),
+      questionData(topic.id, { title: 'Usada 2' }),
+    ]);
+    const { body: kept } = await createExam(student.client, [questionData(topic.id, { title: 'Outra' })]);
+    const { body: attempt } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    const [first, second] = attempt.questions;
+    const firstSaved = await Alternative.findAll({ where: { questionId: first.id } });
+    const secondSaved = await Alternative.findAll({ where: { questionId: second.id } });
+    const wrong = secondSaved.find((item) => !item.isCorrect);
+    await student.client
+      .post(`/attempts/${attempt.attemptId}/submit`)
+      .send({ answers: [correctAnswer(first, firstSaved), { questionId: second.id, alternativeId: wrong.id }] })
+      .expect(200);
+    // Uma questão nova, nunca realizada, entra depois da entrega
+    const { body: fresh } = await student.client
+      .post(`/exams/${exam.id}/questions`)
+      .send(questionData(topic.id, { title: 'Nunca usada' }))
+      .expect(201);
+
+    const reportBefore = await student.client.get('/reports?period=mensal').expect(200);
+    const recentBefore = await student.client.get('/me/recent').expect(200);
+    expect(recentBefore.body.items.map((item) => item.id)).toContain(exam.id);
+
+    await student.client.delete(`/exams/${exam.id}`).expect(204);
+
+    // Some das listas, dos recentes, da leitura e dos sorteios
+    await student.client.get(`/exams/${exam.id}`).expect(404);
+    await student.client.get(`/exams/${exam.id}/questions`).expect(404);
+    await student.client.post(`/exams/${exam.id}/attempts`).expect(404);
+    const mine = await student.client.get('/exams').expect(200);
+    expect(mine.body.items.map((item) => item.id)).toEqual([kept.id]);
+    const recent = await student.client.get('/me/recent').expect(200);
+    expect(recent.body.items.map((item) => item.id)).not.toContain(exam.id);
+    expect(await RecentAccess.count({ where: { examId: exam.id } })).toBe(0);
+    const { body: draw } = await student.client
+      .post('/study/exam-subject')
+      .send({ subjectId: subject.id, quantity: 30 })
+      .expect(201);
+    const drawn = draw.questions.map((item) => item.title);
+    expect(drawn).toContain('Outra');
+    expect(drawn.filter((title) => title.startsWith('Usada') || title === 'Nunca usada')).toEqual([]);
+
+    // O histórico continua no banco: a realização, as questões dela e as respostas
+    const savedAttempt = await ExamAttempt.findByPk(attempt.attemptId);
+    expect(savedAttempt).toMatchObject({ status: 'SUBMITTED', correctCount: 1, examId: exam.id });
+    expect(await AttemptQuestion.count({ where: { attemptId: attempt.attemptId } })).toBe(2);
+    expect(await AttemptAnswer.count({ where: { attemptId: attempt.attemptId } })).toBe(2);
+    expect(await Question.count({ where: { id: [first.id, second.id] }, paranoid: false })).toBe(2);
+    // A questão nunca realizada sai de vez
+    expect(await Question.findByPk(fresh.id, { paranoid: false })).toBeNull();
+
+    // O Relatório não muda: acertos, erros e desempenho por matéria
+    const reportAfter = await student.client.get('/reports?period=mensal').expect(200);
+    expect(reportAfter.body).toEqual(reportBefore.body);
+    expect(reportAfter.body).toMatchObject({ correctQuestions: 1, answeredQuestions: 2 });
+    expect(reportAfter.body.subjects).toEqual([
+      { id: subject.id, subject: 'Química', correct: 1, total: 2, percent: 50 },
+    ]);
+  });
+
+  it('a prova excluída durante a realização não volta aos recentes ao entregar', async () => {
+    const student = await createUser('emandamento');
+    const { body: exam } = await createExam(student.client, [questionData(topicId)]);
+    const { body: attempt } = await student.client.post(`/exams/${exam.id}/attempts`).expect(201);
+    await student.client.delete(`/exams/${exam.id}`).expect(204);
+    await student.client.post(`/attempts/${attempt.attemptId}/submit`).send({ answers: [] }).expect(200);
+    expect(await RecentAccess.count({ where: { examId: exam.id } })).toBe(0);
+  });
+
+  it('outro usuário não edita nem exclui a prova (403), nem a de vestibular; a inexistente responde 404 (RN-384)', async () => {
+    const { body: exam } = await createExam(owner.client, [questionData(topicId)], 'Minha');
+    const patch = await other.client.patch(`/exams/${exam.id}`).send({ title: 'Invasor' }).expect(403);
+    expect(patch.body.error.code).toBe('NOT_OWNER');
+    const del = await other.client.delete(`/exams/${exam.id}`).expect(403);
+    expect(del.body.error.code).toBe('NOT_OWNER');
+    expect((await Exam.findByPk(exam.id)).title).toBe('Minha');
+    expect(await Question.count({ where: { examId: exam.id } })).toBe(1);
+
+    const lockedPatch = await owner.client.patch(`/exams/${entrance.id}`).send({ title: 'X' }).expect(403);
+    expect(lockedPatch.body.error.code).toBe('EXAM_LOCKED');
+    await owner.client.delete(`/exams/${entrance.id}`).expect(403);
+    expect(await Exam.findByPk(entrance.id)).not.toBeNull();
+
+    await owner.client.patch('/exams/nao-existe').send({ title: 'X' }).expect(404);
+    await owner.client.delete('/exams/nao-existe').expect(404);
   });
 });

@@ -8,7 +8,7 @@ Node.js (`^22.12` ou `^24`) + Express 5 + Sequelize 6 + SQLite, em CommonJS. Lei
 - Use CommonJS (`require` / `module.exports`), não ES modules.
 - Express 5: confira a API da versão 5 (não a da v4). Erros de funções assíncronas chegam sozinhos ao `errorHandler`: basta lançar um `HttpError` (`utils/httpError.js`).
 - Toda rota, exceto `/auth` e `/health`, passa por `requireAuth` e `requirePermission` (`requireRole` nas exclusivas de admin). Permissão nova vai no mapa de `config/permissions.js`.
-- Recurso de outro usuário responde `404`, para não revelar que existe. Prova de vestibular responde `403` ao ser alterada.
+- Recurso de outro usuário responde `404`, para não revelar que existe. Prova de vestibular responde `403` ao ser alterada. Exceção (pedido do grupo, RN-384): `PATCH` e `DELETE` de `/decks/:deckId` e `/exams/:examId` respondem `403 NOT_OWNER` para o deck ou a prova de outro usuário.
 - Valide a entrada com Zod em `validators/` e leia de `req.validated`, não de `req.body`.
 - Nunca devolva `passwordHash`: use `sanitizeUser`. Na realização da prova, nunca devolva `isCorrect`.
 - Banco: mudança de estrutura só por **migration nova**. Não edite uma migration que outra pessoa já rodou, nem altere tabelas pelo DataGrip.

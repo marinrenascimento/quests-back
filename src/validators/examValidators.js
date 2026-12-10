@@ -21,8 +21,13 @@ const questionFields = z.object({
   alternatives: alternativesField,
 });
 
+const examTitleField = requiredText('Informe o Nome da Prova.');
+
+// Editar a prova: o nome é o único campo da prova no cadastro; as questões têm rotas próprias (RN-382)
+const examPatchBody = z.object({ title: examTitleField });
+
 const createExamBody = z.object({
-  title: requiredText('Informe o Nome da Prova.'),
+  title: examTitleField,
   // A prova do usuário não fica sem questões (RN-259)
   questions: z
     .array(questionFields, { error: 'Adicione Pelo Menos 1 Questão.' })
@@ -65,6 +70,7 @@ module.exports = {
   questionBody: questionFields,
   questionPatchBody: questionFields.partial(),
   createExamBody,
+  examPatchBody,
   studyExamBody,
   submitAttemptBody,
 };

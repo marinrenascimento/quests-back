@@ -11,7 +11,12 @@ module.exports = (sequelize, DataTypes) => {
       institution: DataTypes.STRING,
       year: DataTypes.INTEGER,
     },
-    { tableName: 'exams' },
+    {
+      tableName: 'exams',
+      // Excluída depois de realizada, a prova fica no banco (deletedAt) para o histórico e os
+      // Relatórios não mudarem, mas some das listas, das buscas e dos sorteios (RN-383, RN-385)
+      paranoid: true,
+    },
   );
 
   Exam.associate = (models) => {

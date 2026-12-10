@@ -1,6 +1,6 @@
 const { Sequelize } = require('sequelize');
 const { CardReview, Deck, Flashcard, ReviewSession, Subject, Topic } = require('../models');
-const { invalidField, notFound } = require('../utils/httpError');
+const { forbidden, invalidField, notFound } = require('../utils/httpError');
 const { runInTransaction } = require('../utils/transaction');
 const { paginate } = require('../utils/pagination');
 const { shuffle } = require('../utils/shuffle');
@@ -11,6 +11,7 @@ const { findSubject } = require('./subjectService');
 const DECK_NOT_FOUND = 'Deck Não Encontrado';
 const CARD_NOT_FOUND = 'Card Não Encontrado';
 const NO_TOPIC = 'Conteúdo Não Encontrado.';
+const NOT_DECK_OWNER = 'Só Quem Criou o Deck Pode Alterá-lo.';
 
 const cardInclude = [{ model: Topic, include: [Subject] }];
 const cardsCount = [
@@ -44,6 +45,21 @@ async function findOwnedDeck(deckId, userId, options = {}) {
   });
   if (!deck) {
     throw notFound(DECK_NOT_FOUND);
+  }
+  return deck;
+}
+
+/**
+ * Editar e excluir o deck: o que não existe responde 404 e o deck de outro usuário, 403 (RN-384).
+ * As outras rotas de deck continuam respondendo 404 para o deck de outro usuário.
+ */
+async function findDeckForChange(deckId, userId, transaction) {
+  const deck = await Deck.findByPk(deckId, { transaction });
+  if (!deck) {
+    throw notFound(DECK_NOT_FOUND);
+  }
+  if (deck.userId !== userId) {
+    throw forbidden(NOT_DECK_OWNER, 'NOT_OWNER');
   }
   return deck;
 }
@@ -97,6 +113,27 @@ async function createDeck(userId, { title, description, cards }) {
 
 async function getDeck(deckId, userId) {
   return serializeDeck(await findOwnedDeck(deckId, userId));
+}
+
+/** Edita o nome e a descrição do deck, com as validações do cadastro; os cards não mudam (RN-380) */
+async function updateDeck(deckId, userId, values) {
+  await runInTransaction(async (transaction) => {
+    const deck = await findDeckForChange(deckId, userId, transaction);
+    await deck.update(values, { transaction });
+  });
+  return serializeDeck(await findOwnedDeck(deckId, userId));
+}
+
+/**
+ * Exclui o deck com todos os cards (RN-381, RN-385). O banco apaga em cascata os cards, as revisões
+ * de cada card e o acesso recente; as sessões de revisão ficam, sem o deck, para as horas de estudo
+ * dos Relatórios não mudarem.
+ */
+async function deleteDeck(deckId, userId) {
+  await runInTransaction(async (transaction) => {
+    const deck = await findDeckForChange(deckId, userId, transaction);
+    await deck.destroy({ transaction });
+  });
 }
 
 async function listCards(deckId, userId, { cursor, limit }) {
@@ -215,6 +252,8 @@ module.exports = {
   listDecks,
   createDeck,
   getDeck,
+  updateDeck,
+  deleteDeck,
   listCards,
   addCard,
   getCard,
