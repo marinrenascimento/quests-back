@@ -55,9 +55,13 @@ module.exports = {
       ...timestamps,
     });
     await queryInterface.addIndex('alternatives', ['questionId', 'position'], { unique: true });
-    // Índice parcial: no máximo uma alternativa correta por questão, garantido pelo banco (RN-238)
+    // Índice parcial: no máximo uma alternativa correta por questão, garantido pelo banco (RN-238).
+    // Exceção à regra de não editar migration já rodada (deploy no Neon, dez/2026): o SQL do SQLite é
+    // o mesmo de antes; o PostgreSQL precisa dos nomes entre aspas e não compara booleano com 1.
     await queryInterface.sequelize.query(
-      'CREATE UNIQUE INDEX alternatives_one_correct ON alternatives (questionId) WHERE isCorrect = 1',
+      queryInterface.sequelize.getDialect() === 'postgres'
+        ? 'CREATE UNIQUE INDEX alternatives_one_correct ON alternatives ("questionId") WHERE "isCorrect"'
+        : 'CREATE UNIQUE INDEX alternatives_one_correct ON alternatives (questionId) WHERE isCorrect = 1',
     );
   },
 

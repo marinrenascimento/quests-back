@@ -21,9 +21,10 @@ const questionOrder = [
   ['position', 'ASC'],
   [Alternative, 'position', 'ASC'],
 ];
+// Aspas duplas e CAST valem no SQLite e no PostgreSQL (ver cardsCount, em deckService)
 const questionsCount = [
   Sequelize.literal(
-    '(SELECT COUNT(*) FROM questions AS q WHERE q.examId = `Exam`.`id` AND q.deletedAt IS NULL)',
+    '(SELECT CAST(COUNT(*) AS INTEGER) FROM questions AS q WHERE q."examId" = "Exam"."id" AND q."deletedAt" IS NULL)',
   ),
   'questionsCount',
 ];

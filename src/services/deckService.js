@@ -14,8 +14,10 @@ const NO_TOPIC = 'Conteúdo Não Encontrado.';
 const NOT_DECK_OWNER = 'Só Quem Criou o Deck Pode Alterá-lo.';
 
 const cardInclude = [{ model: Topic, include: [Subject] }];
+// Aspas duplas e CAST valem no SQLite e no PostgreSQL: o PostgreSQL não aceita crase e devolveria o
+// COUNT como texto ("5").
 const cardsCount = [
-  Sequelize.literal('(SELECT COUNT(*) FROM flashcards AS f WHERE f.deckId = `Deck`.`id`)'),
+  Sequelize.literal('(SELECT CAST(COUNT(*) AS INTEGER) FROM flashcards AS f WHERE f."deckId" = "Deck"."id")'),
   'cardsCount',
 ];
 

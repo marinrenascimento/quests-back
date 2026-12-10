@@ -3,7 +3,19 @@ const path = require('path');
 const { Sequelize, DataTypes } = require('sequelize');
 const config = require('../config/database')[process.env.NODE_ENV || 'development'];
 
-const sequelize = new Sequelize(config);
+/** Em produção, a conexão vem da variável apontada por `use_env_variable` (DATABASE_URL) */
+function connect() {
+  if (!config.use_env_variable) {
+    return new Sequelize(config);
+  }
+  const url = process.env[config.use_env_variable];
+  if (!url) {
+    throw new Error(`${config.use_env_variable} não definida. Em produção, a API precisa da URL do PostgreSQL.`);
+  }
+  return new Sequelize(url, config);
+}
+
+const sequelize = connect();
 const models = {};
 
 for (const file of fs.readdirSync(__dirname)) {

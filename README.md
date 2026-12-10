@@ -20,6 +20,7 @@ O back é responsável pelas regras de negócio, pela persistência dos dados e 
 | Node.js `^22.12` ou `^24` | Ambiente de execução (exigência do Vitest) |
 | Express 5, cors | Servidor HTTP e rotas |
 | Sequelize 6, sequelize-cli, SQLite (`sqlite3`) | Models, migrations, seeders e banco em arquivo |
+| PostgreSQL (`pg`, `pg-hstore`) | Banco de produção, no Neon (ver [Deploy](#deploy-render--neon)) |
 | jsonwebtoken, bcryptjs, dotenv | Login com JWT, hash da senha e variáveis de ambiente |
 | Zod | Validação do corpo, da query e dos parâmetros |
 | Vitest, supertest | Testes unitários e de integração |
@@ -39,7 +40,8 @@ npm run dev                 # API em http://localhost:3000, com recarregamento a
 
 | Script | Para quê |
 |--------|----------|
-| `npm run dev` / `npm start` | Sobe a API, com ou sem recarregamento |
+| `npm run dev` | Sobe a API com recarregamento automático (desenvolvimento) |
+| `npm start` | Roda as migrations que faltam e sobe a API. É o Start Command do Render |
 | `npm test` | Roda todos os testes (cada arquivo usa um banco temporário próprio) |
 | `npm run db:migrate` | Aplica as migrations |
 | `npm run db:seed` | Coloca os dados iniciais |
@@ -64,11 +66,13 @@ npm run dev                 # API em http://localhost:3000, com recarregamento a
 
 | Variável | Para quê |
 |----------|----------|
+| `NODE_ENV` | `development` (padrão) ou `test` usam SQLite; `production` usa PostgreSQL |
 | `PORT` | Porta da API (`3000`) |
 | `JWT_SECRET` | Chave que assina os tokens. **Obrigatória:** sem ela, a API não sobe. |
 | `JWT_EXPIRES_IN` | Duração do token normal (`1h`) |
 | `JWT_REMEMBER_EXPIRES_IN` | Duração do token com "Lembrar de Mim" (`30d`, RN-005) |
-| `DB_STORAGE` | Arquivo do banco (`./database.sqlite`) |
+| `DB_STORAGE` | Arquivo do banco SQLite (`./database.sqlite`) |
+| `DATABASE_URL` | Só em produção: a connection string do PostgreSQL (Neon). Nunca vai para arquivo do projeto |
 
 O `.env` e o `.sqlite` ficam fora do Git. Cada pessoa do grupo tem o próprio banco, recriado pelas migrations e pelos seeders.
 
@@ -77,6 +81,84 @@ O `.env` e o `.sqlite` ficam fora do Git. Cada pessoa do grupo tem o próprio ba
 - No celular, `localhost` aponta para o próprio celular. Use o **IP do PC** (`ipconfig` → "Endereço IPv4"), por exemplo `http://192.168.0.10:3000`. No emulador Android, use `http://10.0.2.2:3000`.
 - O celular e o PC precisam estar **na mesma rede Wi-Fi**.
 - Na primeira execução, o Windows pode pedir permissão do Firewall para o Node: **permita em redes privadas**.
+
+## Deploy (Render + Neon)
+
+Em produção, a API roda no **Render** (plano gratuito) e o banco é um **PostgreSQL do Neon**. Desenvolvimento e testes continuam no SQLite: só com `NODE_ENV=production` a API usa o PostgreSQL, pela variável `DATABASE_URL`, com SSL obrigatório (`src/config/database.js`).
+
+### 1. Banco no Neon
+
+1. Crie um projeto no Neon.
+2. Em **Connect**, copie a connection string (`postgresql://...?sslmode=require`). Ela contém a senha do banco: guarde só no Render e no seu gerenciador de senhas. Nunca a coloque em arquivo do projeto, no README ou no grupo.
+
+### 2. Serviço no Render
+
+**New → Web Service**, ligado ao repositório `quests-back`:
+
+| Campo | Valor |
+|-------|-------|
+| Runtime | Node |
+| Branch | `main` |
+| Build Command | `npm ci` |
+| Start Command | `npm start` |
+| Instance Type | Free |
+| Health Check Path (em Advanced) | `/health` |
+
+**Environment Variables:**
+
+| Variável | Valor |
+|----------|-------|
+| `NODE_ENV` | `production` |
+| `DATABASE_URL` | A connection string do Neon |
+| `JWT_SECRET` | Um valor longo e aleatório, **diferente** do `.env` de desenvolvimento (gere com o comando do `.env.example`) |
+| `JWT_EXPIRES_IN`, `JWT_REMEMBER_EXPIRES_IN` | Opcionais (padrão `1h` e `30d`) |
+
+`PORT` não precisa ser cadastrada: o Render define a porta, e a API escuta nela (`0.0.0.0:PORT`, com `3000` como padrão).
+
+### 3. O que acontece em cada deploy
+
+- `npm ci` instala o que está no `package-lock.json`. Com `NODE_ENV=production`, o npm pula as `devDependencies`. Por isso, tudo o que o servidor usa para subir, inclusive o `sequelize-cli`, o `pg` e o `pg-hstore`, fica em `dependencies`.
+- `npm start` roda `sequelize-cli db:migrate`, que aplica só as migrations que ainda não rodaram no Neon, e depois sobe a API. Se uma migration falhar, o deploy falha, e o erro aparece nos logs do Render.
+- O `/health` responde `{ "status": "ok" }` sem acessar o banco. O Render usa essa rota para saber se a API subiu.
+
+### 4. Dados iniciais (seed): uma vez só
+
+Os avatares, os fundos, as disciplinas, os vestibulares e o conteúdo dos jogos só existem no seed. Depois do **primeiro** deploy, quando as tabelas já existem, rode o seed uma vez do seu PC, apontando para o Neon:
+
+```powershell
+cd caminho\para\quests\back
+$env:NODE_ENV = "production"
+$env:DATABASE_URL = Read-Host "Cole a DATABASE_URL do Neon"   # o que é digitado no Read-Host não vai para o histórico
+npm run db:seed
+Remove-Item Env:DATABASE_URL, Env:NODE_ENV
+```
+
+Não rode de novo: o seed não guarda o que já rodou, e uma segunda vez falha logo no primeiro seeder, com ids repetidos.
+
+**Contas em produção:**
+
+- As 4 contas de teste (`eloria`, `durg`, `edmund` e `maria`) continuam com a senha `12345678`.
+- A conta **`admin`** tem outra senha em produção, que não fica no README nem no Git: ela é passada ao professor separadamente. Logo depois do seed, entre no app com `admin` e a senha do seed e troque a senha pela troca de senha do app (`PUT /me/password`). A senha nova segue a RN-009: pelo menos 8 caracteres, com letras e números.
+
+### 5. App apontando para a API
+
+No `.env` do front, defina `EXPO_PUBLIC_API_URL=https://<nome-do-servico>.onrender.com` e reinicie o Expo.
+
+### Plano gratuito
+
+- O serviço gratuito do Render dorme depois de um tempo sem requisições. A primeira requisição depois disso pode levar perto de um minuto.
+- O Neon também suspende o banco parado. A primeira consulta depois disso demora um pouco mais.
+
+### SQL que roda nos dois bancos
+
+O PostgreSQL é mais rígido que o SQLite. Em SQL escrito à mão (`sequelize.query`, `Sequelize.literal`, migrations):
+
+- Coloque os nomes em camelCase entre **aspas duplas** (`"deckId"`), nunca entre crases. Sem aspas, o PostgreSQL procura o nome em minúsculas (`deckid`).
+- Booleano é `true`/`false`, não `1`/`0`.
+- `COUNT(*)` chega como texto (`"5"`) no PostgreSQL: use `CAST(COUNT(*) AS INTEGER)`.
+- `STRING` vira `VARCHAR(255)`, e o PostgreSQL recusa texto maior. Para texto sem limite, use `TEXT`.
+- Funções do SQLite, como `strftime`, `typeof` e `datetime`, não existem no PostgreSQL. `DATETIME` também não: o tipo é `TIMESTAMP WITH TIME ZONE`.
+- `LIKE` diferencia maiúsculas no PostgreSQL. As buscas do app comparam `normalizedName`, que já é gravado em minúsculas e sem acento.
 
 ## Estrutura de pastas
 
@@ -237,6 +319,7 @@ Para ver o **token expirado (401)**: coloque `JWT_EXPIRES_IN=10s` no `.env`, rei
 - [x] **Limites dos decks e dos cards (RN-036):** a descrição do deck tem até 120 caracteres, e a frente e o verso do card, até 70 cada (`validators/deckValidators.js`), sem contar os espaços das pontas. O nome do deck não tem limite e pode repetir: dois decks com o mesmo nome são decks diferentes. Os versos do seed passavam de 70 e foram encurtados em `data/mocks.json`. Num banco que já tinha o seed antigo, rode `npx sequelize-cli db:seed --seed 20260101000009-shorten-card-backs.js`, que só troca o verso que ainda está com o texto antigo (`data/cardBacks.json`). O teste `tests/unit/seedLimits.test.js` confere o seed.
 - [x] **Editar e excluir o deck e a prova (RN-037, RN-380 a RN-385):** o dono edita o nome e a descrição do deck e o nome da prova (`PATCH`), e exclui o deck ou a prova inteiros (`DELETE`). O deck sai com os cards. A prova já realizada fica no banco com `deletedAt`, para o histórico e os Relatórios não mudarem. Para quem não é dono, estas rotas respondem `403 NOT_OWNER`, a pedido do grupo, e não `404` como as outras rotas de recurso alheio.
 - [x] **Repetição por dificuldade (RN-171, RN-172):** a marcação muda a revisão em andamento e as próximas, na revisão de um deck e no estudo por disciplina. A API monta só a fila inicial do deck (`GET /decks/:deckId/review`); as mudanças durante a sessão são feitas no app.
+- [x] **Produção no Render com PostgreSQL do Neon (dez/2026):** desenvolvimento e testes continuam no SQLite; só `NODE_ENV=production` usa o PostgreSQL (ver [Deploy](#deploy-render--neon)). **Exceção à regra das migrations:** as migrations `20260101000006`, `20260101000010` e `20260101000012` tinham SQL que só funciona no SQLite e ganharam um desvio por banco. No SQLite, o SQL é exatamente o mesmo de antes, e quem já rodou não precisa fazer nada. A migration `20260101000015` passa a `TEXT` os textos sem limite do cadastro, só no PostgreSQL.
 - [x] **Datas da revisão no seed:** o seeder de atividade grava `lastReviewedAt` como texto de data, como o Sequelize faz. Um banco criado antes disso tinha a data como número, e a lista de cards e a revisão respondiam `500`; a migration `20260101000012-fix-flashcard-review-dates` corrige esses bancos (rode `npm run db:migrate`).
 
 ### Escolhas provisórias
@@ -260,7 +343,7 @@ As perguntas abaixo seguem em aberto no `REGRAS_DE_NEGOCIO.md`. A API usa o comp
 ### Ainda a definir
 
 - [ ] **CORS:** hoje aceita qualquer origem (a API usa token no cabeçalho, não cookie). Restringir se a API for publicada.
-- [ ] **Hospedagem:** o SQLite atende ao desenvolvimento e à disciplina. Para vários servidores ou muitos usuários, a troca seria para PostgreSQL ou MySQL (o Sequelize suporta, mas a fila de transações e os trechos de SQL direto das migrations precisariam de revisão).
+- [ ] **Fila de transações em produção:** `runInTransaction` põe as transações numa fila por causa do SQLite. No PostgreSQL ela continua funcionando, só sem escritas em paralelo. Rever se a API passar a ter mais de uma instância ou muitos usuários.
 
 ## Fluxo de Git
 
