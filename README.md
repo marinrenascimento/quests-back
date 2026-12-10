@@ -117,7 +117,7 @@ Em produção, a API roda no **Render** (plano gratuito) e o banco é um **Postg
 
 ### 3. O que acontece em cada deploy
 
-- `npm ci` instala o que está no `package-lock.json`. Com `NODE_ENV=production`, o npm pula as `devDependencies`. Por isso, tudo o que o servidor usa para subir, inclusive o `sequelize-cli`, o `pg` e o `pg-hstore`, fica em `dependencies`.
+- `npm ci` instala o que está no `package-lock.json`. Com `NODE_ENV=production`, o npm pula as `devDependencies`. Por isso, tudo o que o servidor usa para subir, inclusive o `sequelize-cli`, o `pg` e o `pg-hstore`, fica em `dependencies`. O `sqlite3` fica em `devDependencies`: a produção não o instala nem o carrega (o binário dele já derrubou um deploy, por pedir uma versão da GLIBC que o Render não tem).
 - `npm start` roda `sequelize-cli db:migrate`, que aplica só as migrations que ainda não rodaram no Neon, e depois sobe a API. Se uma migration falhar, o deploy falha, e o erro aparece nos logs do Render.
 - O `/health` responde `{ "status": "ok" }` sem acessar o banco. O Render usa essa rota para saber se a API subiu.
 
