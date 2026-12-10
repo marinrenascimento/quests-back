@@ -55,6 +55,37 @@ describe('disciplinas, decks e revisão', () => {
     expect(await Deck.count()).toBe(before);
   });
 
+  it('limita a descrição do deck a 120 e a frente e o verso do card a 70 caracteres (RN-036)', async () => {
+    const text = (length) => 'x'.repeat(length);
+    const deckWith = (description, cards = [card(topicId)]) =>
+      owner.client.post('/decks').send({ title: 'Limites', description, cards });
+
+    const before = await Deck.count();
+    const longDescription = await deckWith(text(121)).expect(400);
+    expect(longDescription.body.error.fields.description).toBeDefined();
+    await deckWith('d', [{ topicId, front: text(71), back: 'v' }]).expect(400);
+    await deckWith('d', [{ topicId, front: 'f', back: text(71) }]).expect(400);
+    expect(await Deck.count()).toBe(before);
+
+    // No limite, passa (espaços nas pontas não contam)
+    const { body } = await deckWith(` ${text(120)} `, [{ topicId, front: text(70), back: text(70) }]).expect(201);
+    expect(body.description).toHaveLength(120);
+
+    const cards = await owner.client.get(`/decks/${body.id}/cards`).expect(200);
+    const url = `/decks/${body.id}/cards/${cards.body.items[0].id}`;
+    await owner.client.post(`/decks/${body.id}/cards`).send({ topicId, front: text(71), back: 'v' }).expect(400);
+    await owner.client.patch(url).send({ back: text(71) }).expect(400);
+    await owner.client.patch(url).send({ front: text(71) }).expect(400);
+    await owner.client.patch(url).send({ back: text(69) }).expect(200);
+  });
+
+  it('dois decks do mesmo usuário podem ter o mesmo nome (RN-036)', async () => {
+    const first = await createDeck(['A']);
+    const second = await createDeck(['B']);
+    expect(first.body.title).toBe(second.body.title);
+    expect(first.body.id).not.toBe(second.body.id);
+  });
+
   it('não mostra nem altera o deck de outro usuário (404)', async () => {
     const { body } = await createDeck();
     await other.client.get(`/decks/${body.id}`).expect(404);

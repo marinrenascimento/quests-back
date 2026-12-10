@@ -244,61 +244,61 @@
           "id": "substantivos-adjetivos-1",
           "topicId": "substantivos-adjetivos",
           "front": "Qual a diferença entre substantivo próprio e comum?",
-          "back": "O próprio nomeia um ser específico e começa com maiúscula (Maria, Brasil). O comum nomeia qualquer ser da espécie (menina, país)."
+          "back": "O próprio nomeia um ser específico (Maria); o comum, qualquer um."
         },
         {
           "id": "substantivos-adjetivos-2",
           "topicId": "substantivos-adjetivos",
           "front": "Como diferenciar substantivo concreto de abstrato?",
-          "back": "O concreto nomeia seres com existência própria, reais ou imaginários (mesa, fada). O abstrato nomeia sentimentos, ações e estados (amor, corrida)."
+          "back": "Concreto: seres (mesa, fada). Abstrato: sentimentos e ações (amor)."
         },
         {
           "id": "substantivos-adjetivos-3",
           "topicId": "substantivos-adjetivos",
           "front": "O que é um substantivo coletivo?",
-          "back": "É o que, mesmo no singular, indica um conjunto de seres da mesma espécie, como cardume (peixes), alcateia (lobos) e arquipélago (ilhas)."
+          "back": "No singular, indica um conjunto de seres: cardume, alcateia."
         },
         {
           "id": "substantivos-adjetivos-4",
           "topicId": "substantivos-adjetivos",
           "front": "Como o substantivo varia em gênero?",
-          "back": "Entre masculino e feminino: pela troca da terminação (menino/menina), por palavras diferentes (boi/vaca) ou só pelo artigo (o/a estudante)."
+          "back": "Pela terminação (menino/menina), outra palavra (boi/vaca) ou o artigo."
         },
         {
           "id": "substantivos-adjetivos-5",
           "topicId": "substantivos-adjetivos",
           "front": "Como se forma o plural das palavras terminadas em -ão?",
-          "back": "De três formas: -ões (balão/balões), -ães (pão/pães) e -ãos (mão/mãos). Algumas aceitam mais de uma, como aldeões e aldeãos."
+          "back": "De três formas: -ões (balões), -ães (pães) e -ãos (mãos)."
         },
         {
           "id": "substantivos-adjetivos-6",
           "topicId": "substantivos-adjetivos",
           "front": "Quais são os graus do substantivo?",
-          "back": "Aumentativo e diminutivo, formados por sufixos (casarão, casinha) ou por adjetivos que indicam tamanho (casa grande, casa pequena)."
+          "back": "Aumentativo e diminutivo: casarão, casinha, casa grande, casa pequena."
         },
         {
           "id": "substantivos-adjetivos-7",
           "topicId": "substantivos-adjetivos",
           "front": "O que é um adjetivo pátrio?",
-          "back": "É o que indica a origem ou a nacionalidade de alguém ou de algo: brasileiro, paulista, carioca, soteropolitano."
+          "back": "O que indica origem ou nacionalidade: brasileiro, paulista, carioca."
         },
         {
           "id": "substantivos-adjetivos-8",
           "topicId": "substantivos-adjetivos",
           "front": "O que é uma locução adjetiva?",
-          "back": "Uma expressão com valor de adjetivo, geralmente preposição + substantivo: amor de mãe (materno), luz do sol (solar)."
+          "back": "Expressão com valor de adjetivo: amor de mãe (materno)."
         },
         {
           "id": "substantivos-adjetivos-9",
           "topicId": "substantivos-adjetivos",
           "front": "Quais são os tipos de grau comparativo do adjetivo?",
-          "back": "De superioridade (mais alto que), de igualdade (tão alto quanto) e de inferioridade (menos alto que)."
+          "back": "Superioridade (mais que), igualdade (tão quanto) e inferioridade."
         },
         {
           "id": "substantivos-adjetivos-10",
           "topicId": "substantivos-adjetivos",
           "front": "Qual a diferença entre superlativo absoluto e relativo?",
-          "back": "O absoluto intensifica a qualidade sozinho (muito belo, belíssimo). O relativo destaca o ser dentro de um grupo (o mais belo da turma)."
+          "back": "Absoluto: belíssimo. Relativo, num grupo: o mais belo da turma."
         }
       ]
     },
@@ -312,55 +312,55 @@
           "id": "sistema-nervoso-1",
           "topicId": "sistema-nervoso",
           "front": "Quais são as partes principais de um neurônio?",
-          "back": "Dendritos, que recebem os estímulos; corpo celular, onde fica o núcleo; e axônio, que conduz o impulso nervoso até a próxima célula."
+          "back": "Dendritos (recebem), corpo celular (núcleo) e axônio (conduz)."
         },
         {
           "id": "sistema-nervoso-2",
           "topicId": "sistema-nervoso",
           "front": "Como funciona uma sinapse química?",
-          "back": "O impulso chega ao fim do axônio e libera neurotransmissores na fenda sináptica. Eles se ligam a receptores da célula seguinte e transmitem o sinal."
+          "back": "O axônio libera neurotransmissores, que se ligam à célula seguinte."
         },
         {
           "id": "sistema-nervoso-3",
           "topicId": "sistema-nervoso",
           "front": "Que órgãos formam o sistema nervoso central?",
-          "back": "O encéfalo e a medula espinhal, protegidos pelo crânio, pela coluna vertebral e pelas meninges."
+          "back": "O encéfalo e a medula espinhal, protegidos pelo crânio e pela coluna."
         },
         {
           "id": "sistema-nervoso-4",
           "topicId": "sistema-nervoso",
           "front": "O que compõe o sistema nervoso periférico?",
-          "back": "Os nervos e gânglios espalhados pelo corpo, que levam informações ao sistema nervoso central e trazem dele as respostas."
+          "back": "Nervos e gânglios que ligam o corpo ao sistema nervoso central."
         },
         {
           "id": "sistema-nervoso-5",
           "topicId": "sistema-nervoso",
           "front": "Quais são as partes do encéfalo?",
-          "back": "Cérebro, cerebelo e tronco encefálico. Abaixo dele, a medula espinhal percorre a coluna vertebral e liga o encéfalo ao resto do corpo."
+          "back": "Cérebro, cerebelo e tronco encefálico."
         },
         {
           "id": "sistema-nervoso-6",
           "topicId": "sistema-nervoso",
           "front": "O que é um ato reflexo?",
-          "back": "Uma resposta rápida e involuntária a um estímulo, coordenada pela medula espinhal, como tirar a mão de algo quente antes de sentir dor."
+          "back": "Resposta rápida e involuntária, coordenada pela medula espinhal."
         },
         {
           "id": "sistema-nervoso-7",
           "topicId": "sistema-nervoso",
           "front": "Qual é o papel do sistema nervoso simpático?",
-          "back": "Preparar o corpo para situações de estresse ou perigo: acelera o coração, dilata as pupilas e aumenta a respiração."
+          "back": "Preparar para o perigo: acelera o coração e dilata as pupilas."
         },
         {
           "id": "sistema-nervoso-8",
           "topicId": "sistema-nervoso",
           "front": "Qual é o papel do sistema nervoso parassimpático?",
-          "back": "Atuar no repouso: desacelera o coração, contrai as pupilas e estimula a digestão, devolvendo o corpo ao equilíbrio."
+          "back": "Atuar no repouso: desacelera o coração e estimula a digestão."
         },
         {
           "id": "sistema-nervoso-9",
           "topicId": "sistema-nervoso",
           "front": "Cite exemplos de neurotransmissores e suas funções.",
-          "back": "Dopamina (prazer e motivação), serotonina (humor e sono), acetilcolina (contração muscular) e noradrenalina (estado de alerta)."
+          "back": "Dopamina (prazer), serotonina (humor) e acetilcolina (músculos)."
         }
       ]
     },
@@ -374,55 +374,55 @@
           "id": "primeira-guerra-1",
           "topicId": "primeira-guerra",
           "front": "Quais foram as principais causas?",
-          "back": "As principais causas da Primeira Guerra Mundial (1914-1918) foram um conjunto de tensões profundas na Europa."
+          "back": "Tensões na Europa: imperialismo, nacionalismo e alianças."
         },
         {
           "id": "primeira-guerra-2",
           "topicId": "primeira-guerra",
           "front": "Quais países formavam a Tríplice Entente?",
-          "back": "Reino Unido, França e Império Russo. Os Estados Unidos entraram na guerra ao lado deles em 1917."
+          "back": "Reino Unido, França e Império Russo. Os EUA se juntaram em 1917."
         },
         {
           "id": "primeira-guerra-3",
           "topicId": "primeira-guerra",
           "front": "Quais países formavam a Tríplice Aliança?",
-          "back": "Alemanha, Império Austro-Húngaro e Itália. A Itália mudou de lado em 1915 e lutou junto à Entente."
+          "back": "Alemanha, Império Austro-Húngaro e Itália, que mudou de lado em 1915."
         },
         {
           "id": "primeira-guerra-4",
           "topicId": "primeira-guerra",
           "front": "Como era a guerra de trincheiras?",
-          "back": "Os exércitos se protegiam em valas cavadas no chão, separadas por uma “terra de ninguém”. O avanço era lento e as condições, terríveis."
+          "back": "Soldados em valas no chão, separadas pela “terra de ninguém”."
         },
         {
           "id": "primeira-guerra-5",
           "topicId": "primeira-guerra",
           "front": "Por que a política de alianças ampliou o conflito?",
-          "back": "Os acordos de defesa mútua fizeram um conflito regional arrastar várias potências: quando um país entrava na guerra, seus aliados o seguiam."
+          "back": "Pelos acordos de defesa mútua: os aliados entravam junto na guerra."
         },
         {
           "id": "primeira-guerra-6",
           "topicId": "primeira-guerra",
           "front": "Por que os Estados Unidos entraram na guerra em 1917?",
-          "back": "Pelos ataques de submarinos alemães a navios americanos e pelo Telegrama Zimmermann, em que a Alemanha propunha uma aliança ao México."
+          "back": "Pelos ataques de submarinos alemães e pelo Telegrama Zimmermann."
         },
         {
           "id": "primeira-guerra-7",
           "topicId": "primeira-guerra",
           "front": "Por que a Rússia saiu da guerra?",
-          "back": "Após a Revolução de 1917, os bolcheviques assinaram com a Alemanha o Tratado de Brest-Litovsk (1918), cedendo territórios."
+          "back": "Após a Revolução de 1917, assinou o Tratado de Brest-Litovsk (1918)."
         },
         {
           "id": "primeira-guerra-8",
           "topicId": "primeira-guerra",
           "front": "O que determinou o Tratado de Versalhes?",
-          "back": "Assinado em 1919, culpou a Alemanha pela guerra e impôs perda de territórios, redução do exército e pesadas indenizações."
+          "back": "Culpou a Alemanha e impôs perda de territórios e indenizações (1919)."
         },
         {
           "id": "primeira-guerra-9",
           "topicId": "primeira-guerra",
           "front": "Qual era o objetivo da Liga das Nações?",
-          "back": "Criada em 1919, buscava manter a paz mundial e resolver conflitos pelo diálogo. Fracassou e não conseguiu evitar a Segunda Guerra."
+          "back": "Manter a paz mundial pelo diálogo. Não evitou a Segunda Guerra."
         }
       ]
     },
@@ -436,49 +436,49 @@
           "id": "renascimento-1",
           "topicId": "renascimento",
           "front": "O que defendia o humanismo renascentista?",
-          "back": "A valorização do ser humano, da razão e do saber, inspirada na cultura greco-romana, em contraste com a visão medieval centrada em Deus."
+          "back": "A valorização do ser humano, da razão e da cultura greco-romana."
         },
         {
           "id": "renascimento-2",
           "topicId": "renascimento",
           "front": "O que a perspectiva linear trouxe para a pintura?",
-          "back": "A ilusão de profundidade numa superfície plana, com linhas que convergem para um ponto de fuga. Brunelleschi foi um de seus pioneiros."
+          "back": "A ilusão de profundidade, com linhas que vão para um ponto de fuga."
         },
         {
           "id": "renascimento-3",
           "topicId": "renascimento",
           "front": "Quais são as obras mais famosas de Leonardo da Vinci?",
-          "back": "A Mona Lisa e A Última Ceia. Ele também se destacou como inventor, anatomista e engenheiro."
+          "back": "A Mona Lisa e A Última Ceia."
         },
         {
           "id": "renascimento-4",
           "topicId": "renascimento",
           "front": "O que Michelangelo pintou na Capela Sistina?",
-          "back": "O teto, com cenas do Gênesis como A Criação de Adão, e a parede do altar, com O Juízo Final."
+          "back": "O teto, com A Criação de Adão, e a parede do altar, com O Juízo Final."
         },
         {
           "id": "renascimento-5",
           "topicId": "renascimento",
           "front": "Qual é a obra mais conhecida de Rafael Sanzio?",
-          "back": "A Escola de Atenas, afresco no Vaticano que reúne filósofos gregos como Platão e Aristóteles numa composição equilibrada."
+          "back": "A Escola de Atenas, afresco no Vaticano com Platão e Aristóteles."
         },
         {
           "id": "renascimento-6",
           "topicId": "renascimento",
           "front": "O que era o mecenato?",
-          "back": "O patrocínio de artistas e intelectuais por famílias ricas, como os Médici em Florença, que financiavam obras em troca de prestígio."
+          "back": "O patrocínio de artistas por famílias ricas, como os Médici."
         },
         {
           "id": "renascimento-7",
           "topicId": "renascimento",
           "front": "O que significa antropocentrismo?",
-          "back": "A ideia de que o ser humano está no centro do universo e das preocupações, no lugar do teocentrismo medieval."
+          "back": "A ideia de que o ser humano está no centro do universo."
         },
         {
           "id": "renascimento-8",
           "topicId": "renascimento",
           "front": "Quem pintou O Nascimento de Vênus?",
-          "back": "Sandro Botticelli, por volta de 1485. A obra mostra a deusa saindo do mar sobre uma concha, um tema da mitologia clássica."
+          "back": "Sandro Botticelli, por volta de 1485."
         }
       ]
     },
@@ -492,31 +492,31 @@
           "id": "radiciacao-potenciacao-1",
           "topicId": "radiciacao-potenciacao",
           "front": "Quanto vale um número não nulo elevado a zero?",
-          "back": "Vale 1. Por exemplo, 5^0 = 1 e (−3)^0 = 1. Já 0^0 é uma indeterminação."
+          "back": "Vale 1. Por exemplo, 5^0 = 1 e (−3)^0 = 1."
         },
         {
           "id": "radiciacao-potenciacao-2",
           "topicId": "radiciacao-potenciacao",
           "front": "Como calcular uma potência de expoente negativo?",
-          "back": "Inverte-se a base e troca-se o sinal do expoente. Por exemplo, 2^(−3) = 1/2^3 = 1/8."
+          "back": "Inverte-se a base e troca-se o sinal: 2^(−3) = 1/2^3 = 1/8."
         },
         {
           "id": "radiciacao-potenciacao-3",
           "topicId": "radiciacao-potenciacao",
           "front": "Como multiplicar potências de mesma base?",
-          "back": "Conserva-se a base e somam-se os expoentes: a^m · a^n = a^(m+n). Exemplo: 3^2 · 3^4 = 3^6."
+          "back": "Conserva-se a base e somam-se os expoentes: 3^2 · 3^4 = 3^6."
         },
         {
           "id": "radiciacao-potenciacao-4",
           "topicId": "radiciacao-potenciacao",
           "front": "Como resolver uma potência de potência?",
-          "back": "Conserva-se a base e multiplicam-se os expoentes: (a^m)^n = a^(m·n). Exemplo: (2^3)^2 = 2^6 = 64."
+          "back": "Multiplicam-se os expoentes: (2^3)^2 = 2^6 = 64."
         },
         {
           "id": "radiciacao-potenciacao-5",
           "topicId": "radiciacao-potenciacao",
           "front": "O que é uma raiz quadrada exata?",
-          "back": "É a raiz de um quadrado perfeito, que resulta em número inteiro: √49 = 7, porque 7 · 7 = 49."
+          "back": "A raiz de um quadrado perfeito: √49 = 7, porque 7 · 7 = 49."
         }
       ]
     },
@@ -530,55 +530,55 @@
           "id": "guerra-fria-1",
           "topicId": "guerra-fria",
           "front": "O que foi a Doutrina Truman?",
-          "back": "Política anunciada pelos EUA em 1947 para conter a expansão do comunismo, apoiando países ameaçados pela influência soviética."
+          "back": "Política dos EUA (1947) para conter a expansão do comunismo."
         },
         {
           "id": "guerra-fria-2",
           "topicId": "guerra-fria",
           "front": "Qual era o objetivo do Plano Marshall?",
-          "back": "Dar ajuda econômica americana para reconstruir a Europa Ocidental após a Segunda Guerra e afastar a região da influência soviética."
+          "back": "Ajuda dos EUA para reconstruir a Europa Ocidental após a guerra."
         },
         {
           "id": "guerra-fria-3",
           "topicId": "guerra-fria",
           "front": "O que eram a OTAN e o Pacto de Varsóvia?",
-          "back": "Alianças militares rivais: a OTAN (1949) reunia os EUA e aliados ocidentais; o Pacto de Varsóvia (1955), a URSS e o Leste Europeu."
+          "back": "Alianças militares rivais: a dos EUA (1949) e a da URSS (1955)."
         },
         {
           "id": "guerra-fria-4",
           "topicId": "guerra-fria",
           "front": "Por que o Muro de Berlim foi construído?",
-          "back": "Foi erguido em 1961 pela Alemanha Oriental para impedir fugas para Berlim Ocidental. Sua queda, em 1989, simbolizou o fim da Guerra Fria."
+          "back": "Para impedir fugas para Berlim Ocidental (1961). Caiu em 1989."
         },
         {
           "id": "guerra-fria-5",
           "topicId": "guerra-fria",
           "front": "Quais foram os marcos da corrida espacial?",
-          "back": "A URSS lançou o Sputnik (1957) e levou Yuri Gagarin ao espaço (1961). Os EUA levaram o primeiro homem à Lua, em 1969."
+          "back": "Sputnik (1957), Gagarin no espaço (1961) e o homem na Lua (1969)."
         },
         {
           "id": "guerra-fria-6",
           "topicId": "guerra-fria",
           "front": "O que provocou a Crise dos Mísseis em 1962?",
-          "back": "A instalação de mísseis soviéticos em Cuba, perto dos EUA. Após 13 dias de tensão, a URSS os retirou em troca de concessões americanas."
+          "back": "A instalação de mísseis soviéticos em Cuba, perto dos EUA."
         },
         {
           "id": "guerra-fria-7",
           "topicId": "guerra-fria",
           "front": "Como terminou a Guerra da Coreia?",
-          "back": "Com um armistício em 1953, sem tratado de paz. A península continuou dividida perto do paralelo 38, entre Norte e Sul."
+          "back": "Com um armistício em 1953, sem paz. A Coreia seguiu dividida."
         },
         {
           "id": "guerra-fria-8",
           "topicId": "guerra-fria",
           "front": "Qual foi o resultado da Guerra do Vietnã?",
-          "back": "A derrota dos EUA e do Vietnã do Sul. Em 1975, o país foi unificado sob o governo comunista do Norte."
+          "back": "A derrota dos EUA. Em 1975, o país foi unificado pelo Norte."
         },
         {
           "id": "guerra-fria-9",
           "topicId": "guerra-fria",
           "front": "Quando e como a União Soviética chegou ao fim?",
-          "back": "Em dezembro de 1991, após crises econômicas e as reformas de Gorbachev, as repúblicas soviéticas se tornaram independentes."
+          "back": "Em dezembro de 1991, com a independência das repúblicas soviéticas."
         }
       ]
     },
@@ -598,43 +598,43 @@
           "id": "funcoes-primeiro-grau-2",
           "topicId": "funcoes-primeiro-grau",
           "front": "O que o coeficiente angular indica?",
-          "back": "É o valor a em f(x) = ax + b: mostra a inclinação da reta, ou quanto y varia quando x aumenta uma unidade."
+          "back": "A inclinação da reta: quanto y varia quando x aumenta 1."
         },
         {
           "id": "funcoes-primeiro-grau-3",
           "topicId": "funcoes-primeiro-grau",
           "front": "O que o coeficiente linear representa no gráfico?",
-          "back": "É o valor b em f(x) = ax + b: o ponto em que a reta corta o eixo y, ou seja, o valor de f(0)."
+          "back": "O ponto em que a reta corta o eixo y, ou seja, f(0)."
         },
         {
           "id": "funcoes-primeiro-grau-4",
           "topicId": "funcoes-primeiro-grau",
           "front": "Como encontrar a raiz de f(x) = 2x − 6?",
-          "back": "Iguala-se a função a zero: 2x − 6 = 0, logo x = 3. É o ponto em que a reta corta o eixo x."
+          "back": "Iguala-se a zero: 2x − 6 = 0, logo x = 3."
         },
         {
           "id": "funcoes-primeiro-grau-5",
           "topicId": "funcoes-primeiro-grau",
           "front": "Quantos pontos bastam para traçar o gráfico de uma função afim?",
-          "back": "Dois, porque o gráfico é uma reta. Costuma-se usar a raiz e o ponto em que a reta corta o eixo y."
+          "back": "Dois, porque o gráfico é uma reta."
         },
         {
           "id": "funcoes-primeiro-grau-6",
           "topicId": "funcoes-primeiro-grau",
           "front": "Quando uma função afim é crescente ou decrescente?",
-          "back": "É crescente quando a > 0 (a reta sobe) e decrescente quando a < 0 (a reta desce)."
+          "back": "Crescente quando a > 0 e decrescente quando a < 0."
         },
         {
           "id": "funcoes-primeiro-grau-7",
           "topicId": "funcoes-primeiro-grau",
           "front": "Qual é o sinal de f(x) = x − 4 para x > 4?",
-          "back": "Positivo. Como a > 0, a função é crescente e fica acima do eixo x depois da raiz, que é 4."
+          "back": "Positivo: a função é crescente e a raiz é 4."
         },
         {
           "id": "funcoes-primeiro-grau-8",
           "topicId": "funcoes-primeiro-grau",
           "front": "Qual a diferença entre função linear e função identidade?",
-          "back": "A linear tem b = 0, f(x) = ax, e passa pela origem. A identidade é o caso em que a = 1: f(x) = x."
+          "back": "A linear é f(x) = ax; a identidade é o caso a = 1: f(x) = x."
         }
       ]
     },
@@ -648,49 +648,49 @@
           "id": "tabela-periodica-1",
           "topicId": "tabela-periodica",
           "front": "O que são famílias e períodos na tabela periódica?",
-          "back": "Famílias (ou grupos) são as 18 colunas, com propriedades parecidas. Períodos são as 7 linhas e indicam o número de camadas eletrônicas."
+          "back": "Famílias são as 18 colunas; períodos, as 7 linhas."
         },
         {
           "id": "tabela-periodica-2",
           "topicId": "tabela-periodica",
           "front": "Quais são as características dos metais alcalinos?",
-          "back": "Formam a família 1 (lítio, sódio, potássio...). Têm 1 elétron na última camada e são muito reativos, principalmente com água."
+          "back": "Família 1, com 1 elétron na última camada e muito reativos."
         },
         {
           "id": "tabela-periodica-3",
           "topicId": "tabela-periodica",
           "front": "Quais elementos formam a família dos halogênios?",
-          "back": "Flúor, cloro, bromo, iodo e astato, na família 17. Têm 7 elétrons na última camada e tendem a ganhar 1 elétron."
+          "back": "Flúor, cloro, bromo, iodo e astato, da família 17."
         },
         {
           "id": "tabela-periodica-4",
           "topicId": "tabela-periodica",
           "front": "Por que os gases nobres quase não reagem?",
-          "back": "Têm a camada de valência completa (8 elétrons, ou 2 no hélio), o que os torna muito estáveis."
+          "back": "Têm a camada de valência completa, o que os torna estáveis."
         },
         {
           "id": "tabela-periodica-5",
           "topicId": "tabela-periodica",
           "front": "Como o raio atômico varia na tabela periódica?",
-          "back": "Aumenta de cima para baixo nas famílias (mais camadas) e da direita para a esquerda nos períodos."
+          "back": "Aumenta de cima para baixo e da direita para a esquerda."
         },
         {
           "id": "tabela-periodica-6",
           "topicId": "tabela-periodica",
           "front": "Qual é o elemento mais eletronegativo?",
-          "back": "O flúor. A eletronegatividade cresce de baixo para cima e da esquerda para a direita, sem contar os gases nobres."
+          "back": "O flúor."
         },
         {
           "id": "tabela-periodica-7",
           "topicId": "tabela-periodica",
           "front": "O que é energia de ionização?",
-          "back": "A energia necessária para retirar um elétron de um átomo isolado no estado gasoso. Ela cresce no sentido contrário ao raio atômico."
+          "back": "A energia para retirar um elétron de um átomo isolado e gasoso."
         },
         {
           "id": "tabela-periodica-8",
           "topicId": "tabela-periodica",
           "front": "Onde ficam os metais de transição na tabela?",
-          "back": "No bloco central, das famílias 3 a 12. Exemplos: ferro, cobre, prata e ouro."
+          "back": "No bloco central, das famílias 3 a 12: ferro, cobre, prata, ouro."
         }
       ]
     },
@@ -704,49 +704,49 @@
           "id": "leis-de-newton-1",
           "topicId": "leis-de-newton",
           "front": "O que diz a primeira lei de Newton?",
-          "back": "Um corpo permanece em repouso ou em movimento retilíneo uniforme até que uma força resultante atue sobre ele."
+          "back": "Um corpo fica em repouso ou em MRU se nenhuma força resultante atuar."
         },
         {
           "id": "leis-de-newton-2",
           "topicId": "leis-de-newton",
           "front": "Qual é a fórmula da segunda lei de Newton?",
-          "back": "F = m · a: a força resultante é a massa vezes a aceleração. Quanto maior a massa, maior a força necessária para acelerar o corpo."
+          "back": "F = m · a: a força resultante é a massa vezes a aceleração."
         },
         {
           "id": "leis-de-newton-3",
           "topicId": "leis-de-newton",
           "front": "O que afirma o princípio da ação e reação?",
-          "back": "Toda ação gera uma reação de mesma intensidade e direção, mas de sentido oposto, aplicada em outro corpo."
+          "back": "Toda ação gera reação de mesma intensidade e sentido oposto."
         },
         {
           "id": "leis-de-newton-4",
           "topicId": "leis-de-newton",
           "front": "Como calcular a força peso?",
-          "back": "P = m · g, em que m é a massa e g, a aceleração da gravidade (cerca de 10 m/s² na Terra)."
+          "back": "P = m · g, com g de cerca de 10 m/s² na Terra."
         },
         {
           "id": "leis-de-newton-5",
           "topicId": "leis-de-newton",
           "front": "O que é a força normal?",
-          "back": "A força que uma superfície exerce sobre um corpo apoiado nela, sempre perpendicular à superfície de contato."
+          "back": "A força da superfície sobre o corpo apoiado, perpendicular a ela."
         },
         {
           "id": "leis-de-newton-6",
           "topicId": "leis-de-newton",
           "front": "De que depende a força de atrito?",
-          "back": "Do coeficiente de atrito entre as superfícies e da força normal: Fat = μ · N. Ela se opõe ao movimento ou à tendência dele."
+          "back": "Do coeficiente de atrito e da força normal: Fat = μ · N."
         },
         {
           "id": "leis-de-newton-7",
           "topicId": "leis-de-newton",
           "front": "Como o peso se decompõe em um plano inclinado?",
-          "back": "Em P · sen θ, paralela ao plano, que puxa o corpo para baixo, e P · cos θ, perpendicular a ele, equilibrada pela normal."
+          "back": "Em P · sen θ, paralela ao plano, e P · cos θ, perpendicular a ele."
         },
         {
           "id": "leis-de-newton-8",
           "topicId": "leis-de-newton",
           "front": "O que é a força de tração?",
-          "back": "A força transmitida por um fio ou corda esticada. Em fios ideais, ela tem o mesmo valor nas duas pontas."
+          "back": "A força transmitida por um fio ou corda esticada."
         }
       ]
     },
@@ -760,55 +760,55 @@
           "id": "brasil-colonia-1",
           "topicId": "brasil-colonia",
           "front": "O que foram as capitanias hereditárias?",
-          "back": "Faixas de terra doadas pela Coroa portuguesa a donatários a partir de 1534, que deviam povoá-las e explorá-las por conta própria."
+          "back": "Terras doadas pela Coroa a donatários a partir de 1534."
         },
         {
           "id": "brasil-colonia-2",
           "topicId": "brasil-colonia",
           "front": "Por que foi criado o governo-geral?",
-          "back": "Pelo fracasso da maioria das capitanias. Em 1549, Tomé de Sousa chegou como primeiro governador-geral e fundou Salvador."
+          "back": "Pelo fracasso das capitanias. Tomé de Sousa chegou em 1549."
         },
         {
           "id": "brasil-colonia-3",
           "topicId": "brasil-colonia",
           "front": "Como era explorado o pau-brasil?",
-          "back": "Pelo escambo com os indígenas, que cortavam e transportavam a madeira em troca de objetos. Dela se extraía um corante vermelho."
+          "back": "Pelo escambo: os indígenas cortavam a madeira em troca de objetos."
         },
         {
           "id": "brasil-colonia-4",
           "topicId": "brasil-colonia",
           "front": "Onde se concentrou a produção de açúcar na colônia?",
-          "back": "No litoral do Nordeste, principalmente em Pernambuco e na Bahia, em grandes engenhos movidos pelo trabalho de pessoas escravizadas."
+          "back": "No litoral do Nordeste, em Pernambuco e na Bahia."
         },
         {
           "id": "brasil-colonia-5",
           "topicId": "brasil-colonia",
           "front": "Quais mudanças o ciclo do ouro trouxe à colônia?",
-          "back": "Deslocou o eixo econômico para Minas Gerais, fez crescer as cidades e levou a capital de Salvador para o Rio de Janeiro, em 1763."
+          "back": "Levou o eixo econômico a Minas Gerais e a capital ao Rio (1763)."
         },
         {
           "id": "brasil-colonia-6",
           "topicId": "brasil-colonia",
           "front": "Quem eram os bandeirantes?",
-          "back": "Exploradores, em geral paulistas, que adentravam o interior em busca de metais preciosos e de indígenas para escravizar."
+          "back": "Exploradores paulistas que buscavam metais e indígenas no interior."
         },
         {
           "id": "brasil-colonia-7",
           "topicId": "brasil-colonia",
           "front": "O que motivou a Inconfidência Mineira?",
-          "back": "A revolta contra os altos impostos sobre o ouro e a ameaça da derrama. O movimento foi descoberto em 1789 e Tiradentes, executado."
+          "back": "Os altos impostos sobre o ouro e a ameaça da derrama (1789)."
         },
         {
           "id": "brasil-colonia-8",
           "topicId": "brasil-colonia",
           "front": "Quais eram as propostas da Conjuração Baiana?",
-          "back": "Em 1798, defendia a independência, a república e o fim da escravidão. Teve grande participação de pessoas pobres, negras e mestiças."
+          "back": "Independência, república e fim da escravidão (1798)."
         },
         {
           "id": "brasil-colonia-9",
           "topicId": "brasil-colonia",
           "front": "O que eram as missões jesuíticas?",
-          "back": "Aldeamentos organizados por padres jesuítas para catequizar os indígenas, que viviam e trabalhavam sob a direção religiosa."
+          "back": "Aldeamentos de padres jesuítas para catequizar os indígenas."
         }
       ]
     },
@@ -822,7 +822,7 @@
           "id": "ecologia-1",
           "topicId": "ecologia",
           "front": "O que representa uma cadeia alimentar?",
-          "back": "A sequência em que a energia passa de um ser vivo para outro pela alimentação: produtores, consumidores e decompositores."
+          "back": "A passagem de energia entre seres vivos pela alimentação."
         }
       ]
     },
@@ -836,49 +836,49 @@
           "id": "modernismo-1",
           "topicId": "modernismo",
           "front": "O que foi a Semana de Arte Moderna de 1922?",
-          "back": "Evento no Theatro Municipal de São Paulo que reuniu artistas contra a arte acadêmica e marcou o início do Modernismo no Brasil."
+          "back": "Evento em São Paulo que marcou o início do Modernismo no Brasil."
         },
         {
           "id": "modernismo-2",
           "topicId": "modernismo",
           "front": "Qual era a proposta do Manifesto Antropófago?",
-          "back": "Publicado por Oswald de Andrade em 1928, propunha “devorar” a cultura estrangeira e transformá-la em algo genuinamente brasileiro."
+          "back": "“Devorar” a cultura estrangeira e torná-la brasileira (1928)."
         },
         {
           "id": "modernismo-3",
           "topicId": "modernismo",
           "front": "Quais eram as marcas da primeira fase modernista?",
-          "back": "Ruptura com a tradição, verso livre, linguagem coloquial, humor e valorização da identidade nacional."
+          "back": "Ruptura com a tradição, verso livre e linguagem coloquial."
         },
         {
           "id": "modernismo-4",
           "topicId": "modernismo",
           "front": "Qual foi o destaque da prosa da Geração de 30?",
-          "back": "O romance regionalista e social, que denunciava a seca e a miséria do Nordeste, como em Vidas Secas, de Graciliano Ramos."
+          "back": "O romance regionalista, como Vidas Secas, de Graciliano Ramos."
         },
         {
           "id": "modernismo-5",
           "topicId": "modernismo",
           "front": "O que caracteriza a Geração de 45?",
-          "back": "A volta ao rigor formal na poesia. Na prosa, destacaram-se Guimarães Rosa e Clarice Lispector, com inovações na linguagem."
+          "back": "Rigor formal na poesia; na prosa, Guimarães Rosa e Clarice Lispector."
         },
         {
           "id": "modernismo-6",
           "topicId": "modernismo",
           "front": "Quem escreveu Macunaíma e quem é o protagonista?",
-          "back": "Mário de Andrade, em 1928. O protagonista é o “herói sem nenhum caráter”, que mistura traços de diversas culturas brasileiras."
+          "back": "Mário de Andrade (1928). O “herói sem nenhum caráter”."
         },
         {
           "id": "modernismo-7",
           "topicId": "modernismo",
           "front": "Quais são as obras mais conhecidas de Oswald de Andrade?",
-          "back": "O Manifesto da Poesia Pau-Brasil, o Manifesto Antropófago e o romance Memórias Sentimentais de João Miramar."
+          "back": "Os manifestos Pau-Brasil e Antropófago e João Miramar."
         },
         {
           "id": "modernismo-8",
           "topicId": "modernismo",
           "front": "Quais temas marcam a poesia de Drummond?",
-          "back": "O cotidiano, a reflexão sobre o indivíduo e o mundo, a memória de Itabira e a crítica social, com ironia e linguagem simples."
+          "back": "O cotidiano, a memória de Itabira e a crítica social, com ironia."
         }
       ]
     },
@@ -892,49 +892,49 @@
           "id": "geometria-plana-1",
           "topicId": "geometria-plana",
           "front": "Qual é a fórmula da área do triângulo?",
-          "back": "A = (b · h) / 2: a metade do produto da base pela altura relativa a ela."
+          "back": "A = (b · h) / 2: metade da base vezes a altura."
         },
         {
           "id": "geometria-plana-2",
           "topicId": "geometria-plana",
           "front": "Como calcular a área de um círculo?",
-          "back": "A = π · r², em que r é o raio. Para um raio de 3 cm, a área é 9π cm², cerca de 28,3 cm²."
+          "back": "A = π · r². Com raio de 3 cm, a área é 9π cm²."
         },
         {
           "id": "geometria-plana-3",
           "topicId": "geometria-plana",
           "front": "O que é o perímetro de um polígono?",
-          "back": "A soma das medidas de todos os lados. Um quadrado de lado 5 cm, por exemplo, tem 20 cm de perímetro."
+          "back": "A soma de todos os lados. Um quadrado de lado 5 cm tem 20 cm."
         },
         {
           "id": "geometria-plana-4",
           "topicId": "geometria-plana",
           "front": "O que diz o Teorema de Pitágoras?",
-          "back": "Num triângulo retângulo, o quadrado da hipotenusa é igual à soma dos quadrados dos catetos: a² = b² + c²."
+          "back": "O quadrado da hipotenusa é a soma dos quadrados dos catetos."
         },
         {
           "id": "geometria-plana-5",
           "topicId": "geometria-plana",
           "front": "Quando dois triângulos são semelhantes?",
-          "back": "Quando têm os ângulos correspondentes iguais e os lados correspondentes proporcionais."
+          "back": "Com ângulos iguais e lados correspondentes proporcionais."
         },
         {
           "id": "geometria-plana-6",
           "topicId": "geometria-plana",
           "front": "Quanto vale a soma dos ângulos internos de um polígono?",
-          "back": "S = (n − 2) · 180°, em que n é o número de lados. No triângulo, 180°; no quadrilátero, 360°."
+          "back": "S = (n − 2) · 180°, em que n é o número de lados."
         },
         {
           "id": "geometria-plana-7",
           "topicId": "geometria-plana",
           "front": "O que afirma o Teorema de Tales?",
-          "back": "Um feixe de retas paralelas cortado por duas transversais determina nelas segmentos proporcionais."
+          "back": "Paralelas cortadas por transversais formam segmentos proporcionais."
         },
         {
           "id": "geometria-plana-8",
           "topicId": "geometria-plana",
           "front": "Quais são os quadriláteros notáveis?",
-          "back": "Trapézio, paralelogramo, retângulo, losango e quadrado. O quadrado é, ao mesmo tempo, retângulo e losango."
+          "back": "Trapézio, paralelogramo, retângulo, losango e quadrado."
         }
       ]
     },
@@ -948,49 +948,49 @@
           "id": "revolucao-industrial-1",
           "topicId": "revolucao-industrial",
           "front": "Por que a Revolução Industrial começou na Inglaterra?",
-          "back": "Pelo capital acumulado no comércio, pelas reservas de carvão e ferro, pela mão de obra vinda do campo e por um governo favorável à burguesia."
+          "back": "Pelo capital do comércio, pelo carvão e ferro e pela mão de obra."
         },
         {
           "id": "revolucao-industrial-2",
           "topicId": "revolucao-industrial",
           "front": "Qual foi a importância da máquina a vapor?",
-          "back": "Aperfeiçoada por James Watt, substituiu a força humana e animal e passou a mover fábricas, trens e navios."
+          "back": "Substituiu a força humana e animal em fábricas, trens e navios."
         },
         {
           "id": "revolucao-industrial-3",
           "topicId": "revolucao-industrial",
           "front": "O que foram os cercamentos?",
-          "back": "O fechamento das terras comunais na Inglaterra, que expulsou camponeses para as cidades, onde viraram mão de obra das fábricas."
+          "back": "O fechamento das terras comunais, que expulsou camponeses."
         },
         {
           "id": "revolucao-industrial-4",
           "topicId": "revolucao-industrial",
           "front": "O que faziam os ludistas?",
-          "back": "Operários que, no início do século XIX, destruíam máquinas, vistas como culpadas pelo desemprego e pelos baixos salários."
+          "back": "Destruíam máquinas, culpadas pelo desemprego e baixos salários."
         },
         {
           "id": "revolucao-industrial-5",
           "topicId": "revolucao-industrial",
           "front": "Quais eram as reivindicações do cartismo?",
-          "back": "Direitos políticos para os trabalhadores, como o voto para todos os homens e o voto secreto, reunidos na Carta do Povo (1838)."
+          "back": "Direitos políticos, como o voto para todos os homens (1838)."
         },
         {
           "id": "revolucao-industrial-6",
           "topicId": "revolucao-industrial",
           "front": "Quais inovações marcaram a Segunda Revolução Industrial?",
-          "back": "A eletricidade, o petróleo, o aço e o motor a combustão, a partir da segunda metade do século XIX."
+          "back": "Eletricidade, petróleo, aço e motor a combustão."
         },
         {
           "id": "revolucao-industrial-7",
           "topicId": "revolucao-industrial",
           "front": "O que caracteriza o fordismo?",
-          "back": "A produção em massa com linha de montagem, criada por Henry Ford: cada operário repete uma única tarefa, o que reduz custos."
+          "back": "Produção em massa com linha de montagem, criada por Henry Ford."
         },
         {
           "id": "revolucao-industrial-8",
           "topicId": "revolucao-industrial",
           "front": "Como eram as condições de trabalho nas primeiras fábricas?",
-          "back": "Jornadas de até 16 horas, salários baixos, ambientes insalubres e trabalho infantil, sem direitos trabalhistas."
+          "back": "Jornadas longas, salários baixos e trabalho infantil."
         }
       ]
     },
@@ -1004,31 +1004,31 @@
           "id": "verb-tenses-1",
           "topicId": "verb-tenses",
           "front": "Quando se usa o simple present?",
-          "back": "Para hábitos, rotinas e verdades gerais. Na terceira pessoa do singular, o verbo recebe -s: She works every day."
+          "back": "Para hábitos e verdades gerais: She works every day."
         },
         {
           "id": "verb-tenses-2",
           "topicId": "verb-tenses",
           "front": "Como se forma o present continuous?",
-          "back": "Com am/is/are + verbo terminado em -ing. Indica ações que estão acontecendo agora: They are studying."
+          "back": "Com am/is/are + verbo com -ing: They are studying."
         },
         {
           "id": "verb-tenses-3",
           "topicId": "verb-tenses",
           "front": "Como fica um verbo regular no simple past?",
-          "back": "Recebe -ed no final: work vira worked. Os irregulares têm formas próprias, como go/went."
+          "back": "Recebe -ed: work vira worked. Os irregulares mudam: go/went."
         },
         {
           "id": "verb-tenses-4",
           "topicId": "verb-tenses",
           "front": "Para que serve o past continuous?",
-          "back": "Para ações em andamento num momento do passado, muitas vezes interrompidas: I was reading when you called."
+          "back": "Ação em andamento no passado: I was reading when you called."
         },
         {
           "id": "verb-tenses-5",
           "topicId": "verb-tenses",
           "front": "Como se forma o present perfect?",
-          "back": "Com have/has + particípio passado. Liga o passado ao presente: I have lived here for ten years."
+          "back": "Com have/has + particípio: I have lived here for ten years."
         },
         {
           "id": "verb-tenses-6",
@@ -1040,13 +1040,13 @@
           "id": "verb-tenses-7",
           "topicId": "verb-tenses",
           "front": "Quando usar going to para falar do futuro?",
-          "back": "Para planos já decididos e previsões baseadas em evidências: It is going to rain."
+          "back": "Para planos já decididos: It is going to rain."
         },
         {
           "id": "verb-tenses-8",
           "topicId": "verb-tenses",
           "front": "O que indica o past perfect?",
-          "back": "Uma ação passada concluída antes de outra também passada. Forma-se com had + particípio: She had left when I arrived."
+          "back": "Uma ação antes de outra no passado: She had left when I arrived."
         }
       ]
     }

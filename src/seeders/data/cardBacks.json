@@ -1,0 +1,572 @@
+[
+  {
+    "id": "substantivos-adjetivos-1",
+    "from": "O próprio nomeia um ser específico e começa com maiúscula (Maria, Brasil). O comum nomeia qualquer ser da espécie (menina, país).",
+    "to": "O próprio nomeia um ser específico (Maria); o comum, qualquer um."
+  },
+  {
+    "id": "substantivos-adjetivos-2",
+    "from": "O concreto nomeia seres com existência própria, reais ou imaginários (mesa, fada). O abstrato nomeia sentimentos, ações e estados (amor, corrida).",
+    "to": "Concreto: seres (mesa, fada). Abstrato: sentimentos e ações (amor)."
+  },
+  {
+    "id": "substantivos-adjetivos-3",
+    "from": "É o que, mesmo no singular, indica um conjunto de seres da mesma espécie, como cardume (peixes), alcateia (lobos) e arquipélago (ilhas).",
+    "to": "No singular, indica um conjunto de seres: cardume, alcateia."
+  },
+  {
+    "id": "substantivos-adjetivos-4",
+    "from": "Entre masculino e feminino: pela troca da terminação (menino/menina), por palavras diferentes (boi/vaca) ou só pelo artigo (o/a estudante).",
+    "to": "Pela terminação (menino/menina), outra palavra (boi/vaca) ou o artigo."
+  },
+  {
+    "id": "substantivos-adjetivos-5",
+    "from": "De três formas: -ões (balão/balões), -ães (pão/pães) e -ãos (mão/mãos). Algumas aceitam mais de uma, como aldeões e aldeãos.",
+    "to": "De três formas: -ões (balões), -ães (pães) e -ãos (mãos)."
+  },
+  {
+    "id": "substantivos-adjetivos-6",
+    "from": "Aumentativo e diminutivo, formados por sufixos (casarão, casinha) ou por adjetivos que indicam tamanho (casa grande, casa pequena).",
+    "to": "Aumentativo e diminutivo: casarão, casinha, casa grande, casa pequena."
+  },
+  {
+    "id": "substantivos-adjetivos-7",
+    "from": "É o que indica a origem ou a nacionalidade de alguém ou de algo: brasileiro, paulista, carioca, soteropolitano.",
+    "to": "O que indica origem ou nacionalidade: brasileiro, paulista, carioca."
+  },
+  {
+    "id": "substantivos-adjetivos-8",
+    "from": "Uma expressão com valor de adjetivo, geralmente preposição + substantivo: amor de mãe (materno), luz do sol (solar).",
+    "to": "Expressão com valor de adjetivo: amor de mãe (materno)."
+  },
+  {
+    "id": "substantivos-adjetivos-9",
+    "from": "De superioridade (mais alto que), de igualdade (tão alto quanto) e de inferioridade (menos alto que).",
+    "to": "Superioridade (mais que), igualdade (tão quanto) e inferioridade."
+  },
+  {
+    "id": "substantivos-adjetivos-10",
+    "from": "O absoluto intensifica a qualidade sozinho (muito belo, belíssimo). O relativo destaca o ser dentro de um grupo (o mais belo da turma).",
+    "to": "Absoluto: belíssimo. Relativo, num grupo: o mais belo da turma."
+  },
+  {
+    "id": "sistema-nervoso-1",
+    "from": "Dendritos, que recebem os estímulos; corpo celular, onde fica o núcleo; e axônio, que conduz o impulso nervoso até a próxima célula.",
+    "to": "Dendritos (recebem), corpo celular (núcleo) e axônio (conduz)."
+  },
+  {
+    "id": "sistema-nervoso-2",
+    "from": "O impulso chega ao fim do axônio e libera neurotransmissores na fenda sináptica. Eles se ligam a receptores da célula seguinte e transmitem o sinal.",
+    "to": "O axônio libera neurotransmissores, que se ligam à célula seguinte."
+  },
+  {
+    "id": "sistema-nervoso-3",
+    "from": "O encéfalo e a medula espinhal, protegidos pelo crânio, pela coluna vertebral e pelas meninges.",
+    "to": "O encéfalo e a medula espinhal, protegidos pelo crânio e pela coluna."
+  },
+  {
+    "id": "sistema-nervoso-4",
+    "from": "Os nervos e gânglios espalhados pelo corpo, que levam informações ao sistema nervoso central e trazem dele as respostas.",
+    "to": "Nervos e gânglios que ligam o corpo ao sistema nervoso central."
+  },
+  {
+    "id": "sistema-nervoso-5",
+    "from": "Cérebro, cerebelo e tronco encefálico. Abaixo dele, a medula espinhal percorre a coluna vertebral e liga o encéfalo ao resto do corpo.",
+    "to": "Cérebro, cerebelo e tronco encefálico."
+  },
+  {
+    "id": "sistema-nervoso-6",
+    "from": "Uma resposta rápida e involuntária a um estímulo, coordenada pela medula espinhal, como tirar a mão de algo quente antes de sentir dor.",
+    "to": "Resposta rápida e involuntária, coordenada pela medula espinhal."
+  },
+  {
+    "id": "sistema-nervoso-7",
+    "from": "Preparar o corpo para situações de estresse ou perigo: acelera o coração, dilata as pupilas e aumenta a respiração.",
+    "to": "Preparar para o perigo: acelera o coração e dilata as pupilas."
+  },
+  {
+    "id": "sistema-nervoso-8",
+    "from": "Atuar no repouso: desacelera o coração, contrai as pupilas e estimula a digestão, devolvendo o corpo ao equilíbrio.",
+    "to": "Atuar no repouso: desacelera o coração e estimula a digestão."
+  },
+  {
+    "id": "sistema-nervoso-9",
+    "from": "Dopamina (prazer e motivação), serotonina (humor e sono), acetilcolina (contração muscular) e noradrenalina (estado de alerta).",
+    "to": "Dopamina (prazer), serotonina (humor) e acetilcolina (músculos)."
+  },
+  {
+    "id": "primeira-guerra-1",
+    "from": "As principais causas da Primeira Guerra Mundial (1914-1918) foram um conjunto de tensões profundas na Europa.",
+    "to": "Tensões na Europa: imperialismo, nacionalismo e alianças."
+  },
+  {
+    "id": "primeira-guerra-2",
+    "from": "Reino Unido, França e Império Russo. Os Estados Unidos entraram na guerra ao lado deles em 1917.",
+    "to": "Reino Unido, França e Império Russo. Os EUA se juntaram em 1917."
+  },
+  {
+    "id": "primeira-guerra-3",
+    "from": "Alemanha, Império Austro-Húngaro e Itália. A Itália mudou de lado em 1915 e lutou junto à Entente.",
+    "to": "Alemanha, Império Austro-Húngaro e Itália, que mudou de lado em 1915."
+  },
+  {
+    "id": "primeira-guerra-4",
+    "from": "Os exércitos se protegiam em valas cavadas no chão, separadas por uma “terra de ninguém”. O avanço era lento e as condições, terríveis.",
+    "to": "Soldados em valas no chão, separadas pela “terra de ninguém”."
+  },
+  {
+    "id": "primeira-guerra-5",
+    "from": "Os acordos de defesa mútua fizeram um conflito regional arrastar várias potências: quando um país entrava na guerra, seus aliados o seguiam.",
+    "to": "Pelos acordos de defesa mútua: os aliados entravam junto na guerra."
+  },
+  {
+    "id": "primeira-guerra-6",
+    "from": "Pelos ataques de submarinos alemães a navios americanos e pelo Telegrama Zimmermann, em que a Alemanha propunha uma aliança ao México.",
+    "to": "Pelos ataques de submarinos alemães e pelo Telegrama Zimmermann."
+  },
+  {
+    "id": "primeira-guerra-7",
+    "from": "Após a Revolução de 1917, os bolcheviques assinaram com a Alemanha o Tratado de Brest-Litovsk (1918), cedendo territórios.",
+    "to": "Após a Revolução de 1917, assinou o Tratado de Brest-Litovsk (1918)."
+  },
+  {
+    "id": "primeira-guerra-8",
+    "from": "Assinado em 1919, culpou a Alemanha pela guerra e impôs perda de territórios, redução do exército e pesadas indenizações.",
+    "to": "Culpou a Alemanha e impôs perda de territórios e indenizações (1919)."
+  },
+  {
+    "id": "primeira-guerra-9",
+    "from": "Criada em 1919, buscava manter a paz mundial e resolver conflitos pelo diálogo. Fracassou e não conseguiu evitar a Segunda Guerra.",
+    "to": "Manter a paz mundial pelo diálogo. Não evitou a Segunda Guerra."
+  },
+  {
+    "id": "renascimento-1",
+    "from": "A valorização do ser humano, da razão e do saber, inspirada na cultura greco-romana, em contraste com a visão medieval centrada em Deus.",
+    "to": "A valorização do ser humano, da razão e da cultura greco-romana."
+  },
+  {
+    "id": "renascimento-2",
+    "from": "A ilusão de profundidade numa superfície plana, com linhas que convergem para um ponto de fuga. Brunelleschi foi um de seus pioneiros.",
+    "to": "A ilusão de profundidade, com linhas que vão para um ponto de fuga."
+  },
+  {
+    "id": "renascimento-3",
+    "from": "A Mona Lisa e A Última Ceia. Ele também se destacou como inventor, anatomista e engenheiro.",
+    "to": "A Mona Lisa e A Última Ceia."
+  },
+  {
+    "id": "renascimento-4",
+    "from": "O teto, com cenas do Gênesis como A Criação de Adão, e a parede do altar, com O Juízo Final.",
+    "to": "O teto, com A Criação de Adão, e a parede do altar, com O Juízo Final."
+  },
+  {
+    "id": "renascimento-5",
+    "from": "A Escola de Atenas, afresco no Vaticano que reúne filósofos gregos como Platão e Aristóteles numa composição equilibrada.",
+    "to": "A Escola de Atenas, afresco no Vaticano com Platão e Aristóteles."
+  },
+  {
+    "id": "renascimento-6",
+    "from": "O patrocínio de artistas e intelectuais por famílias ricas, como os Médici em Florença, que financiavam obras em troca de prestígio.",
+    "to": "O patrocínio de artistas por famílias ricas, como os Médici."
+  },
+  {
+    "id": "renascimento-7",
+    "from": "A ideia de que o ser humano está no centro do universo e das preocupações, no lugar do teocentrismo medieval.",
+    "to": "A ideia de que o ser humano está no centro do universo."
+  },
+  {
+    "id": "renascimento-8",
+    "from": "Sandro Botticelli, por volta de 1485. A obra mostra a deusa saindo do mar sobre uma concha, um tema da mitologia clássica.",
+    "to": "Sandro Botticelli, por volta de 1485."
+  },
+  {
+    "id": "radiciacao-potenciacao-1",
+    "from": "Vale 1. Por exemplo, 5^0 = 1 e (−3)^0 = 1. Já 0^0 é uma indeterminação.",
+    "to": "Vale 1. Por exemplo, 5^0 = 1 e (−3)^0 = 1."
+  },
+  {
+    "id": "radiciacao-potenciacao-2",
+    "from": "Inverte-se a base e troca-se o sinal do expoente. Por exemplo, 2^(−3) = 1/2^3 = 1/8.",
+    "to": "Inverte-se a base e troca-se o sinal: 2^(−3) = 1/2^3 = 1/8."
+  },
+  {
+    "id": "radiciacao-potenciacao-3",
+    "from": "Conserva-se a base e somam-se os expoentes: a^m · a^n = a^(m+n). Exemplo: 3^2 · 3^4 = 3^6.",
+    "to": "Conserva-se a base e somam-se os expoentes: 3^2 · 3^4 = 3^6."
+  },
+  {
+    "id": "radiciacao-potenciacao-4",
+    "from": "Conserva-se a base e multiplicam-se os expoentes: (a^m)^n = a^(m·n). Exemplo: (2^3)^2 = 2^6 = 64.",
+    "to": "Multiplicam-se os expoentes: (2^3)^2 = 2^6 = 64."
+  },
+  {
+    "id": "radiciacao-potenciacao-5",
+    "from": "É a raiz de um quadrado perfeito, que resulta em número inteiro: √49 = 7, porque 7 · 7 = 49.",
+    "to": "A raiz de um quadrado perfeito: √49 = 7, porque 7 · 7 = 49."
+  },
+  {
+    "id": "guerra-fria-1",
+    "from": "Política anunciada pelos EUA em 1947 para conter a expansão do comunismo, apoiando países ameaçados pela influência soviética.",
+    "to": "Política dos EUA (1947) para conter a expansão do comunismo."
+  },
+  {
+    "id": "guerra-fria-2",
+    "from": "Dar ajuda econômica americana para reconstruir a Europa Ocidental após a Segunda Guerra e afastar a região da influência soviética.",
+    "to": "Ajuda dos EUA para reconstruir a Europa Ocidental após a guerra."
+  },
+  {
+    "id": "guerra-fria-3",
+    "from": "Alianças militares rivais: a OTAN (1949) reunia os EUA e aliados ocidentais; o Pacto de Varsóvia (1955), a URSS e o Leste Europeu.",
+    "to": "Alianças militares rivais: a dos EUA (1949) e a da URSS (1955)."
+  },
+  {
+    "id": "guerra-fria-4",
+    "from": "Foi erguido em 1961 pela Alemanha Oriental para impedir fugas para Berlim Ocidental. Sua queda, em 1989, simbolizou o fim da Guerra Fria.",
+    "to": "Para impedir fugas para Berlim Ocidental (1961). Caiu em 1989."
+  },
+  {
+    "id": "guerra-fria-5",
+    "from": "A URSS lançou o Sputnik (1957) e levou Yuri Gagarin ao espaço (1961). Os EUA levaram o primeiro homem à Lua, em 1969.",
+    "to": "Sputnik (1957), Gagarin no espaço (1961) e o homem na Lua (1969)."
+  },
+  {
+    "id": "guerra-fria-6",
+    "from": "A instalação de mísseis soviéticos em Cuba, perto dos EUA. Após 13 dias de tensão, a URSS os retirou em troca de concessões americanas.",
+    "to": "A instalação de mísseis soviéticos em Cuba, perto dos EUA."
+  },
+  {
+    "id": "guerra-fria-7",
+    "from": "Com um armistício em 1953, sem tratado de paz. A península continuou dividida perto do paralelo 38, entre Norte e Sul.",
+    "to": "Com um armistício em 1953, sem paz. A Coreia seguiu dividida."
+  },
+  {
+    "id": "guerra-fria-8",
+    "from": "A derrota dos EUA e do Vietnã do Sul. Em 1975, o país foi unificado sob o governo comunista do Norte.",
+    "to": "A derrota dos EUA. Em 1975, o país foi unificado pelo Norte."
+  },
+  {
+    "id": "guerra-fria-9",
+    "from": "Em dezembro de 1991, após crises econômicas e as reformas de Gorbachev, as repúblicas soviéticas se tornaram independentes.",
+    "to": "Em dezembro de 1991, com a independência das repúblicas soviéticas."
+  },
+  {
+    "id": "funcoes-primeiro-grau-2",
+    "from": "É o valor a em f(x) = ax + b: mostra a inclinação da reta, ou quanto y varia quando x aumenta uma unidade.",
+    "to": "A inclinação da reta: quanto y varia quando x aumenta 1."
+  },
+  {
+    "id": "funcoes-primeiro-grau-3",
+    "from": "É o valor b em f(x) = ax + b: o ponto em que a reta corta o eixo y, ou seja, o valor de f(0).",
+    "to": "O ponto em que a reta corta o eixo y, ou seja, f(0)."
+  },
+  {
+    "id": "funcoes-primeiro-grau-4",
+    "from": "Iguala-se a função a zero: 2x − 6 = 0, logo x = 3. É o ponto em que a reta corta o eixo x.",
+    "to": "Iguala-se a zero: 2x − 6 = 0, logo x = 3."
+  },
+  {
+    "id": "funcoes-primeiro-grau-5",
+    "from": "Dois, porque o gráfico é uma reta. Costuma-se usar a raiz e o ponto em que a reta corta o eixo y.",
+    "to": "Dois, porque o gráfico é uma reta."
+  },
+  {
+    "id": "funcoes-primeiro-grau-6",
+    "from": "É crescente quando a > 0 (a reta sobe) e decrescente quando a < 0 (a reta desce).",
+    "to": "Crescente quando a > 0 e decrescente quando a < 0."
+  },
+  {
+    "id": "funcoes-primeiro-grau-7",
+    "from": "Positivo. Como a > 0, a função é crescente e fica acima do eixo x depois da raiz, que é 4.",
+    "to": "Positivo: a função é crescente e a raiz é 4."
+  },
+  {
+    "id": "funcoes-primeiro-grau-8",
+    "from": "A linear tem b = 0, f(x) = ax, e passa pela origem. A identidade é o caso em que a = 1: f(x) = x.",
+    "to": "A linear é f(x) = ax; a identidade é o caso a = 1: f(x) = x."
+  },
+  {
+    "id": "tabela-periodica-1",
+    "from": "Famílias (ou grupos) são as 18 colunas, com propriedades parecidas. Períodos são as 7 linhas e indicam o número de camadas eletrônicas.",
+    "to": "Famílias são as 18 colunas; períodos, as 7 linhas."
+  },
+  {
+    "id": "tabela-periodica-2",
+    "from": "Formam a família 1 (lítio, sódio, potássio...). Têm 1 elétron na última camada e são muito reativos, principalmente com água.",
+    "to": "Família 1, com 1 elétron na última camada e muito reativos."
+  },
+  {
+    "id": "tabela-periodica-3",
+    "from": "Flúor, cloro, bromo, iodo e astato, na família 17. Têm 7 elétrons na última camada e tendem a ganhar 1 elétron.",
+    "to": "Flúor, cloro, bromo, iodo e astato, da família 17."
+  },
+  {
+    "id": "tabela-periodica-4",
+    "from": "Têm a camada de valência completa (8 elétrons, ou 2 no hélio), o que os torna muito estáveis.",
+    "to": "Têm a camada de valência completa, o que os torna estáveis."
+  },
+  {
+    "id": "tabela-periodica-5",
+    "from": "Aumenta de cima para baixo nas famílias (mais camadas) e da direita para a esquerda nos períodos.",
+    "to": "Aumenta de cima para baixo e da direita para a esquerda."
+  },
+  {
+    "id": "tabela-periodica-6",
+    "from": "O flúor. A eletronegatividade cresce de baixo para cima e da esquerda para a direita, sem contar os gases nobres.",
+    "to": "O flúor."
+  },
+  {
+    "id": "tabela-periodica-7",
+    "from": "A energia necessária para retirar um elétron de um átomo isolado no estado gasoso. Ela cresce no sentido contrário ao raio atômico.",
+    "to": "A energia para retirar um elétron de um átomo isolado e gasoso."
+  },
+  {
+    "id": "tabela-periodica-8",
+    "from": "No bloco central, das famílias 3 a 12. Exemplos: ferro, cobre, prata e ouro.",
+    "to": "No bloco central, das famílias 3 a 12: ferro, cobre, prata, ouro."
+  },
+  {
+    "id": "leis-de-newton-1",
+    "from": "Um corpo permanece em repouso ou em movimento retilíneo uniforme até que uma força resultante atue sobre ele.",
+    "to": "Um corpo fica em repouso ou em MRU se nenhuma força resultante atuar."
+  },
+  {
+    "id": "leis-de-newton-2",
+    "from": "F = m · a: a força resultante é a massa vezes a aceleração. Quanto maior a massa, maior a força necessária para acelerar o corpo.",
+    "to": "F = m · a: a força resultante é a massa vezes a aceleração."
+  },
+  {
+    "id": "leis-de-newton-3",
+    "from": "Toda ação gera uma reação de mesma intensidade e direção, mas de sentido oposto, aplicada em outro corpo.",
+    "to": "Toda ação gera reação de mesma intensidade e sentido oposto."
+  },
+  {
+    "id": "leis-de-newton-4",
+    "from": "P = m · g, em que m é a massa e g, a aceleração da gravidade (cerca de 10 m/s² na Terra).",
+    "to": "P = m · g, com g de cerca de 10 m/s² na Terra."
+  },
+  {
+    "id": "leis-de-newton-5",
+    "from": "A força que uma superfície exerce sobre um corpo apoiado nela, sempre perpendicular à superfície de contato.",
+    "to": "A força da superfície sobre o corpo apoiado, perpendicular a ela."
+  },
+  {
+    "id": "leis-de-newton-6",
+    "from": "Do coeficiente de atrito entre as superfícies e da força normal: Fat = μ · N. Ela se opõe ao movimento ou à tendência dele.",
+    "to": "Do coeficiente de atrito e da força normal: Fat = μ · N."
+  },
+  {
+    "id": "leis-de-newton-7",
+    "from": "Em P · sen θ, paralela ao plano, que puxa o corpo para baixo, e P · cos θ, perpendicular a ele, equilibrada pela normal.",
+    "to": "Em P · sen θ, paralela ao plano, e P · cos θ, perpendicular a ele."
+  },
+  {
+    "id": "leis-de-newton-8",
+    "from": "A força transmitida por um fio ou corda esticada. Em fios ideais, ela tem o mesmo valor nas duas pontas.",
+    "to": "A força transmitida por um fio ou corda esticada."
+  },
+  {
+    "id": "brasil-colonia-1",
+    "from": "Faixas de terra doadas pela Coroa portuguesa a donatários a partir de 1534, que deviam povoá-las e explorá-las por conta própria.",
+    "to": "Terras doadas pela Coroa a donatários a partir de 1534."
+  },
+  {
+    "id": "brasil-colonia-2",
+    "from": "Pelo fracasso da maioria das capitanias. Em 1549, Tomé de Sousa chegou como primeiro governador-geral e fundou Salvador.",
+    "to": "Pelo fracasso das capitanias. Tomé de Sousa chegou em 1549."
+  },
+  {
+    "id": "brasil-colonia-3",
+    "from": "Pelo escambo com os indígenas, que cortavam e transportavam a madeira em troca de objetos. Dela se extraía um corante vermelho.",
+    "to": "Pelo escambo: os indígenas cortavam a madeira em troca de objetos."
+  },
+  {
+    "id": "brasil-colonia-4",
+    "from": "No litoral do Nordeste, principalmente em Pernambuco e na Bahia, em grandes engenhos movidos pelo trabalho de pessoas escravizadas.",
+    "to": "No litoral do Nordeste, em Pernambuco e na Bahia."
+  },
+  {
+    "id": "brasil-colonia-5",
+    "from": "Deslocou o eixo econômico para Minas Gerais, fez crescer as cidades e levou a capital de Salvador para o Rio de Janeiro, em 1763.",
+    "to": "Levou o eixo econômico a Minas Gerais e a capital ao Rio (1763)."
+  },
+  {
+    "id": "brasil-colonia-6",
+    "from": "Exploradores, em geral paulistas, que adentravam o interior em busca de metais preciosos e de indígenas para escravizar.",
+    "to": "Exploradores paulistas que buscavam metais e indígenas no interior."
+  },
+  {
+    "id": "brasil-colonia-7",
+    "from": "A revolta contra os altos impostos sobre o ouro e a ameaça da derrama. O movimento foi descoberto em 1789 e Tiradentes, executado.",
+    "to": "Os altos impostos sobre o ouro e a ameaça da derrama (1789)."
+  },
+  {
+    "id": "brasil-colonia-8",
+    "from": "Em 1798, defendia a independência, a república e o fim da escravidão. Teve grande participação de pessoas pobres, negras e mestiças.",
+    "to": "Independência, república e fim da escravidão (1798)."
+  },
+  {
+    "id": "brasil-colonia-9",
+    "from": "Aldeamentos organizados por padres jesuítas para catequizar os indígenas, que viviam e trabalhavam sob a direção religiosa.",
+    "to": "Aldeamentos de padres jesuítas para catequizar os indígenas."
+  },
+  {
+    "id": "ecologia-1",
+    "from": "A sequência em que a energia passa de um ser vivo para outro pela alimentação: produtores, consumidores e decompositores.",
+    "to": "A passagem de energia entre seres vivos pela alimentação."
+  },
+  {
+    "id": "modernismo-1",
+    "from": "Evento no Theatro Municipal de São Paulo que reuniu artistas contra a arte acadêmica e marcou o início do Modernismo no Brasil.",
+    "to": "Evento em São Paulo que marcou o início do Modernismo no Brasil."
+  },
+  {
+    "id": "modernismo-2",
+    "from": "Publicado por Oswald de Andrade em 1928, propunha “devorar” a cultura estrangeira e transformá-la em algo genuinamente brasileiro.",
+    "to": "“Devorar” a cultura estrangeira e torná-la brasileira (1928)."
+  },
+  {
+    "id": "modernismo-3",
+    "from": "Ruptura com a tradição, verso livre, linguagem coloquial, humor e valorização da identidade nacional.",
+    "to": "Ruptura com a tradição, verso livre e linguagem coloquial."
+  },
+  {
+    "id": "modernismo-4",
+    "from": "O romance regionalista e social, que denunciava a seca e a miséria do Nordeste, como em Vidas Secas, de Graciliano Ramos.",
+    "to": "O romance regionalista, como Vidas Secas, de Graciliano Ramos."
+  },
+  {
+    "id": "modernismo-5",
+    "from": "A volta ao rigor formal na poesia. Na prosa, destacaram-se Guimarães Rosa e Clarice Lispector, com inovações na linguagem.",
+    "to": "Rigor formal na poesia; na prosa, Guimarães Rosa e Clarice Lispector."
+  },
+  {
+    "id": "modernismo-6",
+    "from": "Mário de Andrade, em 1928. O protagonista é o “herói sem nenhum caráter”, que mistura traços de diversas culturas brasileiras.",
+    "to": "Mário de Andrade (1928). O “herói sem nenhum caráter”."
+  },
+  {
+    "id": "modernismo-7",
+    "from": "O Manifesto da Poesia Pau-Brasil, o Manifesto Antropófago e o romance Memórias Sentimentais de João Miramar.",
+    "to": "Os manifestos Pau-Brasil e Antropófago e João Miramar."
+  },
+  {
+    "id": "modernismo-8",
+    "from": "O cotidiano, a reflexão sobre o indivíduo e o mundo, a memória de Itabira e a crítica social, com ironia e linguagem simples.",
+    "to": "O cotidiano, a memória de Itabira e a crítica social, com ironia."
+  },
+  {
+    "id": "geometria-plana-1",
+    "from": "A = (b · h) / 2: a metade do produto da base pela altura relativa a ela.",
+    "to": "A = (b · h) / 2: metade da base vezes a altura."
+  },
+  {
+    "id": "geometria-plana-2",
+    "from": "A = π · r², em que r é o raio. Para um raio de 3 cm, a área é 9π cm², cerca de 28,3 cm².",
+    "to": "A = π · r². Com raio de 3 cm, a área é 9π cm²."
+  },
+  {
+    "id": "geometria-plana-3",
+    "from": "A soma das medidas de todos os lados. Um quadrado de lado 5 cm, por exemplo, tem 20 cm de perímetro.",
+    "to": "A soma de todos os lados. Um quadrado de lado 5 cm tem 20 cm."
+  },
+  {
+    "id": "geometria-plana-4",
+    "from": "Num triângulo retângulo, o quadrado da hipotenusa é igual à soma dos quadrados dos catetos: a² = b² + c².",
+    "to": "O quadrado da hipotenusa é a soma dos quadrados dos catetos."
+  },
+  {
+    "id": "geometria-plana-5",
+    "from": "Quando têm os ângulos correspondentes iguais e os lados correspondentes proporcionais.",
+    "to": "Com ângulos iguais e lados correspondentes proporcionais."
+  },
+  {
+    "id": "geometria-plana-6",
+    "from": "S = (n − 2) · 180°, em que n é o número de lados. No triângulo, 180°; no quadrilátero, 360°.",
+    "to": "S = (n − 2) · 180°, em que n é o número de lados."
+  },
+  {
+    "id": "geometria-plana-7",
+    "from": "Um feixe de retas paralelas cortado por duas transversais determina nelas segmentos proporcionais.",
+    "to": "Paralelas cortadas por transversais formam segmentos proporcionais."
+  },
+  {
+    "id": "geometria-plana-8",
+    "from": "Trapézio, paralelogramo, retângulo, losango e quadrado. O quadrado é, ao mesmo tempo, retângulo e losango.",
+    "to": "Trapézio, paralelogramo, retângulo, losango e quadrado."
+  },
+  {
+    "id": "revolucao-industrial-1",
+    "from": "Pelo capital acumulado no comércio, pelas reservas de carvão e ferro, pela mão de obra vinda do campo e por um governo favorável à burguesia.",
+    "to": "Pelo capital do comércio, pelo carvão e ferro e pela mão de obra."
+  },
+  {
+    "id": "revolucao-industrial-2",
+    "from": "Aperfeiçoada por James Watt, substituiu a força humana e animal e passou a mover fábricas, trens e navios.",
+    "to": "Substituiu a força humana e animal em fábricas, trens e navios."
+  },
+  {
+    "id": "revolucao-industrial-3",
+    "from": "O fechamento das terras comunais na Inglaterra, que expulsou camponeses para as cidades, onde viraram mão de obra das fábricas.",
+    "to": "O fechamento das terras comunais, que expulsou camponeses."
+  },
+  {
+    "id": "revolucao-industrial-4",
+    "from": "Operários que, no início do século XIX, destruíam máquinas, vistas como culpadas pelo desemprego e pelos baixos salários.",
+    "to": "Destruíam máquinas, culpadas pelo desemprego e baixos salários."
+  },
+  {
+    "id": "revolucao-industrial-5",
+    "from": "Direitos políticos para os trabalhadores, como o voto para todos os homens e o voto secreto, reunidos na Carta do Povo (1838).",
+    "to": "Direitos políticos, como o voto para todos os homens (1838)."
+  },
+  {
+    "id": "revolucao-industrial-6",
+    "from": "A eletricidade, o petróleo, o aço e o motor a combustão, a partir da segunda metade do século XIX.",
+    "to": "Eletricidade, petróleo, aço e motor a combustão."
+  },
+  {
+    "id": "revolucao-industrial-7",
+    "from": "A produção em massa com linha de montagem, criada por Henry Ford: cada operário repete uma única tarefa, o que reduz custos.",
+    "to": "Produção em massa com linha de montagem, criada por Henry Ford."
+  },
+  {
+    "id": "revolucao-industrial-8",
+    "from": "Jornadas de até 16 horas, salários baixos, ambientes insalubres e trabalho infantil, sem direitos trabalhistas.",
+    "to": "Jornadas longas, salários baixos e trabalho infantil."
+  },
+  {
+    "id": "verb-tenses-1",
+    "from": "Para hábitos, rotinas e verdades gerais. Na terceira pessoa do singular, o verbo recebe -s: She works every day.",
+    "to": "Para hábitos e verdades gerais: She works every day."
+  },
+  {
+    "id": "verb-tenses-2",
+    "from": "Com am/is/are + verbo terminado em -ing. Indica ações que estão acontecendo agora: They are studying.",
+    "to": "Com am/is/are + verbo com -ing: They are studying."
+  },
+  {
+    "id": "verb-tenses-3",
+    "from": "Recebe -ed no final: work vira worked. Os irregulares têm formas próprias, como go/went.",
+    "to": "Recebe -ed: work vira worked. Os irregulares mudam: go/went."
+  },
+  {
+    "id": "verb-tenses-4",
+    "from": "Para ações em andamento num momento do passado, muitas vezes interrompidas: I was reading when you called.",
+    "to": "Ação em andamento no passado: I was reading when you called."
+  },
+  {
+    "id": "verb-tenses-5",
+    "from": "Com have/has + particípio passado. Liga o passado ao presente: I have lived here for ten years.",
+    "to": "Com have/has + particípio: I have lived here for ten years."
+  },
+  {
+    "id": "verb-tenses-7",
+    "from": "Para planos já decididos e previsões baseadas em evidências: It is going to rain.",
+    "to": "Para planos já decididos: It is going to rain."
+  },
+  {
+    "id": "verb-tenses-8",
+    "from": "Uma ação passada concluída antes de outra também passada. Forma-se com had + particípio: She had left when I arrived.",
+    "to": "Uma ação antes de outra no passado: She had left when I arrived."
+  }
+]

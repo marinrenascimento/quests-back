@@ -23,11 +23,18 @@ async function closeDb() {
 
 const api = () => request(app);
 
+/**
+ * Usuário no formato do cadastro (RN-011): de 5 a 15 caracteres, só letras, números e "_". Os nomes
+ * curtos dos testes ganham zeros no fim ("bob" vira "bob00") e o hífen vira "_".
+ */
+const toUsername = (label) => label.replace(/[^A-Za-z0-9_]/g, '_').padEnd(5, '0').slice(0, 15);
+
 /** Cria um usuário e devolve o token, os dados e um cliente que manda o token em toda requisição */
-async function createUser(username, { password = 'Senha1234' } = {}) {
+async function createUser(label, { password = 'Senha1234' } = {}) {
+  const username = toUsername(label);
   await api()
     .post('/auth/register')
-    .send({ name: username, username, email: `${username}@teste.com`, password })
+    .send({ name: label, username, email: `${label}@teste.com`, password })
     .expect(201);
   const { body } = await api().post('/auth/login').send({ username, password }).expect(200);
   const header = `Bearer ${body.accessToken}`;

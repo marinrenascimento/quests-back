@@ -2,7 +2,7 @@ const { api, closeDb, createUser, migrate } = require('../helpers/db');
 const jwt = require('jsonwebtoken');
 const { User } = require('../../src/models');
 
-const valid = { name: 'Ana', username: 'ana', email: 'ana@teste.com', password: 'Senha1234' };
+const valid = { name: 'Ana', username: 'ana_lu', email: 'ana@teste.com', password: 'Senha1234' };
 
 describe('autenticação', () => {
   beforeAll(migrate);
@@ -12,9 +12,9 @@ describe('autenticação', () => {
     const { status, body } = await api().post('/auth/register').send(valid);
     expect(status).toBe(201);
     expect(JSON.stringify(body)).not.toContain('passwordHash');
-    expect(body.user).toMatchObject({ username: 'ana', role: 'visitante', coins: 0, level: 0 });
+    expect(body.user).toMatchObject({ username: 'ana_lu', role: 'visitante', coins: 0, level: 0 });
 
-    const saved = await User.findOne({ where: { username: 'ana' } });
+    const saved = await User.findOne({ where: { username: 'ana_lu' } });
     expect(saved.passwordHash).not.toBe(valid.password);
     expect(saved.passwordHash).toMatch(/^\$2[aby]\$/);
   });
@@ -46,7 +46,7 @@ describe('autenticação', () => {
   it('responde 409 com usuário repetido em outras maiúsculas (RN-011)', async () => {
     const { status, body } = await api()
       .post('/auth/register')
-      .send({ ...valid, username: 'ANA', email: 'outra@teste.com' });
+      .send({ ...valid, username: 'ANA_LU', email: 'outra@teste.com' });
     expect(status).toBe(409);
     expect(body.error.fields.username).toBeDefined();
     expect(body.error.fields.email).toBeUndefined();
@@ -61,9 +61,55 @@ describe('autenticação', () => {
   ])('responde 400: %s', async (_name, change, field) => {
     const { status, body } = await api()
       .post('/auth/register')
-      .send({ ...valid, username: 'nova', email: 'nova@teste.com', ...change });
+      .send({ ...valid, username: 'novinha', email: 'nova@teste.com', ...change });
     expect(status).toBe(400);
     expect(body.error.fields[field]).toBeDefined();
+  });
+
+  it.each([
+    ['com 4 caracteres', 'joao'],
+    ['com 16 caracteres', 'abcdefghijklmnop'],
+    ['começando com _', '_joao1'],
+    ['com espaço', 'joao silva'],
+    ['com acento', 'joãozinho'],
+    ['com hífen', 'joao-silva'],
+    ['com ponto', 'joao.silva'],
+    ['com @', 'joao@silva'],
+  ])('recusa o usuário %s (RN-011)', async (_name, username) => {
+    const { status, body } = await api()
+      .post('/auth/register')
+      .send({ ...valid, username, email: 'regra@teste.com' });
+    expect(status).toBe(400);
+    expect(body.error.fields.username).toBeDefined();
+  });
+
+  it.each([
+    ['com 5 caracteres', 'Joao1'],
+    ['com 15 caracteres', 'abcdefghijklmno'],
+    ['com _ no meio e no fim', 'joao_da_silva_'],
+    ['começando com número', '1joao'],
+  ])('aceita o usuário %s (RN-011)', async (_name, username) => {
+    await api()
+      .post('/auth/register')
+      .send({ ...valid, username, email: `${username.toLowerCase()}@regra.com` })
+      .expect(201);
+  });
+
+  it('a conta antiga com usuário fora da regra continua entrando (RN-011)', async () => {
+    const { body } = await api()
+      .post('/auth/register')
+      .send({ ...valid, username: 'antigo', email: 'antigo@teste.com' })
+      .expect(201);
+    await User.update({ username: 'dur' }, { where: { id: body.user.id } });
+    const login = await api().post('/auth/login').send({ username: 'DUR', password: valid.password }).expect(200);
+    expect(login.body.user.username).toBe('dur');
+  });
+
+  it('o usuário não muda depois do cadastro (RN-011)', async () => {
+    const user = await createUser('fixo1');
+    const { body } = await user.client.patch('/me').send({ name: 'Outro Nome', username: 'trocado' }).expect(200);
+    expect(body).toMatchObject({ name: 'Outro Nome', username: 'fixo1' });
+    await api().post('/auth/login').send({ username: 'trocado', password: 'Senha1234' }).expect(401);
   });
 
   it('responde 400 com JSON malformado', async () => {
@@ -71,7 +117,7 @@ describe('autenticação', () => {
   });
 
   it('o login devolve accessToken, tokenType e user, com sub e email no token', async () => {
-    const { status, body } = await api().post('/auth/login').send({ username: ' ana ', password: valid.password });
+    const { status, body } = await api().post('/auth/login').send({ username: ' ana_lu ', password: valid.password });
     expect(status).toBe(200);
     expect(body.tokenType).toBe('Bearer');
     expect(body.user.role).toBe('visitante');
@@ -82,14 +128,14 @@ describe('autenticação', () => {
   });
 
   it('o login não diferencia maiúsculas no usuário, só na senha (RN-011)', async () => {
-    const { body } = await api().post('/auth/login').send({ username: 'Ana', password: valid.password }).expect(200);
-    expect(body.user.username).toBe('ana');
-    await api().post('/auth/login').send({ username: 'ANA', password: valid.password.toUpperCase() }).expect(401);
+    const { body } = await api().post('/auth/login').send({ username: 'Ana_Lu', password: valid.password }).expect(200);
+    expect(body.user.username).toBe('ana_lu');
+    await api().post('/auth/login').send({ username: 'ANA_LU', password: valid.password.toUpperCase() }).expect(401);
   });
 
   it('o login responde 400 sem dados e 401 com credenciais erradas, com a mesma mensagem', async () => {
     await api().post('/auth/login').send({}).expect(400);
-    const wrongPassword = await api().post('/auth/login').send({ username: 'ana', password: 'errada123' }).expect(401);
+    const wrongPassword = await api().post('/auth/login').send({ username: 'ana_lu', password: 'errada123' }).expect(401);
     const wrongUser = await api().post('/auth/login').send({ username: 'ninguem', password: 'errada123' }).expect(401);
     expect(wrongPassword.body.error.message).toBe(wrongUser.body.error.message);
   });
